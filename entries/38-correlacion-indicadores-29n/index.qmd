@@ -1,0 +1,54 @@
+---
+title: "Correlación provincial entre participación y voto a partidos (Matriz · 29-N)"
+image: miniatura.png
+date: 2026-08-05
+categories: ["Elecciones", "España 29-N", "Correlación"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7
+#| fig-height: 6
+
+library(readr); library(dplyr); library(tidyr); library(ggplot2)
+raw <- read_csv("../../data/elecciones_29n_provincias.csv", show_col_types = FALSE)
+base <- raw %>% distinct(slug, validos, blanco, nulos, votantes, censo) %>%
+  mutate(Participación = 100 * votantes / censo,
+         Blanco = 100 * blanco / validos,
+         Nulo = 100 * nulos / (validos + nulos))
+part <- raw %>% filter(fuerza %in% c("PP","PSOE","VOX","FA","SALF")) %>%
+  mutate(pct = 100 * votos / validos) %>%
+  select(slug, nombre_corto, pct) %>%
+  pivot_wider(names_from = nombre_corto, values_from = pct, values_fill = 0)
+mat <- inner_join(base %>% select(slug, Participación, Blanco, Nulo), part, by = "slug") %>%
+  select(-slug) %>% cor(use = "pairwise.complete.obs")
+cor_df <- as.data.frame(as.table(mat)) %>% rename(x = Var1, y = Var2, r = Freq)
+p <- ggplot(cor_df, aes(x, y, fill = r)) +
+  geom_tile(color = "white", linewidth = 0.6) +
+  geom_text(aes(label = sprintf("%.2f", r)), size = 3, color = ifelse(abs(cor_df$r) > 0.55, "white", "grey20")) +
+  scale_fill_gradient2(low = "#B53838", mid = "#F7F7F7", high = "#1F4E79", midpoint = 0, limits = c(-1, 1), name = "r") +
+  coord_equal() +
+  labs(title = "Correlación entre indicadores electorales por provincia (29-N)",
+       subtitle = "Correlación de Pearson (n = 52 circunscripciones)", x = NULL, y = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(axis.text.x = element_text(angle = 35, hjust = 1), panel.grid = element_blank(),
+        plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Ministerio del Interior (escrutinio provisional del 29 de noviembre de 2026, vía generales29n.com).
+
+## Nota metodológica
+
+Coeficiente de correlación de Pearson entre variables electorales calculado sobre las 52 provincias del 29-N 2026.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7, height = 6, dpi = 150, bg = "white")
+```

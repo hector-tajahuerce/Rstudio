@@ -1,0 +1,54 @@
+---
+title: "Peso electoral de bloques por comunidad autónoma (Pirámide · 29-N)"
+image: miniatura.png
+date: 2026-07-28
+categories: ["Elecciones", "España 29-N", "Pirámide"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.8
+#| fig-height: 6
+
+library(readr); library(dplyr); library(tidyr); library(ggplot2); library(forcats)
+df <- read_csv("../../data/elecciones_29n_provincias.csv", show_col_types = FALSE) %>%
+  mutate(bloque = case_when(
+    fuerza %in% c("PP","VOX","UPN","SALF") ~ "Derecha",
+    fuerza %in% c("PSOE","FA","PODEMOS","COMPROMIS","ADELANTE","NCBC","BILDU","ERC","BNG") ~ "Izquierda y plurinacional",
+    TRUE ~ "Otros"
+  )) %>%
+  group_by(ccaa, bloque) %>% summarise(v = sum(votos), .groups = "drop") %>%
+  group_by(ccaa) %>% mutate(pct = 100 * v / sum(v)) %>% ungroup() %>%
+  filter(bloque != "Otros") %>%
+  mutate(val = ifelse(bloque == "Izquierda y plurinacional", -pct, pct))
+ord <- df %>% filter(bloque == "Derecha") %>% arrange(pct) %>% pull(ccaa)
+df <- df %>% mutate(ccaa = factor(ccaa, levels = ord))
+p <- ggplot(df, aes(val, ccaa, fill = bloque)) +
+  geom_col(width = 0.72) +
+  geom_vline(xintercept = 0, color = "grey25") +
+  scale_x_continuous(labels = function(x) paste0(abs(x), " %")) +
+  scale_fill_manual(values = c("Izquierda y plurinacional" = "#C0392B", "Derecha" = "#1F618D"), name = NULL) +
+  labs(title = "Equilibrio de bloques por comunidad autónoma (29-N 2026)",
+       subtitle = "Porcentaje sobre votos a candidaturas", x = NULL, y = NULL) +
+  theme_minimal(base_size = 10.5) +
+  theme(legend.position = "top", panel.grid.major.y = element_blank(),
+        panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Ministerio del Interior (escrutinio provisional del 29 de noviembre de 2026, vía generales29n.com).
+
+## Nota metodológica
+
+Porcentaje de voto válido agregado en dos grandes bloques (PSOE + izquierda estatal/autonómica frente a PP + Vox + UPN + SALF) en cada territorio.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.8, height = 6, dpi = 150, bg = "white")
+```

@@ -1,0 +1,50 @@
+---
+title: "Cuota de cada potencia en el gasto militar global (Treemap)"
+image: miniatura.png
+date: 2026-07-10
+categories: ["Defensa", "Composición", "Treemap"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5.5
+
+library(readr); library(dplyr); library(ggplot2); library(treemapify)
+df <- read_csv("../../data/sipri_milex.csv", show_col_types = FALSE) %>%
+  filter(year == 2024, !is.na(const_usd_m)) %>%
+  mutate(bn = const_usd_m / 1000) %>%
+  arrange(desc(bn))
+tot <- sum(df$bn)
+top18 <- df %>% slice_head(n = 18) %>% select(Country, bn)
+resto <- tibble(Country = "Resto del mundo", bn = tot - sum(top18$bn))
+tm <- bind_rows(top18, resto) %>%
+  mutate(pct = 100 * bn / tot,
+         lbl = sprintf("%s\n%.1f %%", recode(Country, "United States of America" = "EE. UU."), pct))
+p <- ggplot(tm, aes(area = bn, fill = pct, label = lbl)) +
+  geom_treemap(color = "white", linewidth = 1.2) +
+  geom_treemap_text(color = "white", place = "centre", reflow = TRUE, min.size = 6) +
+  scale_fill_gradient(low = "#5D8AA8", high = "#102A43") +
+  labs(title = "Reparto del gasto militar mundial (2024)",
+       subtitle = "Superficie proporcional al gasto en USD constantes") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+SIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex
+
+## Nota metodológica
+
+Proporción del gasto militar mundial (2024, USD constantes) correspondiente a los 18 países líderes y el resto del mundo.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5.5, dpi = 150, bg = "white")
+```

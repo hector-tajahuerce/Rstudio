@@ -1,0 +1,50 @@
+---
+title: "Cambios en el Top 10 mundial de gasto militar (Bump Chart)"
+image: miniatura.png
+date: 2026-08-02
+categories: ["Defensa", "Ranking", "Bump Chart"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 8
+#| fig-height: 5.5
+
+library(readr); library(dplyr); library(ggplot2)
+anos <- c(1995, 2000, 2005, 2010, 2015, 2020, 2024)
+df <- read_csv("../../data/sipri_milex.csv", show_col_types = FALSE) %>%
+  filter(year %in% anos, !is.na(const_usd_m)) %>%
+  group_by(year) %>% mutate(rk = min_rank(desc(const_usd_m))) %>% ungroup()
+top24 <- df %>% filter(year == 2024, rk <= 10) %>% pull(Country)
+sub <- df %>% filter(Country %in% top24) %>%
+  mutate(lbl = recode(Country, "United States of America"="EE. UU.", "United Kingdom"="R. Unido", "Saudi Arabia"="Arabia Saudí"))
+p <- ggplot(sub, aes(factor(year), rk, group = lbl, color = lbl)) +
+  geom_line(linewidth = 1.2) +
+  geom_point(size = 3) +
+  geom_text(data = filter(sub, year == 2024), aes(label = paste0(" ", lbl)), hjust = 0, size = 3.1) +
+  scale_y_reverse(breaks = 1:15) +
+  scale_x_discrete(expand = expansion(mult = c(0.05, 0.25))) +
+  labs(title = "Evolución del ranking de gasto militar (1995–2024)",
+       subtitle = "Trayectoria de los 10 mayores presupuestos de 2024", x = NULL, y = "Posición mundial") +
+  theme_minimal(base_size = 10.5) +
+  theme(legend.position = "none", panel.grid.minor = element_blank(),
+        plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+SIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex
+
+## Nota metodológica
+
+Posición anual (del 1 al 10) de las diez mayores potencias por gasto militar en años clave entre 1995 y 2024.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 8, height = 5.5, dpi = 150, bg = "white")
+```

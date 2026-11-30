@@ -1,0 +1,45 @@
+---
+title: "Las 15 potencias con mayor gasto militar en 2024 (Barras horizontales)"
+image: miniatura.png
+date: 2026-07-02
+categories: ["Defensa", "Ranking", "Barras"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5.5
+
+library(readr); library(dplyr); library(ggplot2); library(forcats)
+df <- read_csv("../../data/sipri_milex.csv", show_col_types = FALSE) %>%
+  filter(year == 2024, !is.na(const_usd_m)) %>%
+  slice_max(const_usd_m, n = 15) %>%
+  mutate(bn = const_usd_m / 1000, Country = fct_reorder(Country, bn))
+p <- ggplot(df, aes(bn, Country)) +
+  geom_col(fill = "#1F4E79", width = 0.72) +
+  geom_text(aes(label = sprintf("%.1f B$", bn)), hjust = -0.12, size = 3.1, color = "grey25") +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.16))) +
+  labs(title = "Top 15 países en gasto militar (2024)",
+       subtitle = "Miles de millones de USD constantes de 2024", x = NULL, y = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(),
+        plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+SIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex
+
+## Nota metodológica
+
+Los 15 países con mayor gasto militar en 2024 medido en miles de millones de dólares constantes de 2024.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5.5, dpi = 150, bg = "white")
+```

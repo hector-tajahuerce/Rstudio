@@ -1,0 +1,47 @@
+---
+title: "Coste en votos de cada escaño según tamaño provincial (Escala log)"
+image: miniatura.png
+date: 2026-07-29
+categories: ["Elecciones", "España 29-N", "Dispersión"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5.2
+
+library(readr); library(dplyr); library(ggplot2); library(ggrepel); library(scales)
+prov <- read_csv("../../data/elecciones_29n_provincias.csv", show_col_types = FALSE) %>%
+  distinct(slug, provincia, escanos_prov, validos) %>%
+  mutate(votos_por_esc = validos / escanos_prov)
+dest <- prov %>% filter(provincia %in% c("Madrid","Barcelona","Valencia/València","Sevilla","Soria","Teruel","Ceuta","Melilla","Ávila","Segovia","Bizkaia"))
+p <- ggplot(prov, aes(escanos_prov, votos_por_esc)) +
+  geom_smooth(method = "loess", se = FALSE, color = "#C0392B", linewidth = 0.8) +
+  geom_point(color = "#1F4E79", alpha = 0.75, size = 2.6) +
+  geom_text_repel(data = dest, aes(label = provincia), size = 3) +
+  scale_x_log10(breaks = c(1, 2, 3, 5, 10, 20, 37)) +
+  scale_y_continuous(labels = label_number(big.mark = ".")) +
+  labs(title = "Votos necesarios por escaño según magnitud provincial (29-N)",
+       subtitle = "Las circunscripciones pequeñas están sobrerrepresentadas por el mínimo constitucional",
+       x = "Escaños asignados a la provincia (escala log)", y = "Votos válidos por escaño") +
+  theme_minimal(base_size = 10.5) +
+  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Ministerio del Interior (escrutinio provisional del 29 de noviembre de 2026, vía generales29n.com).
+
+## Nota metodológica
+
+Votos válidos totales divididos por el número de escaños asignados en cada una de las 52 circunscripciones (eje X logarítmico).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5.2, dpi = 150, bg = "white")
+```

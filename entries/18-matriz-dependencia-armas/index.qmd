@@ -1,0 +1,44 @@
+---
+title: "Dependencia armamentística por proveedor y receptor (Matriz de puntos)"
+image: miniatura.png
+date: 2026-07-16
+categories: ["Armas", "Matrices", "Dependencia"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 8
+#| fig-height: 5.8
+
+library(readr); library(dplyr); library(ggplot2)
+df <- read_csv("../../data/flows_import-export-top_2014-2025.csv", show_col_types = FALSE) %>%
+  filter(pct >= 12)
+p <- ggplot(df, aes(from, to, size = pct, color = pct)) +
+  geom_point(alpha = 0.88) +
+  scale_size_area(max_size = 10, name = "% imp.") +
+  scale_color_viridis_c(option = "B", direction = -1, name = "% imp.") +
+  labs(title = "Matriz de dependencia de importación de armas (2014–2025)",
+       subtitle = "Cuota de cada exportador sobre el total importado por receptor (>= 12 %)",
+       x = "Exportador", y = "Receptor") +
+  theme_minimal(base_size = 10) +
+  theme(axis.text.x = element_text(angle = 35, hjust = 1),
+        plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+SIPRI Arms Transfers Database (2014–2025). Disponible en: https://www.sipri.org/databases/armstransfers
+
+## Nota metodológica
+
+Tamaño y color del punto reflejan el % que supone cada proveedor sobre las importaciones totales del receptor (2014–2025).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 8, height = 5.8, dpi = 150, bg = "white")
+```

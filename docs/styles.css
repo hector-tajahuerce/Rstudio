@@ -1,3 +1,5 @@
 .quarto-grid-item img {
   padding: 8px;
+  object-fit: contain;
+  background: #ffffff;
 }

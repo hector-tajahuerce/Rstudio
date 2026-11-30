@@ -1,0 +1,43 @@
+---
+title: "Distribución global del gasto en defensa por década (Ridgeline)"
+image: miniatura.png
+date: 2026-07-06
+categories: ["Defensa", "Distribución", "Ridgeline"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5.5
+
+library(readr); library(dplyr); library(ggplot2); library(ggridges)
+df <- read_csv("../../data/sipri_milex.csv", show_col_types = FALSE) %>%
+  filter(year >= 1960, year <= 2024, !is.na(gdp_share), gdp_share <= 8) %>%
+  mutate(decada = paste0(floor(year / 10) * 10, "s"))
+p <- ggplot(df, aes(x = gdp_share, y = decada, fill = after_stat(x))) +
+  geom_density_ridges_gradient(scale = 2.1, rel_min_height = 0.01, color = "white", linewidth = 0.4) +
+  scale_fill_viridis_c(option = "C", name = "% PIB") +
+  labs(title = "Distribución mundial del gasto militar por década",
+       subtitle = "% del PIB (países entre 0 % y 8 % del PIB)", x = "% del PIB", y = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank(),
+        plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+SIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex
+
+## Nota metodológica
+
+Densidad del gasto militar como % del PIB entre todos los países con datos disponibles por década (valores acotados al 8 % para legibilidad).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5.5, dpi = 150, bg = "white")
+```

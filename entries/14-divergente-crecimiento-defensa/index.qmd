@@ -1,0 +1,53 @@
+---
+title: "Variación real del gasto militar en Europa 2014–2024 (Barras divergentes)"
+image: miniatura.png
+date: 2026-07-12
+categories: ["Defensa", "Europa", "Barras divergentes"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 6
+
+library(readr); library(dplyr); library(tidyr); library(ggplot2); library(forcats)
+eur <- c("Poland","Lithuania","Latvia","Estonia","Hungary","Romania","Slovakia","Finland","Sweden",
+         "Czechia","Germany","Netherlands","Denmark","Norway","Spain","France","Italy","United Kingdom",
+         "Portugal","Belgium","Greece","Austria","Switzerland","Ireland")
+df <- read_csv("../../data/sipri_milex.csv", show_col_types = FALSE) %>%
+  filter(Country %in% eur, year %in% c(2014, 2024), !is.na(const_usd_m)) %>%
+  select(Country, year, const_usd_m) %>%
+  pivot_wider(names_from = year, values_from = const_usd_m, names_prefix = "y") %>%
+  mutate(chg = 100 * (y2024 - y2014) / y2014,
+         Country = fct_reorder(Country, chg))
+p <- ggplot(df, aes(chg, Country, fill = chg >= 100)) +
+  geom_vline(xintercept = 0, color = "grey40") +
+  geom_col(width = 0.72) +
+  geom_text(aes(label = sprintf("%+.0f %%", chg)), hjust = -0.1, size = 2.9, color = "grey25") +
+  scale_fill_manual(values = c("FALSE" = "#3B7A9E", "TRUE" = "#B53838"),
+                    labels = c("< 100 %", ">= 100 % (más que duplica)"), name = NULL) +
+  scale_x_continuous(expand = expansion(mult = c(0.05, 0.18))) +
+  labs(title = "Crecimiento real del gasto militar europeo (2014–2024)",
+       subtitle = "Variación porcentual en dólares constantes de 2024", x = "Variación (%)", y = NULL) +
+  theme_minimal(base_size = 10.5) +
+  theme(legend.position = "top", panel.grid.major.y = element_blank(),
+        panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+SIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex
+
+## Nota metodológica
+
+Cambio porcentual en dólares constantes de 2024 entre 2014 y 2024 (se excluye Ucrania por escala extraordinaria de guerra).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 6, dpi = 150, bg = "white")
+```

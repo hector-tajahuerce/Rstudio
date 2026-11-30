@@ -1,0 +1,535 @@
+slug,provincia,ccaa,escanos_prov,validos,blanco,nulos,votantes,censo,fuerza,nombre_corto,color,votos,escanos
+a-coruna,A Coruña,Galicia,8,733009,9758,7007,740016,928060,PP,PP,#1d84ce,304829,4
+a-coruna,A Coruña,Galicia,8,733009,9758,7007,740016,928060,PSOE,PSOE,#e30613,201429,2
+a-coruna,A Coruña,Galicia,8,733009,9758,7007,740016,928060,BNG,BNG,#76b4e0,135365,2
+a-coruna,A Coruña,Galicia,8,733009,9758,7007,740016,928060,VOX,Vox,#5ac035,59774,0
+a-coruna,A Coruña,Galicia,8,733009,9758,7007,740016,928060,FA,Frente Amplio,#c2185b,12507,0
+a-coruna,A Coruña,Galicia,8,733009,9758,7007,740016,928060,SALF,SALF,#7a4b2a,5735,0
+a-coruna,A Coruña,Galicia,8,733009,9758,7007,740016,928060,PODEMOS,Podemos,#6b2d83,1651,0
+a-coruna,A Coruña,Galicia,8,733009,9758,7007,740016,928060,FO,FO,#8d6e63,1451,0
+a-coruna,A Coruña,Galicia,8,733009,9758,7007,740016,928060,PCTE,PCTE,#b71c1c,510,0
+albacete,Albacete,Castilla-La Mancha,4,242635,3935,3399,246034,299550,PP,PP,#1d84ce,98758,2
+albacete,Albacete,Castilla-La Mancha,4,242635,3935,3399,246034,299550,PSOE,PSOE,#e30613,77440,1
+albacete,Albacete,Castilla-La Mancha,4,242635,3935,3399,246034,299550,VOX,Vox,#5ac035,50556,1
+albacete,Albacete,Castilla-La Mancha,4,242635,3935,3399,246034,299550,FA,Frente Amplio,#c2185b,5808,0
+albacete,Albacete,Castilla-La Mancha,4,242635,3935,3399,246034,299550,SALF,SALF,#7a4b2a,3318,0
+albacete,Albacete,Castilla-La Mancha,4,242635,3935,3399,246034,299550,PACMA,PACMA,#7cb342,1027,0
+albacete,Albacete,Castilla-La Mancha,4,242635,3935,3399,246034,299550,PODEMOS,Podemos,#6b2d83,705,0
+albacete,Albacete,Castilla-La Mancha,4,242635,3935,3399,246034,299550,FO,FO,#8d6e63,637,0
+albacete,Albacete,Castilla-La Mancha,4,242635,3935,3399,246034,299550,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,451,0
+alicante-alacant,Alicante/Alacant,Comunitat Valenciana,12,1025774,12501,11396,1037170,1303575,PP,PP,#1d84ce,372744,5
+alicante-alacant,Alicante/Alacant,Comunitat Valenciana,12,1025774,12501,11396,1037170,1303575,PSOE,PSOE,#e30613,283722,3
+alicante-alacant,Alicante/Alacant,Comunitat Valenciana,12,1025774,12501,11396,1037170,1303575,VOX,Vox,#5ac035,215610,3
+alicante-alacant,Alicante/Alacant,Comunitat Valenciana,12,1025774,12501,11396,1037170,1303575,COMPROMIS,Compromís,#f07d00,101615,1
+alicante-alacant,Alicante/Alacant,Comunitat Valenciana,12,1025774,12501,11396,1037170,1303575,SALF,SALF,#7a4b2a,23405,0
+alicante-alacant,Alicante/Alacant,Comunitat Valenciana,12,1025774,12501,11396,1037170,1303575,PACMA,PACMA,#7cb342,6782,0
+alicante-alacant,Alicante/Alacant,Comunitat Valenciana,12,1025774,12501,11396,1037170,1303575,FO,FO,#8d6e63,6133,0
+alicante-alacant,Alicante/Alacant,Comunitat Valenciana,12,1025774,12501,11396,1037170,1303575,PCTE,PCTE,#b71c1c,1726,0
+alicante-alacant,Alicante/Alacant,Comunitat Valenciana,12,1025774,12501,11396,1037170,1303575,X_PARTIDOAUTNO,Partido Autónomos,#9aa0a6,1536,0
+almeria,Almería,Andalucía,6,376992,3158,2795,379787,487775,PP,PP,#1d84ce,146997,2
+almeria,Almería,Andalucía,6,376992,3158,2795,379787,487775,PSOE,PSOE,#e30613,103836,2
+almeria,Almería,Andalucía,6,376992,3158,2795,379787,487775,VOX,Vox,#5ac035,98326,2
+almeria,Almería,Andalucía,6,376992,3158,2795,379787,487775,ADELANTE,Adelante And.,#2e9e6b,8007,0
+almeria,Almería,Andalucía,6,376992,3158,2795,379787,487775,SALF,SALF,#7a4b2a,7914,0
+almeria,Almería,Andalucía,6,376992,3158,2795,379787,487775,FA,Frente Amplio,#c2185b,5128,0
+almeria,Almería,Andalucía,6,376992,3158,2795,379787,487775,PACMA,PACMA,#7cb342,1111,0
+almeria,Almería,Andalucía,6,376992,3158,2795,379787,487775,PODEMOS,Podemos,#6b2d83,747,0
+almeria,Almería,Andalucía,6,376992,3158,2795,379787,487775,X_ESCAOSENBLAN,Escaños En Blanco,#9aa0a6,744,0
+almeria,Almería,Andalucía,6,376992,3158,2795,379787,487775,FO,FO,#8d6e63,529,0
+almeria,Almería,Andalucía,6,376992,3158,2795,379787,487775,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,262,0
+almeria,Almería,Andalucía,6,376992,3158,2795,379787,487775,PCTE,PCTE,#b71c1c,233,0
+araba-alava,Araba/Álava,País Vasco,4,203852,1777,1676,205528,256960,PSOE,PSOE,#e30613,59970,2
+araba-alava,Araba/Álava,País Vasco,4,203852,1777,1676,205528,256960,BILDU,EH Bildu,#00a19a,54179,1
+araba-alava,Araba/Álava,País Vasco,4,203852,1777,1676,205528,256960,PP,PP,#1d84ce,40739,1
+araba-alava,Araba/Álava,País Vasco,4,203852,1777,1676,205528,256960,PNV,PNV,#2e7d32,26726,0
+araba-alava,Araba/Álava,País Vasco,4,203852,1777,1676,205528,256960,VOX,Vox,#5ac035,10632,0
+araba-alava,Araba/Álava,País Vasco,4,203852,1777,1676,205528,256960,FA,Frente Amplio,#c2185b,5062,0
+araba-alava,Araba/Álava,País Vasco,4,203852,1777,1676,205528,256960,SALF,SALF,#7a4b2a,1484,0
+araba-alava,Araba/Álava,País Vasco,4,203852,1777,1676,205528,256960,X_ESCAOSENBLAN,Escaños En Blanco,#9aa0a6,810,0
+araba-alava,Araba/Álava,País Vasco,4,203852,1777,1676,205528,256960,PODEMOS,Podemos,#6b2d83,676,0
+araba-alava,Araba/Álava,País Vasco,4,203852,1777,1676,205528,256960,PACMA,PACMA,#7cb342,658,0
+araba-alava,Araba/Álava,País Vasco,4,203852,1777,1676,205528,256960,FO,FO,#8d6e63,524,0
+araba-alava,Araba/Álava,País Vasco,4,203852,1777,1676,205528,256960,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,309,0
+araba-alava,Araba/Álava,País Vasco,4,203852,1777,1676,205528,256960,PCTE,PCTE,#b71c1c,156,0
+araba-alava,Araba/Álava,País Vasco,4,203852,1777,1676,205528,256960,X_PFAC,PFAC,#9aa0a6,150,0
+asturias,Asturias,Asturias,7,652181,10844,7066,659247,835351,PP,PP,#1d84ce,220870,3
+asturias,Asturias,Asturias,7,652181,10844,7066,659247,835351,PSOE,PSOE,#e30613,214851,3
+asturias,Asturias,Asturias,7,652181,10844,7066,659247,835351,VOX,Vox,#5ac035,115804,1
+asturias,Asturias,Asturias,7,652181,10844,7066,659247,835351,FA,Frente Amplio,#c2185b,71496,0
+asturias,Asturias,Asturias,7,652181,10844,7066,659247,835351,SALF,SALF,#7a4b2a,6208,0
+asturias,Asturias,Asturias,7,652181,10844,7066,659247,835351,PODEMOS,Podemos,#6b2d83,3931,0
+asturias,Asturias,Asturias,7,652181,10844,7066,659247,835351,FO,FO,#8d6e63,2647,0
+asturias,Asturias,Asturias,7,652181,10844,7066,659247,835351,PACMA,PACMA,#7cb342,2630,0
+asturias,Asturias,Asturias,7,652181,10844,7066,659247,835351,PCTE,PCTE,#b71c1c,1417,0
+asturias,Asturias,Asturias,7,652181,10844,7066,659247,835351,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,1145,0
+asturias,Asturias,Asturias,7,652181,10844,7066,659247,835351,X_PUEDE,Puede,#9aa0a6,338,0
+avila,Ávila,Castilla y León,3,102388,1531,1453,103841,127004,PP,PP,#1d84ce,46088,2
+avila,Ávila,Castilla y León,3,102388,1531,1453,103841,127004,PSOE,PSOE,#e30613,29989,1
+avila,Ávila,Castilla y León,3,102388,1531,1453,103841,127004,VOX,Vox,#5ac035,20561,0
+avila,Ávila,Castilla y León,3,102388,1531,1453,103841,127004,FA,Frente Amplio,#c2185b,1892,0
+avila,Ávila,Castilla y León,3,102388,1531,1453,103841,127004,SALF,SALF,#7a4b2a,1213,0
+avila,Ávila,Castilla y León,3,102388,1531,1453,103841,127004,PODEMOS,Podemos,#6b2d83,408,0
+avila,Ávila,Castilla y León,3,102388,1531,1453,103841,127004,FO,FO,#8d6e63,264,0
+avila,Ávila,Castilla y León,3,102388,1531,1453,103841,127004,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,196,0
+avila,Ávila,Castilla y León,3,102388,1531,1453,103841,127004,X_PDSJE,P.D.S.J.E.,#9aa0a6,141,0
+avila,Ávila,Castilla y León,3,102388,1531,1453,103841,127004,PCTE,PCTE,#b71c1c,105,0
+badajoz,Badajoz,Extremadura,5,421943,5894,8109,430052,538937,PP,PP,#1d84ce,164729,2
+badajoz,Badajoz,Extremadura,5,421943,5894,8109,430052,538937,PSOE,PSOE,#e30613,158903,2
+badajoz,Badajoz,Extremadura,5,421943,5894,8109,430052,538937,VOX,Vox,#5ac035,70863,1
+badajoz,Badajoz,Extremadura,5,421943,5894,8109,430052,538937,FA,Frente Amplio,#c2185b,9473,0
+badajoz,Badajoz,Extremadura,5,421943,5894,8109,430052,538937,SALF,SALF,#7a4b2a,6159,0
+badajoz,Badajoz,Extremadura,5,421943,5894,8109,430052,538937,X_NEX,NEX,#9aa0a6,2636,0
+badajoz,Badajoz,Extremadura,5,421943,5894,8109,430052,538937,PODEMOS,Podemos,#6b2d83,1671,0
+badajoz,Badajoz,Extremadura,5,421943,5894,8109,430052,538937,FO,FO,#8d6e63,872,0
+badajoz,Badajoz,Extremadura,5,421943,5894,8109,430052,538937,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,743,0
+barcelona,Barcelona,Cataluña,32,3207147,39085,27209,3234356,4132494,PSOE,PSOE,#e30613,951757,10
+barcelona,Barcelona,Cataluña,32,3207147,39085,27209,3234356,4132494,ERC,ERC,#f2b600,621012,7
+barcelona,Barcelona,Cataluña,32,3207147,39085,27209,3234356,4132494,PP,PP,#1d84ce,550894,6
+barcelona,Barcelona,Cataluña,32,3207147,39085,27209,3234356,4132494,VOX,Vox,#5ac035,328180,3
+barcelona,Barcelona,Cataluña,32,3207147,39085,27209,3234356,4132494,FA,Frente Amplio,#c2185b,312642,3
+barcelona,Barcelona,Cataluña,32,3207147,39085,27209,3234356,4132494,JUNTS,Junts,#20c0b2,282308,3
+barcelona,Barcelona,Cataluña,32,3207147,39085,27209,3234356,4132494,SALF,SALF,#7a4b2a,53423,0
+barcelona,Barcelona,Cataluña,32,3207147,39085,27209,3234356,4132494,ALHORA,Alhora,#9e9d24,40980,0
+barcelona,Barcelona,Cataluña,32,3207147,39085,27209,3234356,4132494,D21,D21,#546e7a,11384,0
+barcelona,Barcelona,Cataluña,32,3207147,39085,27209,3234356,4132494,FO,FO,#8d6e63,10839,0
+barcelona,Barcelona,Cataluña,32,3207147,39085,27209,3234356,4132494,PCTE,PCTE,#b71c1c,4643,0
+bizkaia,Bizkaia,País Vasco,8,722818,6338,5068,727886,909176,PSOE,PSOE,#e30613,205995,3
+bizkaia,Bizkaia,País Vasco,8,722818,6338,5068,727886,909176,BILDU,EH Bildu,#00a19a,204017,2
+bizkaia,Bizkaia,País Vasco,8,722818,6338,5068,727886,909176,PNV,PNV,#2e7d32,149914,2
+bizkaia,Bizkaia,País Vasco,8,722818,6338,5068,727886,909176,PP,PP,#1d84ce,103256,1
+bizkaia,Bizkaia,País Vasco,8,722818,6338,5068,727886,909176,VOX,Vox,#5ac035,25208,0
+bizkaia,Bizkaia,País Vasco,8,722818,6338,5068,727886,909176,FA,Frente Amplio,#c2185b,19310,0
+bizkaia,Bizkaia,País Vasco,8,722818,6338,5068,727886,909176,PODEMOS,Podemos,#6b2d83,2725,0
+bizkaia,Bizkaia,País Vasco,8,722818,6338,5068,727886,909176,PACMA,PACMA,#7cb342,2386,0
+bizkaia,Bizkaia,País Vasco,8,722818,6338,5068,727886,909176,FO,FO,#8d6e63,1856,0
+bizkaia,Bizkaia,País Vasco,8,722818,6338,5068,727886,909176,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,1137,0
+bizkaia,Bizkaia,País Vasco,8,722818,6338,5068,727886,909176,PCTE,PCTE,#b71c1c,676,0
+burgos,Burgos,Castilla y León,4,220961,4155,2930,223891,278214,PP,PP,#1d84ce,88831,2
+burgos,Burgos,Castilla y León,4,220961,4155,2930,223891,278214,PSOE,PSOE,#e30613,77382,2
+burgos,Burgos,Castilla y León,4,220961,4155,2930,223891,278214,VOX,Vox,#5ac035,37819,0
+burgos,Burgos,Castilla y León,4,220961,4155,2930,223891,278214,FA,Frente Amplio,#c2185b,6593,0
+burgos,Burgos,Castilla y León,4,220961,4155,2930,223891,278214,SALF,SALF,#7a4b2a,2781,0
+burgos,Burgos,Castilla y León,4,220961,4155,2930,223891,278214,FO,FO,#8d6e63,992,0
+burgos,Burgos,Castilla y León,4,220961,4155,2930,223891,278214,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,965,0
+burgos,Burgos,Castilla y León,4,220961,4155,2930,223891,278214,PODEMOS,Podemos,#6b2d83,945,0
+burgos,Burgos,Castilla y León,4,220961,4155,2930,223891,278214,PCTE,PCTE,#b71c1c,498,0
+caceres,Cáceres,Extremadura,4,251261,3320,4576,255837,321039,PSOE,PSOE,#e30613,96047,2
+caceres,Cáceres,Extremadura,4,251261,3320,4576,255837,321039,PP,PP,#1d84ce,95708,2
+caceres,Cáceres,Extremadura,4,251261,3320,4576,255837,321039,VOX,Vox,#5ac035,43715,0
+caceres,Cáceres,Extremadura,4,251261,3320,4576,255837,321039,FA,Frente Amplio,#c2185b,5268,0
+caceres,Cáceres,Extremadura,4,251261,3320,4576,255837,321039,SALF,SALF,#7a4b2a,3176,0
+caceres,Cáceres,Extremadura,4,251261,3320,4576,255837,321039,X_NEX,NEX,#9aa0a6,2010,0
+caceres,Cáceres,Extremadura,4,251261,3320,4576,255837,321039,PODEMOS,Podemos,#6b2d83,1171,0
+caceres,Cáceres,Extremadura,4,251261,3320,4576,255837,321039,FO,FO,#8d6e63,606,0
+caceres,Cáceres,Extremadura,4,251261,3320,4576,255837,321039,PCTE,PCTE,#b71c1c,240,0
+cadiz,Cádiz,Andalucía,8,756604,8902,7042,763646,1007030,PP,PP,#1d84ce,241889,3
+cadiz,Cádiz,Andalucía,8,756604,8902,7042,763646,1007030,PSOE,PSOE,#e30613,195205,2
+cadiz,Cádiz,Andalucía,8,756604,8902,7042,763646,1007030,VOX,Vox,#5ac035,149781,2
+cadiz,Cádiz,Andalucía,8,756604,8902,7042,763646,1007030,ADELANTE,Adelante And.,#2e9e6b,117288,1
+cadiz,Cádiz,Andalucía,8,756604,8902,7042,763646,1007030,SALF,SALF,#7a4b2a,21244,0
+cadiz,Cádiz,Andalucía,8,756604,8902,7042,763646,1007030,FA,Frente Amplio,#c2185b,14768,0
+cadiz,Cádiz,Andalucía,8,756604,8902,7042,763646,1007030,PACMA,PACMA,#7cb342,3218,0
+cadiz,Cádiz,Andalucía,8,756604,8902,7042,763646,1007030,PODEMOS,Podemos,#6b2d83,1594,0
+cadiz,Cádiz,Andalucía,8,756604,8902,7042,763646,1007030,FO,FO,#8d6e63,1337,0
+cadiz,Cádiz,Andalucía,8,756604,8902,7042,763646,1007030,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,799,0
+cadiz,Cádiz,Andalucía,8,756604,8902,7042,763646,1007030,PCTE,PCTE,#b71c1c,579,0
+cantabria,Cantabria,Cantabria,5,378554,6295,5679,384233,473141,PP,PP,#1d84ce,164195,2
+cantabria,Cantabria,Cantabria,5,378554,6295,5679,384233,473141,PSOE,PSOE,#e30613,131289,2
+cantabria,Cantabria,Cantabria,5,378554,6295,5679,384233,473141,VOX,Vox,#5ac035,62788,1
+cantabria,Cantabria,Cantabria,5,378554,6295,5679,384233,473141,FA,Frente Amplio,#c2185b,9612,0
+cantabria,Cantabria,Cantabria,5,378554,6295,5679,384233,473141,PODEMOS,Podemos,#6b2d83,1754,0
+cantabria,Cantabria,Cantabria,5,378554,6295,5679,384233,473141,FO,FO,#8d6e63,1738,0
+cantabria,Cantabria,Cantabria,5,378554,6295,5679,384233,473141,PCTE,PCTE,#b71c1c,883,0
+castellon-castello,Castellón/Castelló,Comunitat Valenciana,5,348174,4584,4084,352258,435013,PP,PP,#1d84ce,117506,2
+castellon-castello,Castellón/Castelló,Comunitat Valenciana,5,348174,4584,4084,352258,435013,PSOE,PSOE,#e30613,103030,2
+castellon-castello,Castellón/Castelló,Comunitat Valenciana,5,348174,4584,4084,352258,435013,VOX,Vox,#5ac035,70908,1
+castellon-castello,Castellón/Castelló,Comunitat Valenciana,5,348174,4584,4084,352258,435013,COMPROMIS,Compromís,#f07d00,40258,0
+castellon-castello,Castellón/Castelló,Comunitat Valenciana,5,348174,4584,4084,352258,435013,SALF,SALF,#7a4b2a,7287,0
+castellon-castello,Castellón/Castelló,Comunitat Valenciana,5,348174,4584,4084,352258,435013,PACMA,PACMA,#7cb342,1756,0
+castellon-castello,Castellón/Castelló,Comunitat Valenciana,5,348174,4584,4084,352258,435013,FO,FO,#8d6e63,1456,0
+castellon-castello,Castellón/Castelló,Comunitat Valenciana,5,348174,4584,4084,352258,435013,X_PARTIDOAUTNO,Partido Autónomos,#9aa0a6,636,0
+castellon-castello,Castellón/Castelló,Comunitat Valenciana,5,348174,4584,4084,352258,435013,PCTE,PCTE,#b71c1c,425,0
+castellon-castello,Castellón/Castelló,Comunitat Valenciana,5,348174,4584,4084,352258,435013,X_FEDELASJONS,Fe De Las Jons,#9aa0a6,328,0
+ceuta,Ceuta,Ceuta,1,45701,467,387,46088,62231,PP,PP,#1d84ce,20407,1
+ceuta,Ceuta,Ceuta,1,45701,467,387,46088,62231,PSOE,PSOE,#e30613,17221,0
+ceuta,Ceuta,Ceuta,1,45701,467,387,46088,62231,VOX,Vox,#5ac035,6921,0
+ceuta,Ceuta,Ceuta,1,45701,467,387,46088,62231,SALF,SALF,#7a4b2a,301,0
+ceuta,Ceuta,Ceuta,1,45701,467,387,46088,62231,X_PAZCASAYTRAB,"Paz,Casa Y Trabajo",#9aa0a6,220,0
+ceuta,Ceuta,Ceuta,1,45701,467,387,46088,62231,FO,FO,#8d6e63,164,0
+ciudad-real,Ciudad Real,Castilla-La Mancha,5,306955,5309,5430,312385,385578,PP,PP,#1d84ce,130827,2
+ciudad-real,Ciudad Real,Castilla-La Mancha,5,306955,5309,5430,312385,385578,PSOE,PSOE,#e30613,100872,2
+ciudad-real,Ciudad Real,Castilla-La Mancha,5,306955,5309,5430,312385,385578,VOX,Vox,#5ac035,60371,1
+ciudad-real,Ciudad Real,Castilla-La Mancha,5,306955,5309,5430,312385,385578,FA,Frente Amplio,#c2185b,7259,0
+ciudad-real,Ciudad Real,Castilla-La Mancha,5,306955,5309,5430,312385,385578,FO,FO,#8d6e63,1342,0
+ciudad-real,Ciudad Real,Castilla-La Mancha,5,306955,5309,5430,312385,385578,PODEMOS,Podemos,#6b2d83,975,0
+cordoba,Córdoba,Andalucía,6,499549,5738,6681,506230,627827,PP,PP,#1d84ce,183775,3
+cordoba,Córdoba,Andalucía,6,499549,5738,6681,506230,627827,PSOE,PSOE,#e30613,138949,2
+cordoba,Córdoba,Andalucía,6,499549,5738,6681,506230,627827,VOX,Vox,#5ac035,89237,1
+cordoba,Córdoba,Andalucía,6,499549,5738,6681,506230,627827,ADELANTE,Adelante And.,#2e9e6b,48715,0
+cordoba,Córdoba,Andalucía,6,499549,5738,6681,506230,627827,FA,Frente Amplio,#c2185b,17172,0
+cordoba,Córdoba,Andalucía,6,499549,5738,6681,506230,627827,SALF,SALF,#7a4b2a,10362,0
+cordoba,Córdoba,Andalucía,6,499549,5738,6681,506230,627827,PACMA,PACMA,#7cb342,1467,0
+cordoba,Córdoba,Andalucía,6,499549,5738,6681,506230,627827,PODEMOS,Podemos,#6b2d83,1179,0
+cordoba,Córdoba,Andalucía,6,499549,5738,6681,506230,627827,X_ESCAOSENBLAN,Escaños En Blanco,#9aa0a6,986,0
+cordoba,Córdoba,Andalucía,6,499549,5738,6681,506230,627827,FO,FO,#8d6e63,937,0
+cordoba,Córdoba,Andalucía,6,499549,5738,6681,506230,627827,PCTE,PCTE,#b71c1c,678,0
+cordoba,Córdoba,Andalucía,6,499549,5738,6681,506230,627827,X_FEDELASJONS,Fe De Las Jons,#9aa0a6,354,0
+cuenca,Cuenca,Castilla-La Mancha,3,119685,1869,1798,121483,147724,PP,PP,#1d84ce,47174,1
+cuenca,Cuenca,Castilla-La Mancha,3,119685,1869,1798,121483,147724,PSOE,PSOE,#e30613,41932,1
+cuenca,Cuenca,Castilla-La Mancha,3,119685,1869,1798,121483,147724,VOX,Vox,#5ac035,23917,1
+cuenca,Cuenca,Castilla-La Mancha,3,119685,1869,1798,121483,147724,FA,Frente Amplio,#c2185b,2187,0
+cuenca,Cuenca,Castilla-La Mancha,3,119685,1869,1798,121483,147724,SALF,SALF,#7a4b2a,1333,0
+cuenca,Cuenca,Castilla-La Mancha,3,119685,1869,1798,121483,147724,PODEMOS,Podemos,#6b2d83,408,0
+cuenca,Cuenca,Castilla-La Mancha,3,119685,1869,1798,121483,147724,PACMA,PACMA,#7cb342,364,0
+cuenca,Cuenca,Castilla-La Mancha,3,119685,1869,1798,121483,147724,FO,FO,#8d6e63,244,0
+cuenca,Cuenca,Castilla-La Mancha,3,119685,1869,1798,121483,147724,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,163,0
+cuenca,Cuenca,Castilla-La Mancha,3,119685,1869,1798,121483,147724,PCTE,PCTE,#b71c1c,94,0
+gipuzkoa,Gipuzkoa,País Vasco,6,442035,3429,2334,444369,561839,BILDU,EH Bildu,#00a19a,170527,3
+gipuzkoa,Gipuzkoa,País Vasco,6,442035,3429,2334,444369,561839,PSOE,PSOE,#e30613,111646,2
+gipuzkoa,Gipuzkoa,País Vasco,6,442035,3429,2334,444369,561839,PNV,PNV,#2e7d32,80427,1
+gipuzkoa,Gipuzkoa,País Vasco,6,442035,3429,2334,444369,561839,PP,PP,#1d84ce,48664,0
+gipuzkoa,Gipuzkoa,País Vasco,6,442035,3429,2334,444369,561839,VOX,Vox,#5ac035,11602,0
+gipuzkoa,Gipuzkoa,País Vasco,6,442035,3429,2334,444369,561839,FA,Frente Amplio,#c2185b,9497,0
+gipuzkoa,Gipuzkoa,País Vasco,6,442035,3429,2334,444369,561839,PODEMOS,Podemos,#6b2d83,1668,0
+gipuzkoa,Gipuzkoa,País Vasco,6,442035,3429,2334,444369,561839,X_ESCAOSENBLAN,Escaños En Blanco,#9aa0a6,1600,0
+gipuzkoa,Gipuzkoa,País Vasco,6,442035,3429,2334,444369,561839,PACMA,PACMA,#7cb342,1460,0
+gipuzkoa,Gipuzkoa,País Vasco,6,442035,3429,2334,444369,561839,FO,FO,#8d6e63,1153,0
+gipuzkoa,Gipuzkoa,País Vasco,6,442035,3429,2334,444369,561839,PCTE,PCTE,#b71c1c,362,0
+girona,Girona,Cataluña,6,398261,4894,5274,403535,545015,PSOE,PSOE,#e30613,113122,2
+girona,Girona,Cataluña,6,398261,4894,5274,403535,545015,ERC,ERC,#f2b600,81338,1
+girona,Girona,Cataluña,6,398261,4894,5274,403535,545015,JUNTS,Junts,#20c0b2,70905,1
+girona,Girona,Cataluña,6,398261,4894,5274,403535,545015,PP,PP,#1d84ce,49878,1
+girona,Girona,Cataluña,6,398261,4894,5274,403535,545015,VOX,Vox,#5ac035,49119,1
+girona,Girona,Cataluña,6,398261,4894,5274,403535,545015,FA,Frente Amplio,#c2185b,16773,0
+girona,Girona,Cataluña,6,398261,4894,5274,403535,545015,ALHORA,Alhora,#9e9d24,6959,0
+girona,Girona,Cataluña,6,398261,4894,5274,403535,545015,PACMA,PACMA,#7cb342,3377,0
+girona,Girona,Cataluña,6,398261,4894,5274,403535,545015,FO,FO,#8d6e63,1243,0
+girona,Girona,Cataluña,6,398261,4894,5274,403535,545015,PCTE,PCTE,#b71c1c,653,0
+granada,Granada,Andalucía,7,578347,5975,6162,584509,728577,PP,PP,#1d84ce,201709,3
+granada,Granada,Andalucía,7,578347,5975,6162,584509,728577,PSOE,PSOE,#e30613,172788,2
+granada,Granada,Andalucía,7,578347,5975,6162,584509,728577,VOX,Vox,#5ac035,121281,2
+granada,Granada,Andalucía,7,578347,5975,6162,584509,728577,ADELANTE,Adelante And.,#2e9e6b,46051,0
+granada,Granada,Andalucía,7,578347,5975,6162,584509,728577,FA,Frente Amplio,#c2185b,13363,0
+granada,Granada,Andalucía,7,578347,5975,6162,584509,728577,SALF,SALF,#7a4b2a,11504,0
+granada,Granada,Andalucía,7,578347,5975,6162,584509,728577,PACMA,PACMA,#7cb342,1802,0
+granada,Granada,Andalucía,7,578347,5975,6162,584509,728577,PODEMOS,Podemos,#6b2d83,1653,0
+granada,Granada,Andalucía,7,578347,5975,6162,584509,728577,FO,FO,#8d6e63,966,0
+granada,Granada,Andalucía,7,578347,5975,6162,584509,728577,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,668,0
+granada,Granada,Andalucía,7,578347,5975,6162,584509,728577,PCTE,PCTE,#b71c1c,587,0
+guadalajara,Guadalajara,Castilla-La Mancha,3,164375,2627,2400,166775,202513,PP,PP,#1d84ce,59291,1
+guadalajara,Guadalajara,Castilla-La Mancha,3,164375,2627,2400,166775,202513,PSOE,PSOE,#e30613,52797,1
+guadalajara,Guadalajara,Castilla-La Mancha,3,164375,2627,2400,166775,202513,VOX,Vox,#5ac035,37405,1
+guadalajara,Guadalajara,Castilla-La Mancha,3,164375,2627,2400,166775,202513,FA,Frente Amplio,#c2185b,6020,0
+guadalajara,Guadalajara,Castilla-La Mancha,3,164375,2627,2400,166775,202513,SALF,SALF,#7a4b2a,3721,0
+guadalajara,Guadalajara,Castilla-La Mancha,3,164375,2627,2400,166775,202513,PODEMOS,Podemos,#6b2d83,846,0
+guadalajara,Guadalajara,Castilla-La Mancha,3,164375,2627,2400,166775,202513,FO,FO,#8d6e63,596,0
+guadalajara,Guadalajara,Castilla-La Mancha,3,164375,2627,2400,166775,202513,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,525,0
+guadalajara,Guadalajara,Castilla-La Mancha,3,164375,2627,2400,166775,202513,PCTE,PCTE,#b71c1c,288,0
+guadalajara,Guadalajara,Castilla-La Mancha,3,164375,2627,2400,166775,202513,X_FEDELASJONS,Fe De Las Jons,#9aa0a6,259,0
+huelva,Huelva,Andalucía,5,303873,3709,4477,308350,399651,PP,PP,#1d84ce,103287,2
+huelva,Huelva,Andalucía,5,303873,3709,4477,308350,399651,PSOE,PSOE,#e30613,97525,2
+huelva,Huelva,Andalucía,5,303873,3709,4477,308350,399651,VOX,Vox,#5ac035,61988,1
+huelva,Huelva,Andalucía,5,303873,3709,4477,308350,399651,ADELANTE,Adelante And.,#2e9e6b,21972,0
+huelva,Huelva,Andalucía,5,303873,3709,4477,308350,399651,SALF,SALF,#7a4b2a,7620,0
+huelva,Huelva,Andalucía,5,303873,3709,4477,308350,399651,FA,Frente Amplio,#c2185b,5188,0
+huelva,Huelva,Andalucía,5,303873,3709,4477,308350,399651,PACMA,PACMA,#7cb342,1102,0
+huelva,Huelva,Andalucía,5,303873,3709,4477,308350,399651,PODEMOS,Podemos,#6b2d83,771,0
+huelva,Huelva,Andalucía,5,303873,3709,4477,308350,399651,FO,FO,#8d6e63,477,0
+huelva,Huelva,Andalucía,5,303873,3709,4477,308350,399651,PCTE,PCTE,#b71c1c,234,0
+huesca,Huesca,Aragón,3,129270,2308,1533,130803,166250,PP,PP,#1d84ce,49058,2
+huesca,Huesca,Aragón,3,129270,2308,1533,130803,166250,PSOE,PSOE,#e30613,44357,1
+huesca,Huesca,Aragón,3,129270,2308,1533,130803,166250,VOX,Vox,#5ac035,21930,0
+huesca,Huesca,Aragón,3,129270,2308,1533,130803,166250,FA,Frente Amplio,#c2185b,7844,0
+huesca,Huesca,Aragón,3,129270,2308,1533,130803,166250,SALF,SALF,#7a4b2a,1684,0
+huesca,Huesca,Aragón,3,129270,2308,1533,130803,166250,PODEMOS,Podemos,#6b2d83,522,0
+huesca,Huesca,Aragón,3,129270,2308,1533,130803,166250,FO,FO,#8d6e63,509,0
+huesca,Huesca,Aragón,3,129270,2308,1533,130803,166250,PACMA,PACMA,#7cb342,483,0
+huesca,Huesca,Aragón,3,129270,2308,1533,130803,166250,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,228,0
+huesca,Huesca,Aragón,3,129270,2308,1533,130803,166250,FIA,FIA,#9e9e9e,179,0
+huesca,Huesca,Aragón,3,129270,2308,1533,130803,166250,PCTE,PCTE,#b71c1c,168,0
+illes-balears,Illes Balears,Illes Balears,8,595456,9181,6680,602136,828523,PP,PP,#1d84ce,205728,3
+illes-balears,Illes Balears,Illes Balears,8,595456,9181,6680,602136,828523,PSOE,PSOE,#e30613,163370,2
+illes-balears,Illes Balears,Illes Balears,8,595456,9181,6680,602136,828523,VOX,Vox,#5ac035,120627,2
+illes-balears,Illes Balears,Illes Balears,8,595456,9181,6680,602136,828523,FA,Frente Amplio,#c2185b,76139,1
+illes-balears,Illes Balears,Illes Balears,8,595456,9181,6680,602136,828523,SALF,SALF,#7a4b2a,16065,0
+illes-balears,Illes Balears,Illes Balears,8,595456,9181,6680,602136,828523,FO,FO,#8d6e63,3030,0
+illes-balears,Illes Balears,Illes Balears,8,595456,9181,6680,602136,828523,PCTE,PCTE,#b71c1c,1316,0
+jaen,Jaén,Andalucía,5,400275,4251,5379,405654,500508,PP,PP,#1d84ce,145634,2
+jaen,Jaén,Andalucía,5,400275,4251,5379,405654,500508,PSOE,PSOE,#e30613,136908,2
+jaen,Jaén,Andalucía,5,400275,4251,5379,405654,500508,VOX,Vox,#5ac035,80313,1
+jaen,Jaén,Andalucía,5,400275,4251,5379,405654,500508,ADELANTE,Adelante And.,#2e9e6b,14798,0
+jaen,Jaén,Andalucía,5,400275,4251,5379,405654,500508,FA,Frente Amplio,#c2185b,8009,0
+jaen,Jaén,Andalucía,5,400275,4251,5379,405654,500508,SALF,SALF,#7a4b2a,6429,0
+jaen,Jaén,Andalucía,5,400275,4251,5379,405654,500508,PACMA,PACMA,#7cb342,1329,0
+jaen,Jaén,Andalucía,5,400275,4251,5379,405654,500508,PODEMOS,Podemos,#6b2d83,1178,0
+jaen,Jaén,Andalucía,5,400275,4251,5379,405654,500508,FO,FO,#8d6e63,623,0
+jaen,Jaén,Andalucía,5,400275,4251,5379,405654,500508,PCTE,PCTE,#b71c1c,462,0
+jaen,Jaén,Andalucía,5,400275,4251,5379,405654,500508,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,341,0
+la-rioja,La Rioja,La Rioja,4,193011,2939,2559,195570,238458,PP,PP,#1d84ce,75654,2
+la-rioja,La Rioja,La Rioja,4,193011,2939,2559,195570,238458,PSOE,PSOE,#e30613,71070,2
+la-rioja,La Rioja,La Rioja,4,193011,2939,2559,195570,238458,VOX,Vox,#5ac035,34072,0
+la-rioja,La Rioja,La Rioja,4,193011,2939,2559,195570,238458,FA,Frente Amplio,#c2185b,4387,0
+la-rioja,La Rioja,La Rioja,4,193011,2939,2559,195570,238458,SALF,SALF,#7a4b2a,1901,0
+la-rioja,La Rioja,La Rioja,4,193011,2939,2559,195570,238458,X_ESCAOSENBLAN,Escaños En Blanco,#9aa0a6,917,0
+la-rioja,La Rioja,La Rioja,4,193011,2939,2559,195570,238458,PACMA,PACMA,#7cb342,698,0
+la-rioja,La Rioja,La Rioja,4,193011,2939,2559,195570,238458,PODEMOS,Podemos,#6b2d83,602,0
+la-rioja,La Rioja,La Rioja,4,193011,2939,2559,195570,238458,FO,FO,#8d6e63,473,0
+la-rioja,La Rioja,La Rioja,4,193011,2939,2559,195570,238458,PCTE,PCTE,#b71c1c,298,0
+las-palmas,Las Palmas,Canarias,8,634288,4980,6670,640958,872890,PSOE,PSOE,#e30613,183235,3
+las-palmas,Las Palmas,Canarias,8,634288,4980,6670,640958,872890,PP,PP,#1d84ce,178195,2
+las-palmas,Las Palmas,Canarias,8,634288,4980,6670,640958,872890,VOX,Vox,#5ac035,121091,2
+las-palmas,Las Palmas,Canarias,8,634288,4980,6670,640958,872890,CC,CC,#ffd400,69624,1
+las-palmas,Las Palmas,Canarias,8,634288,4980,6670,640958,872890,NCBC,NC-BC,#8e24aa,47309,0
+las-palmas,Las Palmas,Canarias,8,634288,4980,6670,640958,872890,SALF,SALF,#7a4b2a,18102,0
+las-palmas,Las Palmas,Canarias,8,634288,4980,6670,640958,872890,PACMA,PACMA,#7cb342,2885,0
+las-palmas,Las Palmas,Canarias,8,634288,4980,6670,640958,872890,X_DRG,D.R.G,#9aa0a6,2636,0
+las-palmas,Las Palmas,Canarias,8,634288,4980,6670,640958,872890,FO,FO,#8d6e63,1836,0
+las-palmas,Las Palmas,Canarias,8,634288,4980,6670,640958,872890,X_ESCAOSENBLAN,Escaños En Blanco,#9aa0a6,1168,0
+las-palmas,Las Palmas,Canarias,8,634288,4980,6670,640958,872890,X_LIB,LIB,#9aa0a6,1132,0
+las-palmas,Las Palmas,Canarias,8,634288,4980,6670,640958,872890,X_PCPC,PCPC,#9aa0a6,963,0
+las-palmas,Las Palmas,Canarias,8,634288,4980,6670,640958,872890,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,675,0
+las-palmas,Las Palmas,Canarias,8,634288,4980,6670,640958,872890,PCTE,PCTE,#b71c1c,457,0
+leon,León,Castilla y León,4,290425,4526,3526,293951,370867,PP,PP,#1d84ce,115155,2
+leon,León,Castilla y León,4,290425,4526,3526,293951,370867,PSOE,PSOE,#e30613,106084,2
+leon,León,Castilla y León,4,290425,4526,3526,293951,370867,VOX,Vox,#5ac035,49233,0
+leon,León,Castilla y León,4,290425,4526,3526,293951,370867,FA,Frente Amplio,#c2185b,6045,0
+leon,León,Castilla y León,4,290425,4526,3526,293951,370867,SALF,SALF,#7a4b2a,3053,0
+leon,León,Castilla y León,4,290425,4526,3526,293951,370867,X_PREPAL,Prepal,#9aa0a6,1749,0
+leon,León,Castilla y León,4,290425,4526,3526,293951,370867,PODEMOS,Podemos,#6b2d83,1000,0
+leon,León,Castilla y León,4,290425,4526,3526,293951,370867,PACMA,PACMA,#7cb342,865,0
+leon,León,Castilla y León,4,290425,4526,3526,293951,370867,X_ESCAOSENBLAN,Escaños En Blanco,#9aa0a6,856,0
+leon,León,Castilla y León,4,290425,4526,3526,293951,370867,X_PALANTRE,P. Alantre,#9aa0a6,728,0
+leon,León,Castilla y León,4,290425,4526,3526,293951,370867,FO,FO,#8d6e63,689,0
+leon,León,Castilla y León,4,290425,4526,3526,293951,370867,PCTE,PCTE,#b71c1c,442,0
+lleida,Lleida,Cataluña,4,219963,2958,2728,,,PSOE,PSOE,#e30613,60244,1
+lleida,Lleida,Cataluña,4,219963,2958,2728,,,ERC,ERC,#f2b600,51467,1
+lleida,Lleida,Cataluña,4,219963,2958,2728,,,PP,PP,#1d84ce,37510,1
+lleida,Lleida,Cataluña,4,219963,2958,2728,,,JUNTS,Junts,#20c0b2,34823,1
+lleida,Lleida,Cataluña,4,219963,2958,2728,,,VOX,Vox,#5ac035,22493,0
+lleida,Lleida,Cataluña,4,219963,2958,2728,,,FA,Frente Amplio,#c2185b,5517,0
+lleida,Lleida,Cataluña,4,219963,2958,2728,,,ALHORA,Alhora,#9e9d24,2632,0
+lleida,Lleida,Cataluña,4,219963,2958,2728,,,PACMA,PACMA,#7cb342,1343,0
+lleida,Lleida,Cataluña,4,219963,2958,2728,,,FO,FO,#8d6e63,636,0
+lleida,Lleida,Cataluña,4,219963,2958,2728,,,PCTE,PCTE,#b71c1c,340,0
+lugo,Lugo,Galicia,4,205879,2503,2687,208566,264082,PP,PP,#1d84ce,102807,3
+lugo,Lugo,Galicia,4,205879,2503,2687,208566,264082,PSOE,PSOE,#e30613,61268,1
+lugo,Lugo,Galicia,4,205879,2503,2687,208566,264082,BNG,BNG,#76b4e0,24284,0
+lugo,Lugo,Galicia,4,205879,2503,2687,208566,264082,VOX,Vox,#5ac035,11447,0
+lugo,Lugo,Galicia,4,205879,2503,2687,208566,264082,FA,Frente Amplio,#c2185b,1550,0
+lugo,Lugo,Galicia,4,205879,2503,2687,208566,264082,SALF,SALF,#7a4b2a,1311,0
+lugo,Lugo,Galicia,4,205879,2503,2687,208566,264082,FO,FO,#8d6e63,396,0
+lugo,Lugo,Galicia,4,205879,2503,2687,208566,264082,PODEMOS,Podemos,#6b2d83,313,0
+madrid,Madrid,Comunidad de Madrid,38,4146288,55898,36358,4182646,5036558,PP,PP,#1d84ce,1660453,17
+madrid,Madrid,Comunidad de Madrid,38,4146288,55898,36358,4182646,5036558,PSOE,PSOE,#e30613,1044641,10
+madrid,Madrid,Comunidad de Madrid,38,4146288,55898,36358,4182646,5036558,VOX,Vox,#5ac035,669480,6
+madrid,Madrid,Comunidad de Madrid,38,4146288,55898,36358,4182646,5036558,FA,Frente Amplio,#c2185b,513897,5
+madrid,Madrid,Comunidad de Madrid,38,4146288,55898,36358,4182646,5036558,SALF,SALF,#7a4b2a,62033,0
+madrid,Madrid,Comunidad de Madrid,38,4146288,55898,36358,4182646,5036558,D21,D21,#546e7a,41878,0
+madrid,Madrid,Comunidad de Madrid,38,4146288,55898,36358,4182646,5036558,PODEMOS,Podemos,#6b2d83,41526,0
+madrid,Madrid,Comunidad de Madrid,38,4146288,55898,36358,4182646,5036558,PACMA,PACMA,#7cb342,18265,0
+madrid,Madrid,Comunidad de Madrid,38,4146288,55898,36358,4182646,5036558,FO,FO,#8d6e63,15559,0
+madrid,Madrid,Comunidad de Madrid,38,4146288,55898,36358,4182646,5036558,X_IE,IE,#9aa0a6,6686,0
+madrid,Madrid,Comunidad de Madrid,38,4146288,55898,36358,4182646,5036558,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,5254,0
+madrid,Madrid,Comunidad de Madrid,38,4146288,55898,36358,4182646,5036558,X_FEDELASJONS,Fe De Las Jons,#9aa0a6,4453,0
+madrid,Madrid,Comunidad de Madrid,38,4146288,55898,36358,4182646,5036558,PCTE,PCTE,#b71c1c,3958,0
+madrid,Madrid,Comunidad de Madrid,38,4146288,55898,36358,4182646,5036558,X_PH,PH,#9aa0a6,2307,0
+malaga,Málaga,Andalucía,11,934443,10356,9613,944056,1218788,PP,PP,#1d84ce,332746,4
+malaga,Málaga,Andalucía,11,934443,10356,9613,944056,1218788,PSOE,PSOE,#e30613,219759,3
+malaga,Málaga,Andalucía,11,934443,10356,9613,944056,1218788,VOX,Vox,#5ac035,204825,3
+malaga,Málaga,Andalucía,11,934443,10356,9613,944056,1218788,ADELANTE,Adelante And.,#2e9e6b,103562,1
+malaga,Málaga,Andalucía,11,934443,10356,9613,944056,1218788,FA,Frente Amplio,#c2185b,26617,0
+malaga,Málaga,Andalucía,11,934443,10356,9613,944056,1218788,SALF,SALF,#7a4b2a,25630,0
+malaga,Málaga,Andalucía,11,934443,10356,9613,944056,1218788,PACMA,PACMA,#7cb342,4850,0
+malaga,Málaga,Andalucía,11,934443,10356,9613,944056,1218788,PODEMOS,Podemos,#6b2d83,2273,0
+malaga,Málaga,Andalucía,11,934443,10356,9613,944056,1218788,FO,FO,#8d6e63,1568,0
+malaga,Málaga,Andalucía,11,934443,10356,9613,944056,1218788,X_29,29,#9aa0a6,1501,0
+malaga,Málaga,Andalucía,11,934443,10356,9613,944056,1218788,PCTE,PCTE,#b71c1c,756,0
+melilla,Melilla,Melilla,1,39972,439,363,40335,57087,PSOE,PSOE,#e30613,19990,1
+melilla,Melilla,Melilla,1,39972,439,363,40335,57087,PP,PP,#1d84ce,15308,0
+melilla,Melilla,Melilla,1,39972,439,363,40335,57087,VOX,Vox,#5ac035,3681,0
+melilla,Melilla,Melilla,1,39972,439,363,40335,57087,SALF,SALF,#7a4b2a,423,0
+melilla,Melilla,Melilla,1,39972,439,363,40335,57087,FO,FO,#8d6e63,131,0
+murcia,Murcia,Región de Murcia,10,872788,9653,9459,882247,1099584,PP,PP,#1d84ce,352523,4
+murcia,Murcia,Región de Murcia,10,872788,9653,9459,882247,1099584,PSOE,PSOE,#e30613,229612,3
+murcia,Murcia,Región de Murcia,10,872788,9653,9459,882247,1099584,VOX,Vox,#5ac035,217539,3
+murcia,Murcia,Región de Murcia,10,872788,9653,9459,882247,1099584,FA,Frente Amplio,#c2185b,32263,0
+murcia,Murcia,Región de Murcia,10,872788,9653,9459,882247,1099584,SALF,SALF,#7a4b2a,18881,0
+murcia,Murcia,Región de Murcia,10,872788,9653,9459,882247,1099584,X_ESCAOSENBLAN,Escaños En Blanco,#9aa0a6,3901,0
+murcia,Murcia,Región de Murcia,10,872788,9653,9459,882247,1099584,PODEMOS,Podemos,#6b2d83,3228,0
+murcia,Murcia,Región de Murcia,10,872788,9653,9459,882247,1099584,FO,FO,#8d6e63,2577,0
+murcia,Murcia,Región de Murcia,10,872788,9653,9459,882247,1099584,X_3E,3e,#9aa0a6,1648,0
+murcia,Murcia,Región de Murcia,10,872788,9653,9459,882247,1099584,PCTE,PCTE,#b71c1c,963,0
+navarra,Navarra,Navarra,5,396061,5841,4023,400084,500298,PSOE,PSOE,#e30613,125518,2
+navarra,Navarra,Navarra,5,396061,5841,4023,400084,500298,UPN,UPN,#3a5aa8,118540,2
+navarra,Navarra,Navarra,5,396061,5841,4023,400084,500298,BILDU,EH Bildu,#00a19a,85558,1
+navarra,Navarra,Navarra,5,396061,5841,4023,400084,500298,VOX,Vox,#5ac035,32022,0
+navarra,Navarra,Navarra,5,396061,5841,4023,400084,500298,FA,Frente Amplio,#c2185b,13789,0
+navarra,Navarra,Navarra,5,396061,5841,4023,400084,500298,X_GEROABAI,Geroa Bai,#9aa0a6,6090,0
+navarra,Navarra,Navarra,5,396061,5841,4023,400084,500298,SALF,SALF,#7a4b2a,3019,0
+navarra,Navarra,Navarra,5,396061,5841,4023,400084,500298,PODEMOS,Podemos,#6b2d83,1457,0
+navarra,Navarra,Navarra,5,396061,5841,4023,400084,500298,PACMA,PACMA,#7cb342,1275,0
+navarra,Navarra,Navarra,5,396061,5841,4023,400084,500298,FO,FO,#8d6e63,1199,0
+navarra,Navarra,Navarra,5,396061,5841,4023,400084,500298,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,962,0
+navarra,Navarra,Navarra,5,396061,5841,4023,400084,500298,X_EGUZKILORE,Eguzkilore,#9aa0a6,412,0
+navarra,Navarra,Navarra,5,396061,5841,4023,400084,500298,PCTE,PCTE,#b71c1c,379,0
+ourense,Ourense,Galicia,4,192385,2355,2040,194425,249092,PP,PP,#1d84ce,96775,3
+ourense,Ourense,Galicia,4,192385,2355,2040,194425,249092,PSOE,PSOE,#e30613,56507,1
+ourense,Ourense,Galicia,4,192385,2355,2040,194425,249092,BNG,BNG,#76b4e0,22282,0
+ourense,Ourense,Galicia,4,192385,2355,2040,194425,249092,VOX,Vox,#5ac035,11065,0
+ourense,Ourense,Galicia,4,192385,2355,2040,194425,249092,FA,Frente Amplio,#c2185b,1312,0
+ourense,Ourense,Galicia,4,192385,2355,2040,194425,249092,SALF,SALF,#7a4b2a,1249,0
+ourense,Ourense,Galicia,4,192385,2355,2040,194425,249092,FO,FO,#8d6e63,313,0
+ourense,Ourense,Galicia,4,192385,2355,2040,194425,249092,PODEMOS,Podemos,#6b2d83,253,0
+ourense,Ourense,Galicia,4,192385,2355,2040,194425,249092,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,187,0
+ourense,Ourense,Galicia,4,192385,2355,2040,194425,249092,PCTE,PCTE,#b71c1c,87,0
+palencia,Palencia,Castilla y León,3,103062,1761,1336,104398,128712,PP,PP,#1d84ce,43753,2
+palencia,Palencia,Castilla y León,3,103062,1761,1336,104398,128712,PSOE,PSOE,#e30613,35412,1
+palencia,Palencia,Castilla y León,3,103062,1761,1336,104398,128712,VOX,Vox,#5ac035,17426,0
+palencia,Palencia,Castilla y León,3,103062,1761,1336,104398,128712,FA,Frente Amplio,#c2185b,2102,0
+palencia,Palencia,Castilla y León,3,103062,1761,1336,104398,128712,SALF,SALF,#7a4b2a,1157,0
+palencia,Palencia,Castilla y León,3,103062,1761,1336,104398,128712,X_ESCAOSENBLAN,Escaños En Blanco,#9aa0a6,373,0
+palencia,Palencia,Castilla y León,3,103062,1761,1336,104398,128712,PODEMOS,Podemos,#6b2d83,344,0
+palencia,Palencia,Castilla y León,3,103062,1761,1336,104398,128712,FO,FO,#8d6e63,285,0
+palencia,Palencia,Castilla y León,3,103062,1761,1336,104398,128712,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,227,0
+palencia,Palencia,Castilla y León,3,103062,1761,1336,104398,128712,PCTE,PCTE,#b71c1c,114,0
+palencia,Palencia,Castilla y León,3,103062,1761,1336,104398,128712,X_FEDELASJONS,Fe De Las Jons,#9aa0a6,108,0
+pontevedra,Pontevedra,Galicia,7,615373,7078,7124,622497,776140,PP,PP,#1d84ce,240551,3
+pontevedra,Pontevedra,Galicia,7,615373,7078,7124,622497,776140,PSOE,PSOE,#e30613,195824,3
+pontevedra,Pontevedra,Galicia,7,615373,7078,7124,622497,776140,BNG,BNG,#76b4e0,105141,1
+pontevedra,Pontevedra,Galicia,7,615373,7078,7124,622497,776140,VOX,Vox,#5ac035,42628,0
+pontevedra,Pontevedra,Galicia,7,615373,7078,7124,622497,776140,FA,Frente Amplio,#c2185b,13161,0
+pontevedra,Pontevedra,Galicia,7,615373,7078,7124,622497,776140,SALF,SALF,#7a4b2a,6114,0
+pontevedra,Pontevedra,Galicia,7,615373,7078,7124,622497,776140,PODEMOS,Podemos,#6b2d83,1635,0
+pontevedra,Pontevedra,Galicia,7,615373,7078,7124,622497,776140,X_ESCAOSENBLAN,Escaños En Blanco,#9aa0a6,1448,0
+pontevedra,Pontevedra,Galicia,7,615373,7078,7124,622497,776140,FO,FO,#8d6e63,1360,0
+pontevedra,Pontevedra,Galicia,7,615373,7078,7124,622497,776140,PCTE,PCTE,#b71c1c,433,0
+salamanca,Salamanca,Castilla y León,4,214495,3395,2573,217068,268150,PP,PP,#1d84ce,101267,2
+salamanca,Salamanca,Castilla y León,4,214495,3395,2573,217068,268150,PSOE,PSOE,#e30613,64277,1
+salamanca,Salamanca,Castilla y León,4,214495,3395,2573,217068,268150,VOX,Vox,#5ac035,37424,1
+salamanca,Salamanca,Castilla y León,4,214495,3395,2573,217068,268150,FA,Frente Amplio,#c2185b,3843,0
+salamanca,Salamanca,Castilla y León,4,214495,3395,2573,217068,268150,SALF,SALF,#7a4b2a,2100,0
+salamanca,Salamanca,Castilla y León,4,214495,3395,2573,217068,268150,X_PREPAL,Prepal,#9aa0a6,742,0
+salamanca,Salamanca,Castilla y León,4,214495,3395,2573,217068,268150,PODEMOS,Podemos,#6b2d83,698,0
+salamanca,Salamanca,Castilla y León,4,214495,3395,2573,217068,268150,FO,FO,#8d6e63,455,0
+salamanca,Salamanca,Castilla y León,4,214495,3395,2573,217068,268150,PCTE,PCTE,#b71c1c,294,0
+santa-cruz-de-tenerife,Santa Cruz de Tenerife,Canarias,7,588253,4914,5505,593758,801955,PSOE,PSOE,#e30613,176703,3
+santa-cruz-de-tenerife,Santa Cruz de Tenerife,Canarias,7,588253,4914,5505,593758,801955,PP,PP,#1d84ce,175015,2
+santa-cruz-de-tenerife,Santa Cruz de Tenerife,Canarias,7,588253,4914,5505,593758,801955,VOX,Vox,#5ac035,114649,1
+santa-cruz-de-tenerife,Santa Cruz de Tenerife,Canarias,7,588253,4914,5505,593758,801955,CC,CC,#ffd400,59442,1
+santa-cruz-de-tenerife,Santa Cruz de Tenerife,Canarias,7,588253,4914,5505,593758,801955,NCBC,NC-BC,#8e24aa,30048,0
+santa-cruz-de-tenerife,Santa Cruz de Tenerife,Canarias,7,588253,4914,5505,593758,801955,SALF,SALF,#7a4b2a,16137,0
+santa-cruz-de-tenerife,Santa Cruz de Tenerife,Canarias,7,588253,4914,5505,593758,801955,X_DRG,D.R.G,#9aa0a6,4662,0
+santa-cruz-de-tenerife,Santa Cruz de Tenerife,Canarias,7,588253,4914,5505,593758,801955,PACMA,PACMA,#7cb342,3258,0
+santa-cruz-de-tenerife,Santa Cruz de Tenerife,Canarias,7,588253,4914,5505,593758,801955,FO,FO,#8d6e63,1524,0
+santa-cruz-de-tenerife,Santa Cruz de Tenerife,Canarias,7,588253,4914,5505,593758,801955,X_LIB,LIB,#9aa0a6,913,0
+santa-cruz-de-tenerife,Santa Cruz de Tenerife,Canarias,7,588253,4914,5505,593758,801955,PCTE,PCTE,#b71c1c,505,0
+santa-cruz-de-tenerife,Santa Cruz de Tenerife,Canarias,7,588253,4914,5505,593758,801955,X_PARTIDOAUTNO,Partido Autónomos,#9aa0a6,483,0
+segovia,Segovia,Castilla y León,3,95291,1528,1527,96818,117269,PP,PP,#1d84ce,41541,2
+segovia,Segovia,Castilla y León,3,95291,1528,1527,96818,117269,PSOE,PSOE,#e30613,30262,1
+segovia,Segovia,Castilla y León,3,95291,1528,1527,96818,117269,VOX,Vox,#5ac035,16867,0
+segovia,Segovia,Castilla y León,3,95291,1528,1527,96818,117269,FA,Frente Amplio,#c2185b,2636,0
+segovia,Segovia,Castilla y León,3,95291,1528,1527,96818,117269,SALF,SALF,#7a4b2a,1108,0
+segovia,Segovia,Castilla y León,3,95291,1528,1527,96818,117269,PODEMOS,Podemos,#6b2d83,429,0
+segovia,Segovia,Castilla y León,3,95291,1528,1527,96818,117269,FO,FO,#8d6e63,293,0
+segovia,Segovia,Castilla y León,3,95291,1528,1527,96818,117269,PACMA,PACMA,#7cb342,277,0
+segovia,Segovia,Castilla y León,3,95291,1528,1527,96818,117269,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,230,0
+segovia,Segovia,Castilla y León,3,95291,1528,1527,96818,117269,PCTE,PCTE,#b71c1c,120,0
+sevilla,Sevilla,Andalucía,12,1248144,14725,14628,,,PP,PP,#1d84ce,398405,4
+sevilla,Sevilla,Andalucía,12,1248144,14725,14628,,,PSOE,PSOE,#e30613,359476,4
+sevilla,Sevilla,Andalucía,12,1248144,14725,14628,,,VOX,Vox,#5ac035,209966,2
+sevilla,Sevilla,Andalucía,12,1248144,14725,14628,,,ADELANTE,Adelante And.,#2e9e6b,181034,2
+sevilla,Sevilla,Andalucía,12,1248144,14725,14628,,,FA,Frente Amplio,#c2185b,38043,0
+sevilla,Sevilla,Andalucía,12,1248144,14725,14628,,,SALF,SALF,#7a4b2a,32498,0
+sevilla,Sevilla,Andalucía,12,1248144,14725,14628,,,PACMA,PACMA,#7cb342,5059,0
+sevilla,Sevilla,Andalucía,12,1248144,14725,14628,,,PODEMOS,Podemos,#6b2d83,4477,0
+sevilla,Sevilla,Andalucía,12,1248144,14725,14628,,,FO,FO,#8d6e63,2318,0
+sevilla,Sevilla,Andalucía,12,1248144,14725,14628,,,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,1150,0
+sevilla,Sevilla,Andalucía,12,1248144,14725,14628,,,PCTE,PCTE,#b71c1c,993,0
+soria,Soria,Castilla y León,2,53569,692,498,54067,68010,PP,PP,#1d84ce,23794,1
+soria,Soria,Castilla y León,2,53569,692,498,54067,68010,PSOE,PSOE,#e30613,17191,1
+soria,Soria,Castilla y León,2,53569,692,498,54067,68010,VOX,Vox,#5ac035,6107,0
+soria,Soria,Castilla y León,2,53569,692,498,54067,68010,X_SY,SY,#9aa0a6,4248,0
+soria,Soria,Castilla y León,2,53569,692,498,54067,68010,FA,Frente Amplio,#c2185b,753,0
+soria,Soria,Castilla y León,2,53569,692,498,54067,68010,SALF,SALF,#7a4b2a,357,0
+soria,Soria,Castilla y León,2,53569,692,498,54067,68010,PODEMOS,Podemos,#6b2d83,175,0
+soria,Soria,Castilla y León,2,53569,692,498,54067,68010,X_ESCAOSENBLAN,Escaños En Blanco,#9aa0a6,93,0
+soria,Soria,Castilla y León,2,53569,692,498,54067,68010,FO,FO,#8d6e63,74,0
+soria,Soria,Castilla y León,2,53569,692,498,54067,68010,PCTE,PCTE,#b71c1c,65,0
+soria,Soria,Castilla y León,2,53569,692,498,54067,68010,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,20,0
+tarragona,Tarragona,Cataluña,6,446589,5128,4923,451512,599500,PSOE,PSOE,#e30613,131612,2
+tarragona,Tarragona,Cataluña,6,446589,5128,4923,451512,599500,ERC,ERC,#f2b600,95703,2
+tarragona,Tarragona,Cataluña,6,446589,5128,4923,451512,599500,PP,PP,#1d84ce,69946,1
+tarragona,Tarragona,Cataluña,6,446589,5128,4923,451512,599500,VOX,Vox,#5ac035,65835,1
+tarragona,Tarragona,Cataluña,6,446589,5128,4923,451512,599500,JUNTS,Junts,#20c0b2,40859,0
+tarragona,Tarragona,Cataluña,6,446589,5128,4923,451512,599500,FA,Frente Amplio,#c2185b,19167,0
+tarragona,Tarragona,Cataluña,6,446589,5128,4923,451512,599500,SALF,SALF,#7a4b2a,9321,0
+tarragona,Tarragona,Cataluña,6,446589,5128,4923,451512,599500,ALHORA,Alhora,#9e9d24,3557,0
+tarragona,Tarragona,Cataluña,6,446589,5128,4923,451512,599500,PACMA,PACMA,#7cb342,2994,0
+tarragona,Tarragona,Cataluña,6,446589,5128,4923,451512,599500,FO,FO,#8d6e63,1234,0
+tarragona,Tarragona,Cataluña,6,446589,5128,4923,451512,599500,PCTE,PCTE,#b71c1c,515,0
+tarragona,Tarragona,Cataluña,6,446589,5128,4923,451512,599500,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,462,0
+tarragona,Tarragona,Cataluña,6,446589,5128,4923,451512,599500,X_CNV,CNV,#9aa0a6,256,0
+teruel,Teruel,Aragón,3,80190,956,986,81176,100354,PP,PP,#1d84ce,28983,1
+teruel,Teruel,Aragón,3,80190,956,986,81176,100354,PSOE,PSOE,#e30613,26138,1
+teruel,Teruel,Aragón,3,80190,956,986,81176,100354,VOX,Vox,#5ac035,15196,1
+teruel,Teruel,Aragón,3,80190,956,986,81176,100354,X_TERUELEXISTE,Teruel Existe,#9aa0a6,6865,0
+teruel,Teruel,Aragón,3,80190,956,986,81176,100354,SALF,SALF,#7a4b2a,947,0
+teruel,Teruel,Aragón,3,80190,956,986,81176,100354,PODEMOS,Podemos,#6b2d83,402,0
+teruel,Teruel,Aragón,3,80190,956,986,81176,100354,FO,FO,#8d6e63,270,0
+teruel,Teruel,Aragón,3,80190,956,986,81176,100354,PACMA,PACMA,#7cb342,194,0
+teruel,Teruel,Aragón,3,80190,956,986,81176,100354,PCTE,PCTE,#b71c1c,158,0
+teruel,Teruel,Aragón,3,80190,956,986,81176,100354,X_FEDELASJONS,Fe De Las Jons,#9aa0a6,81,0
+toledo,Toledo,Castilla-La Mancha,6,442221,5993,7618,449839,553837,PP,PP,#1d84ce,166392,3
+toledo,Toledo,Castilla-La Mancha,6,442221,5993,7618,449839,553837,PSOE,PSOE,#e30613,140454,2
+toledo,Toledo,Castilla-La Mancha,6,442221,5993,7618,449839,553837,VOX,Vox,#5ac035,104622,1
+toledo,Toledo,Castilla-La Mancha,6,442221,5993,7618,449839,553837,FA,Frente Amplio,#c2185b,12093,0
+toledo,Toledo,Castilla-La Mancha,6,442221,5993,7618,449839,553837,SALF,SALF,#7a4b2a,8103,0
+toledo,Toledo,Castilla-La Mancha,6,442221,5993,7618,449839,553837,PODEMOS,Podemos,#6b2d83,1721,0
+toledo,Toledo,Castilla-La Mancha,6,442221,5993,7618,449839,553837,FO,FO,#8d6e63,1519,0
+toledo,Toledo,Castilla-La Mancha,6,442221,5993,7618,449839,553837,PCTE,PCTE,#b71c1c,753,0
+toledo,Toledo,Castilla-La Mancha,6,442221,5993,7618,449839,553837,X_FEDELASJONS,Fe De Las Jons,#9aa0a6,571,0
+valencia-valencia,Valencia/València,Comunitat Valenciana,16,1611059,21160,17851,1628910,1984250,PP,PP,#1d84ce,531535,6
+valencia-valencia,Valencia/València,Comunitat Valenciana,16,1611059,21160,17851,1628910,1984250,PSOE,PSOE,#e30613,425685,5
+valencia-valencia,Valencia/València,Comunitat Valenciana,16,1611059,21160,17851,1628910,1984250,VOX,Vox,#5ac035,317072,3
+valencia-valencia,Valencia/València,Comunitat Valenciana,16,1611059,21160,17851,1628910,1984250,COMPROMIS,Compromís,#f07d00,253854,2
+valencia-valencia,Valencia/València,Comunitat Valenciana,16,1611059,21160,17851,1628910,1984250,SALF,SALF,#7a4b2a,33280,0
+valencia-valencia,Valencia/València,Comunitat Valenciana,16,1611059,21160,17851,1628910,1984250,PACMA,PACMA,#7cb342,9567,0
+valencia-valencia,Valencia/València,Comunitat Valenciana,16,1611059,21160,17851,1628910,1984250,FO,FO,#8d6e63,7509,0
+valencia-valencia,Valencia/València,Comunitat Valenciana,16,1611059,21160,17851,1628910,1984250,X_VLC,VLC,#9aa0a6,2953,0
+valencia-valencia,Valencia/València,Comunitat Valenciana,16,1611059,21160,17851,1628910,1984250,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,2554,0
+valencia-valencia,Valencia/València,Comunitat Valenciana,16,1611059,21160,17851,1628910,1984250,X_AGENDAVALENC,Agenda Valenciana,#9aa0a6,2214,0
+valencia-valencia,Valencia/València,Comunitat Valenciana,16,1611059,21160,17851,1628910,1984250,PCTE,PCTE,#b71c1c,1760,0
+valencia-valencia,Valencia/València,Comunitat Valenciana,16,1611059,21160,17851,1628910,1984250,X_FEDELASJONS,Fe De Las Jons,#9aa0a6,1282,0
+valencia-valencia,Valencia/València,Comunitat Valenciana,16,1611059,21160,17851,1628910,1984250,X_RRB,RRB,#9aa0a6,634,0
+valladolid,Valladolid,Castilla y León,5,347263,5528,3645,350908,422416,PP,PP,#1d84ce,151515,2
+valladolid,Valladolid,Castilla y León,5,347263,5528,3645,350908,422416,PSOE,PSOE,#e30613,114075,2
+valladolid,Valladolid,Castilla y León,5,347263,5528,3645,350908,422416,VOX,Vox,#5ac035,55915,1
+valladolid,Valladolid,Castilla y León,5,347263,5528,3645,350908,422416,FA,Frente Amplio,#c2185b,9669,0
+valladolid,Valladolid,Castilla y León,5,347263,5528,3645,350908,422416,SALF,SALF,#7a4b2a,3778,0
+valladolid,Valladolid,Castilla y León,5,347263,5528,3645,350908,422416,PODEMOS,Podemos,#6b2d83,1394,0
+valladolid,Valladolid,Castilla y León,5,347263,5528,3645,350908,422416,PACMA,PACMA,#7cb342,1282,0
+valladolid,Valladolid,Castilla y León,5,347263,5528,3645,350908,422416,X_ESCAOSENBLAN,Escaños En Blanco,#9aa0a6,1201,0
+valladolid,Valladolid,Castilla y León,5,347263,5528,3645,350908,422416,FO,FO,#8d6e63,965,0
+valladolid,Valladolid,Castilla y León,5,347263,5528,3645,350908,422416,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,566,0
+valladolid,Valladolid,Castilla y León,5,347263,5528,3645,350908,422416,X_PANCALURCI,Pancal-Urci,#9aa0a6,497,0
+valladolid,Valladolid,Castilla y León,5,347263,5528,3645,350908,422416,PCTE,PCTE,#b71c1c,461,0
+valladolid,Valladolid,Castilla y León,5,347263,5528,3645,350908,422416,X_FEDELASJONS,Fe De Las Jons,#9aa0a6,417,0
+zamora,Zamora,Castilla y León,3,107311,1643,1470,108781,138140,PP,PP,#1d84ce,47724,2
+zamora,Zamora,Castilla y León,3,107311,1643,1470,108781,138140,PSOE,PSOE,#e30613,35018,1
+zamora,Zamora,Castilla y León,3,107311,1643,1470,108781,138140,VOX,Vox,#5ac035,18601,0
+zamora,Zamora,Castilla y León,3,107311,1643,1470,108781,138140,FA,Frente Amplio,#c2185b,1830,0
+zamora,Zamora,Castilla y León,3,107311,1643,1470,108781,138140,SALF,SALF,#7a4b2a,1166,0
+zamora,Zamora,Castilla y León,3,107311,1643,1470,108781,138140,X_PREPAL,Prepal,#9aa0a6,611,0
+zamora,Zamora,Castilla y León,3,107311,1643,1470,108781,138140,PODEMOS,Podemos,#6b2d83,334,0
+zamora,Zamora,Castilla y León,3,107311,1643,1470,108781,138140,FO,FO,#8d6e63,274,0
+zamora,Zamora,Castilla y León,3,107311,1643,1470,108781,138140,PCTE,PCTE,#b71c1c,110,0
+zaragoza,Zaragoza,Aragón,7,584141,10449,5575,589716,729968,PP,PP,#1d84ce,212539,3
+zaragoza,Zaragoza,Aragón,7,584141,10449,5575,589716,729968,PSOE,PSOE,#e30613,156554,2
+zaragoza,Zaragoza,Aragón,7,584141,10449,5575,589716,729968,VOX,Vox,#5ac035,110733,1
+zaragoza,Zaragoza,Aragón,7,584141,10449,5575,589716,729968,FA,Frente Amplio,#c2185b,77083,1
+zaragoza,Zaragoza,Aragón,7,584141,10449,5575,589716,729968,SALF,SALF,#7a4b2a,8584,0
+zaragoza,Zaragoza,Aragón,7,584141,10449,5575,589716,729968,FO,FO,#8d6e63,3054,0
+zaragoza,Zaragoza,Aragón,7,584141,10449,5575,589716,729968,PODEMOS,Podemos,#6b2d83,2232,0
+zaragoza,Zaragoza,Aragón,7,584141,10449,5575,589716,729968,X_MUNDOJUSTO,Mundo+Justo,#9aa0a6,1201,0
+zaragoza,Zaragoza,Aragón,7,584141,10449,5575,589716,729968,FIA,FIA,#9e9e9e,1020,0
+zaragoza,Zaragoza,Aragón,7,584141,10449,5575,589716,729968,PCTE,PCTE,#b71c1c,692,0

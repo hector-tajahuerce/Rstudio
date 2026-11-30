@@ -1,0 +1,44 @@
+---
+title: "Esfuerzo militar sobre PIB vs. gasto público en 2024 (Dispersión)"
+image: miniatura.png
+date: 2026-07-07
+categories: ["Defensa", "Relaciones", "Dispersión"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5.5
+
+library(readr); library(dplyr); library(ggplot2); library(ggrepel)
+df <- read_csv("../../data/sipri_milex.csv", show_col_types = FALSE) %>%
+  filter(year == 2024, !is.na(gdp_share), !is.na(govt_share), gdp_share < 12, govt_share < 40)
+dest <- df %>% filter(Country %in% c("United States of America","Poland","Israel","Spain","Germany","France","Russia","South Korea","Saudi Arabia","India"))
+p <- ggplot(df, aes(gdp_share, govt_share)) +
+  geom_smooth(method = "lm", se = TRUE, color = "#B53838", fill = "#F2D7D5", linewidth = 0.8) +
+  geom_point(alpha = 0.65, color = "#2C3E50", size = 2.2) +
+  geom_text_repel(data = dest, aes(label = Country), size = 3, color = "#1B2631", max.overlaps = 15) +
+  labs(title = "Gasto militar: % del PIB frente a % del gasto público (2024)",
+       subtitle = "Cada punto representa un país · Recta de regresión lineal",
+       x = "% del PIB", y = "% del gasto público") +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+SIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex
+
+## Nota metodológica
+
+Relación lineal entre gasto militar como % del PIB y como % del gasto público total en 2024 (se excluyen valores extremos > 12 % PIB).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5.5, dpi = 150, bg = "white")
+```

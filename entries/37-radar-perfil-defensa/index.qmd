@@ -1,0 +1,58 @@
+---
+title: "Perfil comparado de 5 aliados en 4 indicadores militares (Radar)"
+image: miniatura.png
+date: 2026-08-04
+categories: ["Defensa", "OTAN", "Radar"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 6
+
+library(readr); library(dplyr); library(tidyr); library(ggplot2)
+sel <- c("United States of America","Poland","France","Germany","Spain")
+df <- read_csv("../../data/sipri_milex.csv", show_col_types = FALSE) %>%
+  filter(year == 2024, Country %in% sel) %>%
+  mutate(Pais = recode(Country, "United States of America"="EE. UU.")) %>%
+  transmute(Pais,
+            `% PIB` = 100 * gdp_share / max(gdp_share),
+            `% Gasto púb.` = 100 * govt_share / max(govt_share),
+            `Per cápita` = 100 * per_capita / max(per_capita),
+            `Volumen total` = 100 * const_usd_m / max(const_usd_m)) %>%
+  pivot_longer(-Pais, names_to = "ind", values_to = "val")
+# Cerrar polígono
+df_close <- bind_rows(df, df %>% group_by(Pais) %>% slice(1))
+pal <- c("EE. UU."="#1F4E79","Poland"="#B53838","France"="#2E7D5B","Germany"="#D97B29","Spain"="#8E44AD")
+p <- ggplot(df_close, aes(ind, val, group = Pais, color = Pais, fill = Pais)) +
+  geom_polygon(alpha = 0.14, linewidth = 0.9) +
+  geom_point(size = 2) +
+  coord_polar() +
+  scale_color_manual(values = pal, name = NULL) +
+  scale_fill_manual(values = pal, name = NULL) +
+  scale_y_continuous(limits = c(0, 105), breaks = c(25, 50, 75, 100)) +
+  labs(title = "Perfil militar comparado en 4 dimensiones (2024)",
+       subtitle = "Valores normalizados de 0 a 100 respecto al máximo del grupo", x = NULL, y = NULL) +
+  theme_minimal(base_size = 10.5) +
+  theme(legend.position = "bottom", axis.text.y = element_blank(),
+        plot.title = element_text(face = "bold", hjust = 0.5),
+        plot.subtitle = element_text(hjust = 0.5))
+p
+```
+
+## Fuente
+
+SIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex
+
+## Nota metodológica
+
+Cuatro dimensiones normalizadas de 0 a 100 entre los cinco países comparados (2024): % PIB, % gasto público, gasto per cápita y volumen total.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 6, dpi = 150, bg = "white")
+```

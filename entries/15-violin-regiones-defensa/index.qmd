@@ -1,0 +1,49 @@
+---
+title: "Dispersión del esfuerzo militar por bloque geográfico (Violín + Boxplot)"
+image: miniatura.png
+date: 2026-07-13
+categories: ["Defensa", "Distribución", "Violín"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5
+
+library(readr); library(dplyr); library(ggplot2)
+df <- read_csv("../../data/sipri_milex.csv", show_col_types = FALSE) %>%
+  filter(year == 2024, !is.na(gdp_share), gdp_share <= 9) %>%
+  mutate(Grupo = case_when(
+    Country %in% c("United States of America","Canada","United Kingdom","France","Germany","Italy","Spain","Poland","Netherlands","Belgium","Portugal","Norway","Denmark","Greece","Romania","Hungary","Czechia","Slovakia","Bulgaria","Croatia","Estonia","Latvia","Lithuania","Finland","Sweden") ~ "OTAN",
+    Country %in% c("Saudi Arabia","Israel","United Arab Emirates","Qatar","Kuwait","Oman","Jordan","Iraq","Iran","Egypt","Algeria","Morocco","Türkiye") ~ "MENA",
+    Country %in% c("China","India","Japan","South Korea","Australia","Pakistan","Indonesia","Singapore","Taiwan","Viet Nam","Thailand","Philippines") ~ "Indo-Pacífico",
+    TRUE ~ "Resto"
+  ))
+p <- ggplot(df, aes(Grupo, gdp_share, fill = Grupo)) +
+  geom_violin(alpha = 0.55, color = NA, trim = FALSE) +
+  geom_boxplot(width = 0.16, fill = "white", outlier.size = 1.4, color = "grey25") +
+  scale_fill_manual(values = c("OTAN"="#2B5C8F", "MENA"="#B53838", "Indo-Pacífico"="#D97B29", "Resto"="#7F8C8D")) +
+  labs(title = "Distribución del gasto militar (% PIB) por bloque (2024)",
+       subtitle = "Violín de densidad y diagrama de caja interior", x = NULL, y = "% del PIB") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank(),
+        plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+SIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex
+
+## Nota metodológica
+
+Distribución del gasto en defensa (% PIB) en 2024 agrupando países en bloques geopolíticos ilustrativos.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5, dpi = 150, bg = "white")
+```

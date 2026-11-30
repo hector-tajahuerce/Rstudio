@@ -1,0 +1,47 @@
+---
+title: "Tres dimensiones del gasto militar: PIB, per cápita y volumen (Burbujas)"
+image: miniatura.png
+date: 2026-07-08
+categories: ["Defensa", "Relaciones", "Burbujas"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5.5
+
+library(readr); library(dplyr); library(ggplot2); library(ggrepel); library(scales)
+df <- read_csv("../../data/sipri_milex.csv", show_col_types = FALSE) %>%
+  filter(year == 2024, !is.na(gdp_share), !is.na(per_capita), !is.na(const_usd_m),
+         gdp_share < 10, per_capita > 10) %>%
+  mutate(bn = const_usd_m / 1000)
+top_lbl <- df %>% slice_max(bn, n = 12)
+p <- ggplot(df, aes(gdp_share, per_capita, size = bn)) +
+  geom_point(alpha = 0.55, color = "#1F618D", fill = "#5499C7", shape = 21, stroke = 0.7) +
+  geom_text_repel(data = top_lbl, aes(label = Country), size = 3, color = "grey15", show.legend = FALSE) +
+  scale_y_log10(labels = label_number(suffix = " $")) +
+  scale_size_area(max_size = 16, name = "Gasto (B$)") +
+  labs(title = "Intensidad relativa vs. gasto por habitante (2024)",
+       subtitle = "Tamaño proporcional al volumen total de gasto militar",
+       x = "% del PIB", y = "Gasto per cápita (USD, escala log)") +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+SIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex
+
+## Nota metodológica
+
+Eje X: % del PIB; eje Y: gasto per cápita (escala logarítmica); tamaño de burbuja proporcional al gasto total en USD constantes de 2024.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5.5, dpi = 150, bg = "white")
+```

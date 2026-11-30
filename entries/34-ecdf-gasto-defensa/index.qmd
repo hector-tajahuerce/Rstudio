@@ -1,0 +1,45 @@
+---
+title: "Distribución acumulada del gasto en defensa: 2014 vs. 2024 (ECDF)"
+image: miniatura.png
+date: 2026-08-01
+categories: ["Defensa", "Distribución", "ECDF"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 4.8
+
+library(readr); library(dplyr); library(ggplot2); library(scales)
+df <- read_csv("../../data/sipri_milex.csv", show_col_types = FALSE) %>%
+  filter(year %in% c(2014, 2024), !is.na(gdp_share), gdp_share <= 6)
+p <- ggplot(df, aes(gdp_share, color = factor(year))) +
+  geom_vline(xintercept = 2, linetype = "dashed", color = "grey45") +
+  stat_ecdf(linewidth = 1.1) +
+  scale_y_continuous(labels = percent) +
+  scale_color_manual(values = c("2014" = "#7F8C8D", "2024" = "#B53838"), name = "Año") +
+  labs(title = "Proporción acumulada de países según gasto en defensa",
+       subtitle = "Función empírica acumulada (ECDF, 2014 vs. 2024)",
+       x = "% del PIB", y = "% acumulado de países") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "top", panel.grid.minor = element_blank(),
+        plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+SIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex
+
+## Nota metodológica
+
+Función de distribución empírica acumulada: permite leer qué proporción de países del mundo gasta por debajo de cualquier umbral del PIB.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 4.8, dpi = 150, bg = "white")
+```

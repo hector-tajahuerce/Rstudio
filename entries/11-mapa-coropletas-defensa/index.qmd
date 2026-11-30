@@ -1,0 +1,51 @@
+---
+title: "Mapa mundial del gasto en defensa sobre el PIB (Mapa coroplético)"
+image: miniatura.png
+date: 2026-07-09
+categories: ["Defensa", "Mapas", "Coropletas"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 8
+#| fig-height: 4.8
+
+library(readr); library(dplyr); library(ggplot2); library(maps)
+df <- read_csv("../../data/sipri_milex.csv", show_col_types = FALSE) %>%
+  filter(year == 2024, !is.na(gdp_share)) %>%
+  mutate(region = recode(Country,
+    "United States of America" = "USA", "United Kingdom" = "UK",
+    "Türkiye" = "Turkey", "Czechia" = "Czech Republic",
+    "Viet Nam" = "Vietnam", "Korea, South" = "South Korea"))
+mundo <- map_data("world") %>% filter(region != "Antarctica") %>%
+  left_join(df %>% select(region, gdp_share), by = "region")
+p <- ggplot(mundo, aes(long, lat, group = group, fill = pmin(gdp_share, 6))) +
+  geom_polygon(color = "white", linewidth = 0.12) +
+  coord_quickmap(ylim = c(-55, 80)) +
+  scale_fill_viridis_c(option = "mako", direction = -1, na.value = "grey90",
+                       name = "% PIB (tope 6 %)") +
+  labs(title = "Gasto militar como porcentaje del PIB (2024)",
+       subtitle = "Escala continua acotada al 6 % del PIB · Gris: sin dato") +
+  theme_void(base_size = 10.5) +
+  theme(legend.position = "bottom", legend.key.width = unit(1.6, "cm"),
+        plot.title = element_text(face = "bold", margin = margin(b = 4)),
+        plot.subtitle = element_text(margin = margin(b = 8)))
+p
+```
+
+## Fuente
+
+SIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex
+
+## Nota metodológica
+
+Cartografía base de `maps::map_data('world')` cruzada con los valores de % PIB de SIPRI en 2024 (escala acotada al 6 % para distinguir variación global).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 8, height = 4.8, dpi = 150, bg = "white")
+```

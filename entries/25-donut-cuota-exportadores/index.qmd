@@ -1,0 +1,50 @@
+---
+title: "Cuota de mercado de los grandes exportadores de armas (Anillo)"
+image: miniatura.png
+date: 2026-07-23
+categories: ["Armas", "Composición", "Anillo"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 6.8
+#| fig-height: 5.5
+
+library(readr); library(dplyr); library(ggplot2)
+df <- read_csv("../../data/flows_import-export-top_2014-2025.csv", show_col_types = FALSE) %>%
+  mutate(grupo = ifelse(from %in% c("United States","Russia","France","China","Germany"), from, "Otros")) %>%
+  group_by(grupo) %>% summarise(val = sum(value), .groups = "drop") %>%
+  mutate(pct = 100 * val / sum(val),
+         lbl = sprintf("%s\n%.1f %%", grupo, pct))
+pal <- c("United States"="#2B5C8F","Russia"="#AD3B3B","France"="#3B82A6","China"="#C97A2B","Germany"="#4A8A4A","Otros"="#95A5A6")
+p <- ggplot(df, aes(x = 2, y = pct, fill = grupo)) +
+  geom_col(color = "white", linewidth = 0.8) +
+  coord_polar(theta = "y") +
+  xlim(0.7, 2.5) +
+  geom_text(aes(label = ifelse(pct >= 5, lbl, "")), position = position_stack(vjust = 0.5),
+            color = "white", size = 3.1, fontface = "bold") +
+  scale_fill_manual(values = pal, name = NULL) +
+  labs(title = "Cuota de los grandes exportadores de armas (2014–2025)",
+       subtitle = "Sobre flujos principales en millones TIV") +
+  theme_void(base_size = 11) +
+  theme(legend.position = "bottom", plot.title = element_text(face = "bold", hjust = 0.5),
+        plot.subtitle = element_text(hjust = 0.5, margin = margin(b = 6)))
+p
+```
+
+## Fuente
+
+SIPRI Arms Transfers Database (2014–2025). Disponible en: https://www.sipri.org/databases/armstransfers
+
+## Nota metodológica
+
+Participación porcentual sobre el volumen TIV total de los principales flujos registrados entre 2014 y 2025.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 6.8, height = 5.5, dpi = 150, bg = "white")
+```

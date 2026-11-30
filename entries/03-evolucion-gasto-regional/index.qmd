@@ -1,0 +1,44 @@
+---
+title: "Evolución del gasto militar mundial por regiones (Área apilada)"
+image: miniatura.png
+date: 2026-07-01
+categories: ["Defensa", "Series temporales", "Área apilada"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5
+
+library(readr); library(dplyr); library(ggplot2); library(scales)
+reg <- read_csv("../../data/sipri_regional.csv", show_col_types = FALSE) %>%
+  mutate(Region = factor(Region, levels = c("Americas", "Asia & Oceania", "Europe", "Middle East", "Africa")))
+pal <- c("Americas"="#2B5C8F", "Asia & Oceania"="#D97B29", "Europe"="#2E7D5B", "Middle East"="#B53838", "Africa"="#7A6A9B")
+p <- ggplot(reg, aes(year, usd_bn, fill = Region)) +
+  geom_area(alpha = 0.9, color = "white", linewidth = 0.25) +
+  scale_fill_manual(values = pal, name = NULL) +
+  scale_y_continuous(labels = label_number(suffix = " B$")) +
+  labs(title = "Gasto militar mundial por regiones (1988–2025)",
+       subtitle = "Miles de millones de USD constantes de 2024", x = NULL, y = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank(),
+        plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+SIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex
+
+## Nota metodológica
+
+Gasto militar agregado por gran región geográfica en miles de millones de dólares constantes de 2024 (1988–2025).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5, dpi = 150, bg = "white")
+```

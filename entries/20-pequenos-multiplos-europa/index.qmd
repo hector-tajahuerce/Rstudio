@@ -1,0 +1,46 @@
+---
+title: "Evolución del gasto en defensa en 12 países europeos (Pequeños múltiplos)"
+image: miniatura.png
+date: 2026-07-18
+categories: ["Defensa", "Europa", "Pequeños múltiplos"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 8
+#| fig-height: 5.5
+
+library(readr); library(dplyr); library(ggplot2)
+sel <- c("Poland","Estonia","Greece","United Kingdom","France","Germany",
+         "Italy","Spain","Netherlands","Romania","Finland","Sweden")
+df <- read_csv("../../data/sipri_milex.csv", show_col_types = FALSE) %>%
+  filter(Country %in% sel, year >= 2000, year <= 2024, !is.na(gdp_share))
+p <- ggplot(df, aes(year, gdp_share)) +
+  geom_hline(yintercept = 2, linetype = "dashed", color = "#C0392B", linewidth = 0.4) +
+  geom_area(fill = "#2B5C8F", alpha = 0.18) +
+  geom_line(color = "#1F4E79", linewidth = 0.85) +
+  facet_wrap(~Country, ncol = 4) +
+  labs(title = "Gasto en defensa en 12 países europeos (2000–2024)",
+       subtitle = "% del PIB · Referencia discontinua en el 2 %", x = NULL, y = "% PIB") +
+  theme_minimal(base_size = 9.5) +
+  theme(panel.grid.minor = element_blank(), strip.text = element_text(face = "bold"),
+        plot.title = element_text(face = "bold", size = 12))
+p
+```
+
+## Fuente
+
+SIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex
+
+## Nota metodológica
+
+Serie 2000–2024 de % PIB dedicado a defensa en 12 países europeos; línea horizontal roja en el objetivo del 2 % de la OTAN.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 8, height = 5.5, dpi = 150, bg = "white")
+```

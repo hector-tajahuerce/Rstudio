@@ -1,0 +1,49 @@
+---
+title: "Prima y castigo de la Ley D'Hondt en el 29-N (% votos vs. % escaños)"
+image: miniatura.png
+date: 2026-07-26
+categories: ["Elecciones", "España 29-N", "Mancuernas"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5.5
+
+library(readr); library(dplyr); library(ggplot2); library(forcats)
+df <- read_csv("../../data/elecciones_29n_nacional.csv", show_col_types = FALSE) %>%
+  filter(pct_votos >= 0.4 | escanos > 0) %>%
+  mutate(diff = pct_escanos - pct_votos,
+         nombre_corto = fct_reorder(nombre_corto, diff))
+p <- ggplot(df, aes(diff, nombre_corto, fill = diff > 0)) +
+  geom_vline(xintercept = 0, color = "grey30") +
+  geom_col(width = 0.7) +
+  geom_text(aes(label = sprintf("%+.2f pp", diff), hjust = ifelse(diff >= 0, -0.12, 1.12)), size = 3) +
+  scale_fill_manual(values = c("FALSE" = "#C0392B", "TRUE" = "#1E8449"),
+                    labels = c("Infrarrepresentado", "Sobrerrepresentado"), name = NULL) +
+  scale_x_continuous(expand = expansion(mult = c(0.18, 0.22))) +
+  labs(title = "Desproporcionalidad del sistema electoral (29-N 2026)",
+       subtitle = "Puntos porcentuales de diferencia: % escaños menos % votos válidos",
+       x = "Diferencia (pp)", y = NULL) +
+  theme_minimal(base_size = 10.5) +
+  theme(legend.position = "top", panel.grid.major.y = element_blank(),
+        panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Ministerio del Interior (escrutinio provisional del 29 de noviembre de 2026, vía generales29n.com).
+
+## Nota metodológica
+
+Diferencia entre el porcentaje de votos válidos estatales y el porcentaje de los 350 escaños obtenidos por cada candidatura.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5.5, dpi = 150, bg = "white")
+```

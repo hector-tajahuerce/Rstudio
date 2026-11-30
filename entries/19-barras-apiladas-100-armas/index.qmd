@@ -1,0 +1,47 @@
+---
+title: "Diversificación vs. monopolio de proveedores de armas (Apiladas 100 %)"
+image: miniatura.png
+date: 2026-07-17
+categories: ["Armas", "Composición", "Barras apiladas"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5.8
+
+library(readr); library(dplyr); library(ggplot2); library(forcats)
+df <- read_csv("../../data/flows_import-export-top_2014-2025.csv", show_col_types = FALSE) %>%
+  mutate(prov = ifelse(from %in% c("United States","Russia","France","China","Germany"), from, "Otros")) %>%
+  group_by(to, prov) %>% summarise(val = sum(value), .groups = "drop")
+orden <- df %>% group_by(to) %>% summarise(tot = sum(val)) %>% arrange(tot) %>% pull(to)
+df <- df %>% mutate(to = factor(to, levels = orden))
+pal <- c("United States"="#2B5C8F", "Russia"="#AD3B3B", "France"="#3B82A6", "China"="#C97A2B", "Germany"="#4A8A4A", "Otros"="#A8A8A8")
+p <- ggplot(df, aes(val, to, fill = prov)) +
+  geom_col(position = "fill", width = 0.74, color = "white", linewidth = 0.25) +
+  scale_x_continuous(labels = scales::percent) +
+  scale_fill_manual(values = pal, name = NULL) +
+  labs(title = "Composición de proveedores por gran importador (2014–2025)",
+       subtitle = "Proporción sobre los principales flujos registrados por SIPRI", x = NULL, y = NULL) +
+  theme_minimal(base_size = 10.5) +
+  theme(legend.position = "top", panel.grid.minor = element_blank(),
+        plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+SIPRI Arms Transfers Database (2014–2025). Disponible en: https://www.sipri.org/databases/armstransfers
+
+## Nota metodológica
+
+Cuota relativa de los principales proveedores en cada gran importador de armas mayores (2014–2025).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5.8, dpi = 150, bg = "white")
+```

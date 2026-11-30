@@ -1,0 +1,43 @@
+---
+title: "Densidad histórica PIB vs. gasto público militar (Hexbin · 1988–2024)"
+image: miniatura.png
+date: 2026-07-31
+categories: ["Defensa", "Historia", "Hexbin"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5.2
+
+library(readr); library(dplyr); library(ggplot2)
+df <- read_csv("../../data/sipri_milex.csv", show_col_types = FALSE) %>%
+  filter(year >= 1988, year <= 2024, !is.na(gdp_share), !is.na(govt_share),
+         gdp_share <= 8, govt_share <= 25)
+p <- ggplot(df, aes(gdp_share, govt_share)) +
+  geom_hex(bins = 28) +
+  scale_fill_viridis_c(option = "inferno", direction = -1, name = "País-año") +
+  labs(title = "Concentración histórica del esfuerzo militar (1988–2024)",
+       subtitle = "Mapa de densidad hexagonal (% PIB frente a % gasto público)",
+       x = "% del PIB", y = "% del gasto público") +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+SIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex
+
+## Nota metodológica
+
+Más de 4.500 observaciones país-año (1988–2024) agrupadas en celdas hexagonales para visualizar la concentración sin solapamiento.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5.2, dpi = 150, bg = "white")
+```

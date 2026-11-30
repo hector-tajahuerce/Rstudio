@@ -1,31 +1,507 @@
 [
   {
-    "objectID": "template.html",
-    "href": "template.html",
-    "title": "TÍTULO DE LA ENTRADA",
+    "objectID": "entries/38-correlacion-indicadores-29n/index.html",
+    "href": "entries/38-correlacion-indicadores-29n/index.html",
+    "title": "Correlación provincial entre participación y voto a partidos (Matriz · 29-N)",
     "section": "",
-    "text": "Ver código\n# Librerías\n\n\n# Cargar datos\n# datos &lt;- read_csv(\"data/ARCHIVO.csv\")\n\n# Gráfico"
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(tidyr); library(ggplot2)\nraw &lt;- read_csv(\"../../data/elecciones_29n_provincias.csv\", show_col_types = FALSE)\nbase &lt;- raw %&gt;% distinct(slug, validos, blanco, nulos, votantes, censo) %&gt;%\n  mutate(Participación = 100 * votantes / censo,\n         Blanco = 100 * blanco / validos,\n         Nulo = 100 * nulos / (validos + nulos))\npart &lt;- raw %&gt;% filter(fuerza %in% c(\"PP\",\"PSOE\",\"VOX\",\"FA\",\"SALF\")) %&gt;%\n  mutate(pct = 100 * votos / validos) %&gt;%\n  select(slug, nombre_corto, pct) %&gt;%\n  pivot_wider(names_from = nombre_corto, values_from = pct, values_fill = 0)\nmat &lt;- inner_join(base %&gt;% select(slug, Participación, Blanco, Nulo), part, by = \"slug\") %&gt;%\n  select(-slug) %&gt;% cor(use = \"pairwise.complete.obs\")\ncor_df &lt;- as.data.frame(as.table(mat)) %&gt;% rename(x = Var1, y = Var2, r = Freq)\np &lt;- ggplot(cor_df, aes(x, y, fill = r)) +\n  geom_tile(color = \"white\", linewidth = 0.6) +\n  geom_text(aes(label = sprintf(\"%.2f\", r)), size = 3, color = ifelse(abs(cor_df$r) &gt; 0.55, \"white\", \"grey20\")) +\n  scale_fill_gradient2(low = \"#B53838\", mid = \"#F7F7F7\", high = \"#1F4E79\", midpoint = 0, limits = c(-1, 1), name = \"r\") +\n  coord_equal() +\n  labs(title = \"Correlación entre indicadores electorales por provincia (29-N)\",\n       subtitle = \"Correlación de Pearson (n = 52 circunscripciones)\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 10) +\n  theme(axis.text.x = element_text(angle = 35, hjust = 1), panel.grid = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
   },
   {
-    "objectID": "template.html#gráfico",
-    "href": "template.html#gráfico",
-    "title": "TÍTULO DE LA ENTRADA",
+    "objectID": "entries/38-correlacion-indicadores-29n/index.html#gráfico",
+    "href": "entries/38-correlacion-indicadores-29n/index.html#gráfico",
+    "title": "Correlación provincial entre participación y voto a partidos (Matriz · 29-N)",
     "section": "",
-    "text": "Ver código\n# Librerías\n\n\n# Cargar datos\n# datos &lt;- read_csv(\"data/ARCHIVO.csv\")\n\n# Gráfico"
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(tidyr); library(ggplot2)\nraw &lt;- read_csv(\"../../data/elecciones_29n_provincias.csv\", show_col_types = FALSE)\nbase &lt;- raw %&gt;% distinct(slug, validos, blanco, nulos, votantes, censo) %&gt;%\n  mutate(Participación = 100 * votantes / censo,\n         Blanco = 100 * blanco / validos,\n         Nulo = 100 * nulos / (validos + nulos))\npart &lt;- raw %&gt;% filter(fuerza %in% c(\"PP\",\"PSOE\",\"VOX\",\"FA\",\"SALF\")) %&gt;%\n  mutate(pct = 100 * votos / validos) %&gt;%\n  select(slug, nombre_corto, pct) %&gt;%\n  pivot_wider(names_from = nombre_corto, values_from = pct, values_fill = 0)\nmat &lt;- inner_join(base %&gt;% select(slug, Participación, Blanco, Nulo), part, by = \"slug\") %&gt;%\n  select(-slug) %&gt;% cor(use = \"pairwise.complete.obs\")\ncor_df &lt;- as.data.frame(as.table(mat)) %&gt;% rename(x = Var1, y = Var2, r = Freq)\np &lt;- ggplot(cor_df, aes(x, y, fill = r)) +\n  geom_tile(color = \"white\", linewidth = 0.6) +\n  geom_text(aes(label = sprintf(\"%.2f\", r)), size = 3, color = ifelse(abs(cor_df$r) &gt; 0.55, \"white\", \"grey20\")) +\n  scale_fill_gradient2(low = \"#B53838\", mid = \"#F7F7F7\", high = \"#1F4E79\", midpoint = 0, limits = c(-1, 1), name = \"r\") +\n  coord_equal() +\n  labs(title = \"Correlación entre indicadores electorales por provincia (29-N)\",\n       subtitle = \"Correlación de Pearson (n = 52 circunscripciones)\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 10) +\n  theme(axis.text.x = element_text(angle = 35, hjust = 1), panel.grid = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
   },
   {
-    "objectID": "template.html#fuente",
-    "href": "template.html#fuente",
-    "title": "TÍTULO DE LA ENTRADA",
+    "objectID": "entries/38-correlacion-indicadores-29n/index.html#fuente",
+    "href": "entries/38-correlacion-indicadores-29n/index.html#fuente",
+    "title": "Correlación provincial entre participación y voto a partidos (Matriz · 29-N)",
     "section": "Fuente",
-    "text": "Fuente\nFUENTE. Disponible en: URL"
+    "text": "Fuente\nMinisterio del Interior (escrutinio provisional del 29 de noviembre de 2026, vía generales29n.com)."
   },
   {
-    "objectID": "template.html#nota-metodológica",
-    "href": "template.html#nota-metodológica",
-    "title": "TÍTULO DE LA ENTRADA",
+    "objectID": "entries/38-correlacion-indicadores-29n/index.html#nota-metodológica",
+    "href": "entries/38-correlacion-indicadores-29n/index.html#nota-metodológica",
+    "title": "Correlación provincial entre participación y voto a partidos (Matriz · 29-N)",
     "section": "Nota metodológica",
-    "text": "Nota metodológica\nDESCRIPCIÓN de las variables, unidades, y criterios de filtrado aplicados."
+    "text": "Nota metodológica\nCoeficiente de correlación de Pearson entre variables electorales calculado sobre las 52 provincias del 29-N 2026."
+  },
+  {
+    "objectID": "entries/36-cascada-variacion-otan/index.html",
+    "href": "entries/36-cascada-variacion-otan/index.html",
+    "title": "Contribución al aumento del gasto OTAN 2014–2024 (Cascada)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(tidyr); library(ggplot2)\notan &lt;- c(\"United States of America\",\"United Kingdom\",\"France\",\"Germany\",\"Italy\",\"Spain\",\"Poland\",\n          \"Netherlands\",\"Belgium\",\"Portugal\",\"Norway\",\"Denmark\",\"Greece\",\"Türkiye\",\"Romania\",\n          \"Hungary\",\"Czechia\",\"Slovakia\",\"Bulgaria\",\"Croatia\",\"Albania\",\"Montenegro\",\n          \"North Macedonia\",\"Latvia\",\"Lithuania\",\"Estonia\",\"Luxembourg\",\"Slovenia\",\"Canada\",\"Finland\",\"Sweden\")\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(Country %in% otan, year %in% c(2014, 2024), !is.na(const_usd_m)) %&gt;%\n  select(Country, year, const_usd_m) %&gt;%\n  pivot_wider(names_from = year, values_from = const_usd_m, names_prefix = \"y\") %&gt;%\n  filter(!is.na(y2014), !is.na(y2024)) %&gt;%\n  mutate(d = (y2024 - y2014) / 1000)\ntop5 &lt;- df %&gt;% slice_max(d, n = 5) %&gt;%\n  mutate(cat = recode(Country, \"United States of America\"=\"EE. UU.\", \"United Kingdom\"=\"R. Unido\")) %&gt;%\n  select(cat, d)\nresto &lt;- tibble(cat = \"Resto OTAN\", d = sum(df$d) - sum(top5$d))\nbase14 &lt;- sum(df$y2014) / 1000; tot24 &lt;- sum(df$y2024) / 1000\nwf &lt;- bind_rows(tibble(cat = \"OTAN 2014\", d = base14, tipo = \"Total\"),\n                bind_rows(top5, resto) %&gt;% mutate(tipo = \"Aumento\"),\n                tibble(cat = \"OTAN 2024\", d = tot24, tipo = \"Total\")) %&gt;%\n  mutate(id = row_number(),\n         ymin = ifelse(tipo == \"Total\", 0, lag(cumsum(ifelse(tipo == \"Total\", d, d)), default = 0)),\n         ymax = ifelse(tipo == \"Total\", d, ymin + d))\nwf$ymin[2:7] &lt;- base14 + c(0, head(cumsum(wf$d[2:7]), -1))\nwf$ymax[2:7] &lt;- base14 + cumsum(wf$d[2:7])\nwf$cat &lt;- factor(wf$cat, levels = wf$cat)\np &lt;- ggplot(wf) +\n  geom_rect(aes(xmin = id - 0.36, xmax = id + 0.36, ymin = ymin, ymax = ymax, fill = tipo)) +\n  geom_text(aes(x = id, y = ymax + 35, label = ifelse(tipo == \"Total\", sprintf(\"%.0f B$\", d), sprintf(\"+%.0f\", d))), size = 3.1) +\n  scale_x_continuous(breaks = wf$id, labels = wf$cat) +\n  scale_fill_manual(values = c(\"Total\" = \"#1F4E79\", \"Aumento\" = \"#2E8B57\"), name = NULL) +\n  labs(title = \"Quién explica el aumento del gasto de la OTAN (2014–2024)\",\n       subtitle = \"Miles de millones de USD constantes de 2024\", x = NULL, y = \"Miles de millones USD\") +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(),\n        axis.text.x = element_text(angle = 20, hjust = 1), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/36-cascada-variacion-otan/index.html#gráfico",
+    "href": "entries/36-cascada-variacion-otan/index.html#gráfico",
+    "title": "Contribución al aumento del gasto OTAN 2014–2024 (Cascada)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(tidyr); library(ggplot2)\notan &lt;- c(\"United States of America\",\"United Kingdom\",\"France\",\"Germany\",\"Italy\",\"Spain\",\"Poland\",\n          \"Netherlands\",\"Belgium\",\"Portugal\",\"Norway\",\"Denmark\",\"Greece\",\"Türkiye\",\"Romania\",\n          \"Hungary\",\"Czechia\",\"Slovakia\",\"Bulgaria\",\"Croatia\",\"Albania\",\"Montenegro\",\n          \"North Macedonia\",\"Latvia\",\"Lithuania\",\"Estonia\",\"Luxembourg\",\"Slovenia\",\"Canada\",\"Finland\",\"Sweden\")\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(Country %in% otan, year %in% c(2014, 2024), !is.na(const_usd_m)) %&gt;%\n  select(Country, year, const_usd_m) %&gt;%\n  pivot_wider(names_from = year, values_from = const_usd_m, names_prefix = \"y\") %&gt;%\n  filter(!is.na(y2014), !is.na(y2024)) %&gt;%\n  mutate(d = (y2024 - y2014) / 1000)\ntop5 &lt;- df %&gt;% slice_max(d, n = 5) %&gt;%\n  mutate(cat = recode(Country, \"United States of America\"=\"EE. UU.\", \"United Kingdom\"=\"R. Unido\")) %&gt;%\n  select(cat, d)\nresto &lt;- tibble(cat = \"Resto OTAN\", d = sum(df$d) - sum(top5$d))\nbase14 &lt;- sum(df$y2014) / 1000; tot24 &lt;- sum(df$y2024) / 1000\nwf &lt;- bind_rows(tibble(cat = \"OTAN 2014\", d = base14, tipo = \"Total\"),\n                bind_rows(top5, resto) %&gt;% mutate(tipo = \"Aumento\"),\n                tibble(cat = \"OTAN 2024\", d = tot24, tipo = \"Total\")) %&gt;%\n  mutate(id = row_number(),\n         ymin = ifelse(tipo == \"Total\", 0, lag(cumsum(ifelse(tipo == \"Total\", d, d)), default = 0)),\n         ymax = ifelse(tipo == \"Total\", d, ymin + d))\nwf$ymin[2:7] &lt;- base14 + c(0, head(cumsum(wf$d[2:7]), -1))\nwf$ymax[2:7] &lt;- base14 + cumsum(wf$d[2:7])\nwf$cat &lt;- factor(wf$cat, levels = wf$cat)\np &lt;- ggplot(wf) +\n  geom_rect(aes(xmin = id - 0.36, xmax = id + 0.36, ymin = ymin, ymax = ymax, fill = tipo)) +\n  geom_text(aes(x = id, y = ymax + 35, label = ifelse(tipo == \"Total\", sprintf(\"%.0f B$\", d), sprintf(\"+%.0f\", d))), size = 3.1) +\n  scale_x_continuous(breaks = wf$id, labels = wf$cat) +\n  scale_fill_manual(values = c(\"Total\" = \"#1F4E79\", \"Aumento\" = \"#2E8B57\"), name = NULL) +\n  labs(title = \"Quién explica el aumento del gasto de la OTAN (2014–2024)\",\n       subtitle = \"Miles de millones de USD constantes de 2024\", x = NULL, y = \"Miles de millones USD\") +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(),\n        axis.text.x = element_text(angle = 20, hjust = 1), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/36-cascada-variacion-otan/index.html#fuente",
+    "href": "entries/36-cascada-variacion-otan/index.html#fuente",
+    "title": "Contribución al aumento del gasto OTAN 2014–2024 (Cascada)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
+  },
+  {
+    "objectID": "entries/36-cascada-variacion-otan/index.html#nota-metodológica",
+    "href": "entries/36-cascada-variacion-otan/index.html#nota-metodológica",
+    "title": "Contribución al aumento del gasto OTAN 2014–2024 (Cascada)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nDescomposición del incremento del gasto militar real de la OTAN entre 2014 y 2024 en miles de millones de USD constantes de 2024."
+  },
+  {
+    "objectID": "entries/34-ecdf-gasto-defensa/index.html",
+    "href": "entries/34-ecdf-gasto-defensa/index.html",
+    "title": "Distribución acumulada del gasto en defensa: 2014 vs. 2024 (ECDF)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(scales)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year %in% c(2014, 2024), !is.na(gdp_share), gdp_share &lt;= 6)\np &lt;- ggplot(df, aes(gdp_share, color = factor(year))) +\n  geom_vline(xintercept = 2, linetype = \"dashed\", color = \"grey45\") +\n  stat_ecdf(linewidth = 1.1) +\n  scale_y_continuous(labels = percent) +\n  scale_color_manual(values = c(\"2014\" = \"#7F8C8D\", \"2024\" = \"#B53838\"), name = \"Año\") +\n  labs(title = \"Proporción acumulada de países según gasto en defensa\",\n       subtitle = \"Función empírica acumulada (ECDF, 2014 vs. 2024)\",\n       x = \"% del PIB\", y = \"% acumulado de países\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/34-ecdf-gasto-defensa/index.html#gráfico",
+    "href": "entries/34-ecdf-gasto-defensa/index.html#gráfico",
+    "title": "Distribución acumulada del gasto en defensa: 2014 vs. 2024 (ECDF)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(scales)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year %in% c(2014, 2024), !is.na(gdp_share), gdp_share &lt;= 6)\np &lt;- ggplot(df, aes(gdp_share, color = factor(year))) +\n  geom_vline(xintercept = 2, linetype = \"dashed\", color = \"grey45\") +\n  stat_ecdf(linewidth = 1.1) +\n  scale_y_continuous(labels = percent) +\n  scale_color_manual(values = c(\"2014\" = \"#7F8C8D\", \"2024\" = \"#B53838\"), name = \"Año\") +\n  labs(title = \"Proporción acumulada de países según gasto en defensa\",\n       subtitle = \"Función empírica acumulada (ECDF, 2014 vs. 2024)\",\n       x = \"% del PIB\", y = \"% acumulado de países\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/34-ecdf-gasto-defensa/index.html#fuente",
+    "href": "entries/34-ecdf-gasto-defensa/index.html#fuente",
+    "title": "Distribución acumulada del gasto en defensa: 2014 vs. 2024 (ECDF)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
+  },
+  {
+    "objectID": "entries/34-ecdf-gasto-defensa/index.html#nota-metodológica",
+    "href": "entries/34-ecdf-gasto-defensa/index.html#nota-metodológica",
+    "title": "Distribución acumulada del gasto en defensa: 2014 vs. 2024 (ECDF)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nFunción de distribución empírica acumulada: permite leer qué proporción de países del mundo gasta por debajo de cualquier umbral del PIB."
+  },
+  {
+    "objectID": "entries/32-boxplot-voto-provincial-29n/index.html",
+    "href": "entries/32-boxplot-voto-provincial-29n/index.html",
+    "title": "Variabilidad provincial del voto a los grandes partidos (Boxplot + Jitter)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2)\ndf &lt;- read_csv(\"../../data/elecciones_29n_provincias.csv\", show_col_types = FALSE) %&gt;%\n  filter(fuerza %in% c(\"PP\",\"PSOE\",\"VOX\",\"FA\",\"SALF\")) %&gt;%\n  mutate(pct = 100 * votos / validos,\n         nombre_corto = factor(nombre_corto, levels = c(\"PP\",\"PSOE\",\"Vox\",\"Frente Amplio\",\"SALF\")))\ncols &lt;- c(\"PP\"=\"#1d84ce\",\"PSOE\"=\"#e30613\",\"Vox\"=\"#5ac035\",\"Frente Amplio\"=\"#c2185b\",\"SALF\"=\"#7a4b2a\")\nset.seed(42)\np &lt;- ggplot(df, aes(nombre_corto, pct, color = nombre_corto, fill = nombre_corto)) +\n  geom_boxplot(alpha = 0.22, outlier.shape = NA, width = 0.5) +\n  geom_jitter(width = 0.16, alpha = 0.7, size = 1.8) +\n  scale_color_manual(values = cols) +\n  scale_fill_manual(values = cols) +\n  labs(title = \"Dispersión provincial del voto estatal (29-N 2026)\",\n       subtitle = \"Cada punto representa una circunscripción\", x = NULL, y = \"% de voto válido\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/32-boxplot-voto-provincial-29n/index.html#gráfico",
+    "href": "entries/32-boxplot-voto-provincial-29n/index.html#gráfico",
+    "title": "Variabilidad provincial del voto a los grandes partidos (Boxplot + Jitter)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2)\ndf &lt;- read_csv(\"../../data/elecciones_29n_provincias.csv\", show_col_types = FALSE) %&gt;%\n  filter(fuerza %in% c(\"PP\",\"PSOE\",\"VOX\",\"FA\",\"SALF\")) %&gt;%\n  mutate(pct = 100 * votos / validos,\n         nombre_corto = factor(nombre_corto, levels = c(\"PP\",\"PSOE\",\"Vox\",\"Frente Amplio\",\"SALF\")))\ncols &lt;- c(\"PP\"=\"#1d84ce\",\"PSOE\"=\"#e30613\",\"Vox\"=\"#5ac035\",\"Frente Amplio\"=\"#c2185b\",\"SALF\"=\"#7a4b2a\")\nset.seed(42)\np &lt;- ggplot(df, aes(nombre_corto, pct, color = nombre_corto, fill = nombre_corto)) +\n  geom_boxplot(alpha = 0.22, outlier.shape = NA, width = 0.5) +\n  geom_jitter(width = 0.16, alpha = 0.7, size = 1.8) +\n  scale_color_manual(values = cols) +\n  scale_fill_manual(values = cols) +\n  labs(title = \"Dispersión provincial del voto estatal (29-N 2026)\",\n       subtitle = \"Cada punto representa una circunscripción\", x = NULL, y = \"% de voto válido\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/32-boxplot-voto-provincial-29n/index.html#fuente",
+    "href": "entries/32-boxplot-voto-provincial-29n/index.html#fuente",
+    "title": "Variabilidad provincial del voto a los grandes partidos (Boxplot + Jitter)",
+    "section": "Fuente",
+    "text": "Fuente\nMinisterio del Interior (escrutinio provisional del 29 de noviembre de 2026, vía generales29n.com)."
+  },
+  {
+    "objectID": "entries/32-boxplot-voto-provincial-29n/index.html#nota-metodológica",
+    "href": "entries/32-boxplot-voto-provincial-29n/index.html#nota-metodológica",
+    "title": "Variabilidad provincial del voto a los grandes partidos (Boxplot + Jitter)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nCada punto es una provincia donde concurrió el partido en el 29-N 2026; la caja muestra mediana y rango intercuartílico."
+  },
+  {
+    "objectID": "entries/30-bloques-ccaa-29n/index.html",
+    "href": "entries/30-bloques-ccaa-29n/index.html",
+    "title": "Peso electoral de bloques por comunidad autónoma (Pirámide · 29-N)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(tidyr); library(ggplot2); library(forcats)\ndf &lt;- read_csv(\"../../data/elecciones_29n_provincias.csv\", show_col_types = FALSE) %&gt;%\n  mutate(bloque = case_when(\n    fuerza %in% c(\"PP\",\"VOX\",\"UPN\",\"SALF\") ~ \"Derecha\",\n    fuerza %in% c(\"PSOE\",\"FA\",\"PODEMOS\",\"COMPROMIS\",\"ADELANTE\",\"NCBC\",\"BILDU\",\"ERC\",\"BNG\") ~ \"Izquierda y plurinacional\",\n    TRUE ~ \"Otros\"\n  )) %&gt;%\n  group_by(ccaa, bloque) %&gt;% summarise(v = sum(votos), .groups = \"drop\") %&gt;%\n  group_by(ccaa) %&gt;% mutate(pct = 100 * v / sum(v)) %&gt;% ungroup() %&gt;%\n  filter(bloque != \"Otros\") %&gt;%\n  mutate(val = ifelse(bloque == \"Izquierda y plurinacional\", -pct, pct))\nord &lt;- df %&gt;% filter(bloque == \"Derecha\") %&gt;% arrange(pct) %&gt;% pull(ccaa)\ndf &lt;- df %&gt;% mutate(ccaa = factor(ccaa, levels = ord))\np &lt;- ggplot(df, aes(val, ccaa, fill = bloque)) +\n  geom_col(width = 0.72) +\n  geom_vline(xintercept = 0, color = \"grey25\") +\n  scale_x_continuous(labels = function(x) paste0(abs(x), \" %\")) +\n  scale_fill_manual(values = c(\"Izquierda y plurinacional\" = \"#C0392B\", \"Derecha\" = \"#1F618D\"), name = NULL) +\n  labs(title = \"Equilibrio de bloques por comunidad autónoma (29-N 2026)\",\n       subtitle = \"Porcentaje sobre votos a candidaturas\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"top\", panel.grid.major.y = element_blank(),\n        panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/30-bloques-ccaa-29n/index.html#gráfico",
+    "href": "entries/30-bloques-ccaa-29n/index.html#gráfico",
+    "title": "Peso electoral de bloques por comunidad autónoma (Pirámide · 29-N)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(tidyr); library(ggplot2); library(forcats)\ndf &lt;- read_csv(\"../../data/elecciones_29n_provincias.csv\", show_col_types = FALSE) %&gt;%\n  mutate(bloque = case_when(\n    fuerza %in% c(\"PP\",\"VOX\",\"UPN\",\"SALF\") ~ \"Derecha\",\n    fuerza %in% c(\"PSOE\",\"FA\",\"PODEMOS\",\"COMPROMIS\",\"ADELANTE\",\"NCBC\",\"BILDU\",\"ERC\",\"BNG\") ~ \"Izquierda y plurinacional\",\n    TRUE ~ \"Otros\"\n  )) %&gt;%\n  group_by(ccaa, bloque) %&gt;% summarise(v = sum(votos), .groups = \"drop\") %&gt;%\n  group_by(ccaa) %&gt;% mutate(pct = 100 * v / sum(v)) %&gt;% ungroup() %&gt;%\n  filter(bloque != \"Otros\") %&gt;%\n  mutate(val = ifelse(bloque == \"Izquierda y plurinacional\", -pct, pct))\nord &lt;- df %&gt;% filter(bloque == \"Derecha\") %&gt;% arrange(pct) %&gt;% pull(ccaa)\ndf &lt;- df %&gt;% mutate(ccaa = factor(ccaa, levels = ord))\np &lt;- ggplot(df, aes(val, ccaa, fill = bloque)) +\n  geom_col(width = 0.72) +\n  geom_vline(xintercept = 0, color = \"grey25\") +\n  scale_x_continuous(labels = function(x) paste0(abs(x), \" %\")) +\n  scale_fill_manual(values = c(\"Izquierda y plurinacional\" = \"#C0392B\", \"Derecha\" = \"#1F618D\"), name = NULL) +\n  labs(title = \"Equilibrio de bloques por comunidad autónoma (29-N 2026)\",\n       subtitle = \"Porcentaje sobre votos a candidaturas\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"top\", panel.grid.major.y = element_blank(),\n        panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/30-bloques-ccaa-29n/index.html#fuente",
+    "href": "entries/30-bloques-ccaa-29n/index.html#fuente",
+    "title": "Peso electoral de bloques por comunidad autónoma (Pirámide · 29-N)",
+    "section": "Fuente",
+    "text": "Fuente\nMinisterio del Interior (escrutinio provisional del 29 de noviembre de 2026, vía generales29n.com)."
+  },
+  {
+    "objectID": "entries/30-bloques-ccaa-29n/index.html#nota-metodológica",
+    "href": "entries/30-bloques-ccaa-29n/index.html#nota-metodológica",
+    "title": "Peso electoral de bloques por comunidad autónoma (Pirámide · 29-N)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nPorcentaje de voto válido agregado en dos grandes bloques (PSOE + izquierda estatal/autonómica frente a PP + Vox + UPN + SALF) en cada territorio."
+  },
+  {
+    "objectID": "entries/28-desproporcionalidad-29n/index.html",
+    "href": "entries/28-desproporcionalidad-29n/index.html",
+    "title": "Prima y castigo de la Ley D’Hondt en el 29-N (% votos vs. % escaños)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(forcats)\ndf &lt;- read_csv(\"../../data/elecciones_29n_nacional.csv\", show_col_types = FALSE) %&gt;%\n  filter(pct_votos &gt;= 0.4 | escanos &gt; 0) %&gt;%\n  mutate(diff = pct_escanos - pct_votos,\n         nombre_corto = fct_reorder(nombre_corto, diff))\np &lt;- ggplot(df, aes(diff, nombre_corto, fill = diff &gt; 0)) +\n  geom_vline(xintercept = 0, color = \"grey30\") +\n  geom_col(width = 0.7) +\n  geom_text(aes(label = sprintf(\"%+.2f pp\", diff), hjust = ifelse(diff &gt;= 0, -0.12, 1.12)), size = 3) +\n  scale_fill_manual(values = c(\"FALSE\" = \"#C0392B\", \"TRUE\" = \"#1E8449\"),\n                    labels = c(\"Infrarrepresentado\", \"Sobrerrepresentado\"), name = NULL) +\n  scale_x_continuous(expand = expansion(mult = c(0.18, 0.22))) +\n  labs(title = \"Desproporcionalidad del sistema electoral (29-N 2026)\",\n       subtitle = \"Puntos porcentuales de diferencia: % escaños menos % votos válidos\",\n       x = \"Diferencia (pp)\", y = NULL) +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"top\", panel.grid.major.y = element_blank(),\n        panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/28-desproporcionalidad-29n/index.html#gráfico",
+    "href": "entries/28-desproporcionalidad-29n/index.html#gráfico",
+    "title": "Prima y castigo de la Ley D’Hondt en el 29-N (% votos vs. % escaños)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(forcats)\ndf &lt;- read_csv(\"../../data/elecciones_29n_nacional.csv\", show_col_types = FALSE) %&gt;%\n  filter(pct_votos &gt;= 0.4 | escanos &gt; 0) %&gt;%\n  mutate(diff = pct_escanos - pct_votos,\n         nombre_corto = fct_reorder(nombre_corto, diff))\np &lt;- ggplot(df, aes(diff, nombre_corto, fill = diff &gt; 0)) +\n  geom_vline(xintercept = 0, color = \"grey30\") +\n  geom_col(width = 0.7) +\n  geom_text(aes(label = sprintf(\"%+.2f pp\", diff), hjust = ifelse(diff &gt;= 0, -0.12, 1.12)), size = 3) +\n  scale_fill_manual(values = c(\"FALSE\" = \"#C0392B\", \"TRUE\" = \"#1E8449\"),\n                    labels = c(\"Infrarrepresentado\", \"Sobrerrepresentado\"), name = NULL) +\n  scale_x_continuous(expand = expansion(mult = c(0.18, 0.22))) +\n  labs(title = \"Desproporcionalidad del sistema electoral (29-N 2026)\",\n       subtitle = \"Puntos porcentuales de diferencia: % escaños menos % votos válidos\",\n       x = \"Diferencia (pp)\", y = NULL) +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"top\", panel.grid.major.y = element_blank(),\n        panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/28-desproporcionalidad-29n/index.html#fuente",
+    "href": "entries/28-desproporcionalidad-29n/index.html#fuente",
+    "title": "Prima y castigo de la Ley D’Hondt en el 29-N (% votos vs. % escaños)",
+    "section": "Fuente",
+    "text": "Fuente\nMinisterio del Interior (escrutinio provisional del 29 de noviembre de 2026, vía generales29n.com)."
+  },
+  {
+    "objectID": "entries/28-desproporcionalidad-29n/index.html#nota-metodológica",
+    "href": "entries/28-desproporcionalidad-29n/index.html#nota-metodológica",
+    "title": "Prima y castigo de la Ley D’Hondt en el 29-N (% votos vs. % escaños)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nDiferencia entre el porcentaje de votos válidos estatales y el porcentaje de los 350 escaños obtenidos por cada candidatura."
+  },
+  {
+    "objectID": "entries/26-waffle-congreso-29n/index.html",
+    "href": "entries/26-waffle-congreso-29n/index.html",
+    "title": "Los 350 escaños del Congreso en cuadrícula (Waffle Chart · 29-N)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2)\nnac &lt;- read_csv(\"../../data/elecciones_29n_nacional.csv\", show_col_types = FALSE) %&gt;%\n  filter(escanos &gt; 0)\norden &lt;- c(\"BILDU\",\"FA\",\"COMPROMIS\",\"BNG\",\"ADELANTE\",\"ERC\",\"PSOE\",\"PNV\",\"JUNTS\",\"CC\",\"UPN\",\"PP\",\"VOX\")\nnac &lt;- nac %&gt;% mutate(ord = match(fuerza, orden)) %&gt;% arrange(ord)\ncols &lt;- setNames(nac$color, nac$nombre_corto)\nseq_p &lt;- rep(nac$nombre_corto, nac$escanos)\ngrid &lt;- tibble(idx = 0:349, x = idx %/% 10, y = idx %% 10,\n               partido = factor(seq_p, levels = nac$nombre_corto))\np &lt;- ggplot(grid, aes(x, y, fill = partido)) +\n  geom_tile(color = \"white\", linewidth = 0.6) +\n  scale_fill_manual(values = cols, name = NULL) +\n  coord_equal() +\n  labs(title = \"Congreso de los Diputados · 29-N 2026 (350 escaños)\",\n       subtitle = \"Cada celda equivale a 1 escaño · Ordenados de izquierda a derecha\") +\n  theme_void(base_size = 10.5) +\n  theme(legend.position = \"bottom\", plot.title = element_text(face = \"bold\", margin = margin(b = 4)),\n        plot.subtitle = element_text(margin = margin(b = 8)))\np"
+  },
+  {
+    "objectID": "entries/26-waffle-congreso-29n/index.html#gráfico",
+    "href": "entries/26-waffle-congreso-29n/index.html#gráfico",
+    "title": "Los 350 escaños del Congreso en cuadrícula (Waffle Chart · 29-N)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2)\nnac &lt;- read_csv(\"../../data/elecciones_29n_nacional.csv\", show_col_types = FALSE) %&gt;%\n  filter(escanos &gt; 0)\norden &lt;- c(\"BILDU\",\"FA\",\"COMPROMIS\",\"BNG\",\"ADELANTE\",\"ERC\",\"PSOE\",\"PNV\",\"JUNTS\",\"CC\",\"UPN\",\"PP\",\"VOX\")\nnac &lt;- nac %&gt;% mutate(ord = match(fuerza, orden)) %&gt;% arrange(ord)\ncols &lt;- setNames(nac$color, nac$nombre_corto)\nseq_p &lt;- rep(nac$nombre_corto, nac$escanos)\ngrid &lt;- tibble(idx = 0:349, x = idx %/% 10, y = idx %% 10,\n               partido = factor(seq_p, levels = nac$nombre_corto))\np &lt;- ggplot(grid, aes(x, y, fill = partido)) +\n  geom_tile(color = \"white\", linewidth = 0.6) +\n  scale_fill_manual(values = cols, name = NULL) +\n  coord_equal() +\n  labs(title = \"Congreso de los Diputados · 29-N 2026 (350 escaños)\",\n       subtitle = \"Cada celda equivale a 1 escaño · Ordenados de izquierda a derecha\") +\n  theme_void(base_size = 10.5) +\n  theme(legend.position = \"bottom\", plot.title = element_text(face = \"bold\", margin = margin(b = 4)),\n        plot.subtitle = element_text(margin = margin(b = 8)))\np"
+  },
+  {
+    "objectID": "entries/26-waffle-congreso-29n/index.html#fuente",
+    "href": "entries/26-waffle-congreso-29n/index.html#fuente",
+    "title": "Los 350 escaños del Congreso en cuadrícula (Waffle Chart · 29-N)",
+    "section": "Fuente",
+    "text": "Fuente\nMinisterio del Interior (escrutinio provisional del 29 de noviembre de 2026, vía generales29n.com)."
+  },
+  {
+    "objectID": "entries/26-waffle-congreso-29n/index.html#nota-metodológica",
+    "href": "entries/26-waffle-congreso-29n/index.html#nota-metodológica",
+    "title": "Los 350 escaños del Congreso en cuadrícula (Waffle Chart · 29-N)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nCada cuadrado representa exactamente 1 escaño del Congreso de los Diputados en una matriz de 35 columnas × 10 filas (350 escaños)."
+  },
+  {
+    "objectID": "entries/24-circular-barras-percapita/index.html",
+    "href": "entries/24-circular-barras-percapita/index.html",
+    "title": "Gasto militar per cápita en la OTAN (Barras circulares)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(forcats)\notan &lt;- c(\"United States of America\",\"Norway\",\"Denmark\",\"Finland\",\"United Kingdom\",\"Poland\",\"Estonia\",\n          \"Netherlands\",\"Germany\",\"France\",\"Lithuania\",\"Latvia\",\"Sweden\",\"Greece\",\"Italy\",\"Canada\",\"Spain\",\"Portugal\")\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(Country %in% otan, year == 2024, !is.na(per_capita)) %&gt;%\n  mutate(lbl = recode(Country, \"United States of America\"=\"EE. UU.\", \"United Kingdom\"=\"R. Unido\"),\n         lbl = fct_reorder(lbl, per_capita))\np &lt;- ggplot(df, aes(lbl, per_capita, fill = per_capita)) +\n  geom_col(width = 0.78) +\n  coord_polar(start = 0) +\n  scale_fill_viridis_c(option = \"D\", direction = -1, name = \"USD/hab.\") +\n  labs(title = \"Gasto militar per cápita en la OTAN (2024)\",\n       subtitle = \"Dólares por habitante en proyección polar\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 10) +\n  theme(axis.text.y = element_blank(), panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\", hjust = 0.5),\n        plot.subtitle = element_text(hjust = 0.5))\np"
+  },
+  {
+    "objectID": "entries/24-circular-barras-percapita/index.html#gráfico",
+    "href": "entries/24-circular-barras-percapita/index.html#gráfico",
+    "title": "Gasto militar per cápita en la OTAN (Barras circulares)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(forcats)\notan &lt;- c(\"United States of America\",\"Norway\",\"Denmark\",\"Finland\",\"United Kingdom\",\"Poland\",\"Estonia\",\n          \"Netherlands\",\"Germany\",\"France\",\"Lithuania\",\"Latvia\",\"Sweden\",\"Greece\",\"Italy\",\"Canada\",\"Spain\",\"Portugal\")\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(Country %in% otan, year == 2024, !is.na(per_capita)) %&gt;%\n  mutate(lbl = recode(Country, \"United States of America\"=\"EE. UU.\", \"United Kingdom\"=\"R. Unido\"),\n         lbl = fct_reorder(lbl, per_capita))\np &lt;- ggplot(df, aes(lbl, per_capita, fill = per_capita)) +\n  geom_col(width = 0.78) +\n  coord_polar(start = 0) +\n  scale_fill_viridis_c(option = \"D\", direction = -1, name = \"USD/hab.\") +\n  labs(title = \"Gasto militar per cápita en la OTAN (2024)\",\n       subtitle = \"Dólares por habitante en proyección polar\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 10) +\n  theme(axis.text.y = element_blank(), panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\", hjust = 0.5),\n        plot.subtitle = element_text(hjust = 0.5))\np"
+  },
+  {
+    "objectID": "entries/24-circular-barras-percapita/index.html#fuente",
+    "href": "entries/24-circular-barras-percapita/index.html#fuente",
+    "title": "Gasto militar per cápita en la OTAN (Barras circulares)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
+  },
+  {
+    "objectID": "entries/24-circular-barras-percapita/index.html#nota-metodológica",
+    "href": "entries/24-circular-barras-percapita/index.html#nota-metodológica",
+    "title": "Gasto militar per cápita en la OTAN (Barras circulares)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nGasto militar per cápita en 2024 para 18 aliados de la OTAN proyectado en coordenadas polares."
+  },
+  {
+    "objectID": "entries/22-proporcion-gasto-regional/index.html",
+    "href": "entries/22-proporcion-gasto-regional/index.html",
+    "title": "Peso relativo de cada región en el gasto militar global (Área 100 %)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(scales)\nreg &lt;- read_csv(\"../../data/sipri_regional.csv\", show_col_types = FALSE) %&gt;%\n  mutate(Region = factor(Region, levels = c(\"Americas\", \"Asia & Oceania\", \"Europe\", \"Middle East\", \"Africa\")))\npal &lt;- c(\"Americas\"=\"#2B5C8F\", \"Asia & Oceania\"=\"#D97B29\", \"Europe\"=\"#2E7D5B\", \"Middle East\"=\"#B53838\", \"Africa\"=\"#7A6A9B\")\np &lt;- ggplot(reg, aes(year, usd_bn, fill = Region)) +\n  geom_area(position = \"fill\", color = \"white\", linewidth = 0.25, alpha = 0.9) +\n  scale_fill_manual(values = pal, name = NULL) +\n  scale_y_continuous(labels = percent) +\n  labs(title = \"Cuota regional del gasto militar mundial (1988–2025)\",\n       subtitle = \"Desplazamiento del peso relativo hacia Asia y Oceanía\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"bottom\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/22-proporcion-gasto-regional/index.html#gráfico",
+    "href": "entries/22-proporcion-gasto-regional/index.html#gráfico",
+    "title": "Peso relativo de cada región en el gasto militar global (Área 100 %)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(scales)\nreg &lt;- read_csv(\"../../data/sipri_regional.csv\", show_col_types = FALSE) %&gt;%\n  mutate(Region = factor(Region, levels = c(\"Americas\", \"Asia & Oceania\", \"Europe\", \"Middle East\", \"Africa\")))\npal &lt;- c(\"Americas\"=\"#2B5C8F\", \"Asia & Oceania\"=\"#D97B29\", \"Europe\"=\"#2E7D5B\", \"Middle East\"=\"#B53838\", \"Africa\"=\"#7A6A9B\")\np &lt;- ggplot(reg, aes(year, usd_bn, fill = Region)) +\n  geom_area(position = \"fill\", color = \"white\", linewidth = 0.25, alpha = 0.9) +\n  scale_fill_manual(values = pal, name = NULL) +\n  scale_y_continuous(labels = percent) +\n  labs(title = \"Cuota regional del gasto militar mundial (1988–2025)\",\n       subtitle = \"Desplazamiento del peso relativo hacia Asia y Oceanía\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"bottom\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/22-proporcion-gasto-regional/index.html#fuente",
+    "href": "entries/22-proporcion-gasto-regional/index.html#fuente",
+    "title": "Peso relativo de cada región en el gasto militar global (Área 100 %)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
+  },
+  {
+    "objectID": "entries/22-proporcion-gasto-regional/index.html#nota-metodológica",
+    "href": "entries/22-proporcion-gasto-regional/index.html#nota-metodológica",
+    "title": "Peso relativo de cada región en el gasto militar global (Área 100 %)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nProporción anual (0 %–100 %) de cada región sobre el gasto militar mundial total entre 1988 y 2025."
+  },
+  {
+    "objectID": "entries/20-pequenos-multiplos-europa/index.html",
+    "href": "entries/20-pequenos-multiplos-europa/index.html",
+    "title": "Evolución del gasto en defensa en 12 países europeos (Pequeños múltiplos)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2)\nsel &lt;- c(\"Poland\",\"Estonia\",\"Greece\",\"United Kingdom\",\"France\",\"Germany\",\n         \"Italy\",\"Spain\",\"Netherlands\",\"Romania\",\"Finland\",\"Sweden\")\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(Country %in% sel, year &gt;= 2000, year &lt;= 2024, !is.na(gdp_share))\np &lt;- ggplot(df, aes(year, gdp_share)) +\n  geom_hline(yintercept = 2, linetype = \"dashed\", color = \"#C0392B\", linewidth = 0.4) +\n  geom_area(fill = \"#2B5C8F\", alpha = 0.18) +\n  geom_line(color = \"#1F4E79\", linewidth = 0.85) +\n  facet_wrap(~Country, ncol = 4) +\n  labs(title = \"Gasto en defensa en 12 países europeos (2000–2024)\",\n       subtitle = \"% del PIB · Referencia discontinua en el 2 %\", x = NULL, y = \"% PIB\") +\n  theme_minimal(base_size = 9.5) +\n  theme(panel.grid.minor = element_blank(), strip.text = element_text(face = \"bold\"),\n        plot.title = element_text(face = \"bold\", size = 12))\np"
+  },
+  {
+    "objectID": "entries/20-pequenos-multiplos-europa/index.html#gráfico",
+    "href": "entries/20-pequenos-multiplos-europa/index.html#gráfico",
+    "title": "Evolución del gasto en defensa en 12 países europeos (Pequeños múltiplos)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2)\nsel &lt;- c(\"Poland\",\"Estonia\",\"Greece\",\"United Kingdom\",\"France\",\"Germany\",\n         \"Italy\",\"Spain\",\"Netherlands\",\"Romania\",\"Finland\",\"Sweden\")\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(Country %in% sel, year &gt;= 2000, year &lt;= 2024, !is.na(gdp_share))\np &lt;- ggplot(df, aes(year, gdp_share)) +\n  geom_hline(yintercept = 2, linetype = \"dashed\", color = \"#C0392B\", linewidth = 0.4) +\n  geom_area(fill = \"#2B5C8F\", alpha = 0.18) +\n  geom_line(color = \"#1F4E79\", linewidth = 0.85) +\n  facet_wrap(~Country, ncol = 4) +\n  labs(title = \"Gasto en defensa en 12 países europeos (2000–2024)\",\n       subtitle = \"% del PIB · Referencia discontinua en el 2 %\", x = NULL, y = \"% PIB\") +\n  theme_minimal(base_size = 9.5) +\n  theme(panel.grid.minor = element_blank(), strip.text = element_text(face = \"bold\"),\n        plot.title = element_text(face = \"bold\", size = 12))\np"
+  },
+  {
+    "objectID": "entries/20-pequenos-multiplos-europa/index.html#fuente",
+    "href": "entries/20-pequenos-multiplos-europa/index.html#fuente",
+    "title": "Evolución del gasto en defensa en 12 países europeos (Pequeños múltiplos)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
+  },
+  {
+    "objectID": "entries/20-pequenos-multiplos-europa/index.html#nota-metodológica",
+    "href": "entries/20-pequenos-multiplos-europa/index.html#nota-metodológica",
+    "title": "Evolución del gasto en defensa en 12 países europeos (Pequeños múltiplos)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nSerie 2000–2024 de % PIB dedicado a defensa en 12 países europeos; línea horizontal roja en el objetivo del 2 % de la OTAN."
+  },
+  {
+    "objectID": "entries/18-matriz-dependencia-armas/index.html",
+    "href": "entries/18-matriz-dependencia-armas/index.html",
+    "title": "Dependencia armamentística por proveedor y receptor (Matriz de puntos)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2)\ndf &lt;- read_csv(\"../../data/flows_import-export-top_2014-2025.csv\", show_col_types = FALSE) %&gt;%\n  filter(pct &gt;= 12)\np &lt;- ggplot(df, aes(from, to, size = pct, color = pct)) +\n  geom_point(alpha = 0.88) +\n  scale_size_area(max_size = 10, name = \"% imp.\") +\n  scale_color_viridis_c(option = \"B\", direction = -1, name = \"% imp.\") +\n  labs(title = \"Matriz de dependencia de importación de armas (2014–2025)\",\n       subtitle = \"Cuota de cada exportador sobre el total importado por receptor (&gt;= 12 %)\",\n       x = \"Exportador\", y = \"Receptor\") +\n  theme_minimal(base_size = 10) +\n  theme(axis.text.x = element_text(angle = 35, hjust = 1),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/18-matriz-dependencia-armas/index.html#gráfico",
+    "href": "entries/18-matriz-dependencia-armas/index.html#gráfico",
+    "title": "Dependencia armamentística por proveedor y receptor (Matriz de puntos)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2)\ndf &lt;- read_csv(\"../../data/flows_import-export-top_2014-2025.csv\", show_col_types = FALSE) %&gt;%\n  filter(pct &gt;= 12)\np &lt;- ggplot(df, aes(from, to, size = pct, color = pct)) +\n  geom_point(alpha = 0.88) +\n  scale_size_area(max_size = 10, name = \"% imp.\") +\n  scale_color_viridis_c(option = \"B\", direction = -1, name = \"% imp.\") +\n  labs(title = \"Matriz de dependencia de importación de armas (2014–2025)\",\n       subtitle = \"Cuota de cada exportador sobre el total importado por receptor (&gt;= 12 %)\",\n       x = \"Exportador\", y = \"Receptor\") +\n  theme_minimal(base_size = 10) +\n  theme(axis.text.x = element_text(angle = 35, hjust = 1),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/18-matriz-dependencia-armas/index.html#fuente",
+    "href": "entries/18-matriz-dependencia-armas/index.html#fuente",
+    "title": "Dependencia armamentística por proveedor y receptor (Matriz de puntos)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Arms Transfers Database (2014–2025). Disponible en: https://www.sipri.org/databases/armstransfers"
+  },
+  {
+    "objectID": "entries/18-matriz-dependencia-armas/index.html#nota-metodológica",
+    "href": "entries/18-matriz-dependencia-armas/index.html#nota-metodológica",
+    "title": "Dependencia armamentística por proveedor y receptor (Matriz de puntos)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nTamaño y color del punto reflejan el % que supone cada proveedor sobre las importaciones totales del receptor (2014–2025)."
+  },
+  {
+    "objectID": "entries/16-dotplot-exportadores-armas/index.html",
+    "href": "entries/16-dotplot-exportadores-armas/index.html",
+    "title": "Principales exportadores de armas mayores 2014–2025 (Cleveland Dot Plot)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(forcats); library(scales)\ndf &lt;- read_csv(\"../../data/flows_import-export-top_2014-2025.csv\", show_col_types = FALSE) %&gt;%\n  group_by(from) %&gt;% summarise(tiv = sum(value), .groups = \"drop\") %&gt;%\n  mutate(from = fct_reorder(from, tiv))\np &lt;- ggplot(df, aes(tiv, from)) +\n  geom_point(color = \"#1B4F72\", size = 4) +\n  geom_text(aes(label = label_number(big.mark = \".\", suffix = \" TIV\")(round(tiv))),\n            hjust = -0.2, size = 3.2, color = \"grey25\") +\n  scale_x_continuous(expand = expansion(mult = c(0.05, 0.25))) +\n  labs(title = \"Exportadores de armas mayores (2014–2025)\",\n       subtitle = \"Volumen agregado en millones de TIV (flujos principales)\", x = \"Millones TIV\", y = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.major.y = element_line(linetype = \"dotted\", color = \"grey80\"),\n        panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/16-dotplot-exportadores-armas/index.html#gráfico",
+    "href": "entries/16-dotplot-exportadores-armas/index.html#gráfico",
+    "title": "Principales exportadores de armas mayores 2014–2025 (Cleveland Dot Plot)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(forcats); library(scales)\ndf &lt;- read_csv(\"../../data/flows_import-export-top_2014-2025.csv\", show_col_types = FALSE) %&gt;%\n  group_by(from) %&gt;% summarise(tiv = sum(value), .groups = \"drop\") %&gt;%\n  mutate(from = fct_reorder(from, tiv))\np &lt;- ggplot(df, aes(tiv, from)) +\n  geom_point(color = \"#1B4F72\", size = 4) +\n  geom_text(aes(label = label_number(big.mark = \".\", suffix = \" TIV\")(round(tiv))),\n            hjust = -0.2, size = 3.2, color = \"grey25\") +\n  scale_x_continuous(expand = expansion(mult = c(0.05, 0.25))) +\n  labs(title = \"Exportadores de armas mayores (2014–2025)\",\n       subtitle = \"Volumen agregado en millones de TIV (flujos principales)\", x = \"Millones TIV\", y = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.major.y = element_line(linetype = \"dotted\", color = \"grey80\"),\n        panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/16-dotplot-exportadores-armas/index.html#fuente",
+    "href": "entries/16-dotplot-exportadores-armas/index.html#fuente",
+    "title": "Principales exportadores de armas mayores 2014–2025 (Cleveland Dot Plot)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Arms Transfers Database (2014–2025). Disponible en: https://www.sipri.org/databases/armstransfers"
+  },
+  {
+    "objectID": "entries/16-dotplot-exportadores-armas/index.html#nota-metodológica",
+    "href": "entries/16-dotplot-exportadores-armas/index.html#nota-metodológica",
+    "title": "Principales exportadores de armas mayores 2014–2025 (Cleveland Dot Plot)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nSuma de transferencias mayores (en miles de millones TIV) en los flujos principales del periodo 2014–2025."
+  },
+  {
+    "objectID": "entries/14-divergente-crecimiento-defensa/index.html",
+    "href": "entries/14-divergente-crecimiento-defensa/index.html",
+    "title": "Variación real del gasto militar en Europa 2014–2024 (Barras divergentes)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(tidyr); library(ggplot2); library(forcats)\neur &lt;- c(\"Poland\",\"Lithuania\",\"Latvia\",\"Estonia\",\"Hungary\",\"Romania\",\"Slovakia\",\"Finland\",\"Sweden\",\n         \"Czechia\",\"Germany\",\"Netherlands\",\"Denmark\",\"Norway\",\"Spain\",\"France\",\"Italy\",\"United Kingdom\",\n         \"Portugal\",\"Belgium\",\"Greece\",\"Austria\",\"Switzerland\",\"Ireland\")\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(Country %in% eur, year %in% c(2014, 2024), !is.na(const_usd_m)) %&gt;%\n  select(Country, year, const_usd_m) %&gt;%\n  pivot_wider(names_from = year, values_from = const_usd_m, names_prefix = \"y\") %&gt;%\n  mutate(chg = 100 * (y2024 - y2014) / y2014,\n         Country = fct_reorder(Country, chg))\np &lt;- ggplot(df, aes(chg, Country, fill = chg &gt;= 100)) +\n  geom_vline(xintercept = 0, color = \"grey40\") +\n  geom_col(width = 0.72) +\n  geom_text(aes(label = sprintf(\"%+.0f %%\", chg)), hjust = -0.1, size = 2.9, color = \"grey25\") +\n  scale_fill_manual(values = c(\"FALSE\" = \"#3B7A9E\", \"TRUE\" = \"#B53838\"),\n                    labels = c(\"&lt; 100 %\", \"&gt;= 100 % (más que duplica)\"), name = NULL) +\n  scale_x_continuous(expand = expansion(mult = c(0.05, 0.18))) +\n  labs(title = \"Crecimiento real del gasto militar europeo (2014–2024)\",\n       subtitle = \"Variación porcentual en dólares constantes de 2024\", x = \"Variación (%)\", y = NULL) +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"top\", panel.grid.major.y = element_blank(),\n        panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/14-divergente-crecimiento-defensa/index.html#gráfico",
+    "href": "entries/14-divergente-crecimiento-defensa/index.html#gráfico",
+    "title": "Variación real del gasto militar en Europa 2014–2024 (Barras divergentes)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(tidyr); library(ggplot2); library(forcats)\neur &lt;- c(\"Poland\",\"Lithuania\",\"Latvia\",\"Estonia\",\"Hungary\",\"Romania\",\"Slovakia\",\"Finland\",\"Sweden\",\n         \"Czechia\",\"Germany\",\"Netherlands\",\"Denmark\",\"Norway\",\"Spain\",\"France\",\"Italy\",\"United Kingdom\",\n         \"Portugal\",\"Belgium\",\"Greece\",\"Austria\",\"Switzerland\",\"Ireland\")\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(Country %in% eur, year %in% c(2014, 2024), !is.na(const_usd_m)) %&gt;%\n  select(Country, year, const_usd_m) %&gt;%\n  pivot_wider(names_from = year, values_from = const_usd_m, names_prefix = \"y\") %&gt;%\n  mutate(chg = 100 * (y2024 - y2014) / y2014,\n         Country = fct_reorder(Country, chg))\np &lt;- ggplot(df, aes(chg, Country, fill = chg &gt;= 100)) +\n  geom_vline(xintercept = 0, color = \"grey40\") +\n  geom_col(width = 0.72) +\n  geom_text(aes(label = sprintf(\"%+.0f %%\", chg)), hjust = -0.1, size = 2.9, color = \"grey25\") +\n  scale_fill_manual(values = c(\"FALSE\" = \"#3B7A9E\", \"TRUE\" = \"#B53838\"),\n                    labels = c(\"&lt; 100 %\", \"&gt;= 100 % (más que duplica)\"), name = NULL) +\n  scale_x_continuous(expand = expansion(mult = c(0.05, 0.18))) +\n  labs(title = \"Crecimiento real del gasto militar europeo (2014–2024)\",\n       subtitle = \"Variación porcentual en dólares constantes de 2024\", x = \"Variación (%)\", y = NULL) +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"top\", panel.grid.major.y = element_blank(),\n        panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/14-divergente-crecimiento-defensa/index.html#fuente",
+    "href": "entries/14-divergente-crecimiento-defensa/index.html#fuente",
+    "title": "Variación real del gasto militar en Europa 2014–2024 (Barras divergentes)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
+  },
+  {
+    "objectID": "entries/14-divergente-crecimiento-defensa/index.html#nota-metodológica",
+    "href": "entries/14-divergente-crecimiento-defensa/index.html#nota-metodológica",
+    "title": "Variación real del gasto militar en Europa 2014–2024 (Barras divergentes)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nCambio porcentual en dólares constantes de 2024 entre 2014 y 2024 (se excluye Ucrania por escala extraordinaria de guerra)."
+  },
+  {
+    "objectID": "entries/12-treemap-gasto-mundial/index.html",
+    "href": "entries/12-treemap-gasto-mundial/index.html",
+    "title": "Cuota de cada potencia en el gasto militar global (Treemap)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(treemapify)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year == 2024, !is.na(const_usd_m)) %&gt;%\n  mutate(bn = const_usd_m / 1000) %&gt;%\n  arrange(desc(bn))\ntot &lt;- sum(df$bn)\ntop18 &lt;- df %&gt;% slice_head(n = 18) %&gt;% select(Country, bn)\nresto &lt;- tibble(Country = \"Resto del mundo\", bn = tot - sum(top18$bn))\ntm &lt;- bind_rows(top18, resto) %&gt;%\n  mutate(pct = 100 * bn / tot,\n         lbl = sprintf(\"%s\\n%.1f %%\", recode(Country, \"United States of America\" = \"EE. UU.\"), pct))\np &lt;- ggplot(tm, aes(area = bn, fill = pct, label = lbl)) +\n  geom_treemap(color = \"white\", linewidth = 1.2) +\n  geom_treemap_text(color = \"white\", place = \"centre\", reflow = TRUE, min.size = 6) +\n  scale_fill_gradient(low = \"#5D8AA8\", high = \"#102A43\") +\n  labs(title = \"Reparto del gasto militar mundial (2024)\",\n       subtitle = \"Superficie proporcional al gasto en USD constantes\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/12-treemap-gasto-mundial/index.html#gráfico",
+    "href": "entries/12-treemap-gasto-mundial/index.html#gráfico",
+    "title": "Cuota de cada potencia en el gasto militar global (Treemap)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(treemapify)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year == 2024, !is.na(const_usd_m)) %&gt;%\n  mutate(bn = const_usd_m / 1000) %&gt;%\n  arrange(desc(bn))\ntot &lt;- sum(df$bn)\ntop18 &lt;- df %&gt;% slice_head(n = 18) %&gt;% select(Country, bn)\nresto &lt;- tibble(Country = \"Resto del mundo\", bn = tot - sum(top18$bn))\ntm &lt;- bind_rows(top18, resto) %&gt;%\n  mutate(pct = 100 * bn / tot,\n         lbl = sprintf(\"%s\\n%.1f %%\", recode(Country, \"United States of America\" = \"EE. UU.\"), pct))\np &lt;- ggplot(tm, aes(area = bn, fill = pct, label = lbl)) +\n  geom_treemap(color = \"white\", linewidth = 1.2) +\n  geom_treemap_text(color = \"white\", place = \"centre\", reflow = TRUE, min.size = 6) +\n  scale_fill_gradient(low = \"#5D8AA8\", high = \"#102A43\") +\n  labs(title = \"Reparto del gasto militar mundial (2024)\",\n       subtitle = \"Superficie proporcional al gasto en USD constantes\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/12-treemap-gasto-mundial/index.html#fuente",
+    "href": "entries/12-treemap-gasto-mundial/index.html#fuente",
+    "title": "Cuota de cada potencia en el gasto militar global (Treemap)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
+  },
+  {
+    "objectID": "entries/12-treemap-gasto-mundial/index.html#nota-metodológica",
+    "href": "entries/12-treemap-gasto-mundial/index.html#nota-metodológica",
+    "title": "Cuota de cada potencia en el gasto militar global (Treemap)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nProporción del gasto militar mundial (2024, USD constantes) correspondiente a los 18 países líderes y el resto del mundo."
+  },
+  {
+    "objectID": "entries/10-burbujas-percapita-pib-total/index.html",
+    "href": "entries/10-burbujas-percapita-pib-total/index.html",
+    "title": "Tres dimensiones del gasto militar: PIB, per cápita y volumen (Burbujas)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(ggrepel); library(scales)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year == 2024, !is.na(gdp_share), !is.na(per_capita), !is.na(const_usd_m),\n         gdp_share &lt; 10, per_capita &gt; 10) %&gt;%\n  mutate(bn = const_usd_m / 1000)\ntop_lbl &lt;- df %&gt;% slice_max(bn, n = 12)\np &lt;- ggplot(df, aes(gdp_share, per_capita, size = bn)) +\n  geom_point(alpha = 0.55, color = \"#1F618D\", fill = \"#5499C7\", shape = 21, stroke = 0.7) +\n  geom_text_repel(data = top_lbl, aes(label = Country), size = 3, color = \"grey15\", show.legend = FALSE) +\n  scale_y_log10(labels = label_number(suffix = \" $\")) +\n  scale_size_area(max_size = 16, name = \"Gasto (B$)\") +\n  labs(title = \"Intensidad relativa vs. gasto por habitante (2024)\",\n       subtitle = \"Tamaño proporcional al volumen total de gasto militar\",\n       x = \"% del PIB\", y = \"Gasto per cápita (USD, escala log)\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/10-burbujas-percapita-pib-total/index.html#gráfico",
+    "href": "entries/10-burbujas-percapita-pib-total/index.html#gráfico",
+    "title": "Tres dimensiones del gasto militar: PIB, per cápita y volumen (Burbujas)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(ggrepel); library(scales)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year == 2024, !is.na(gdp_share), !is.na(per_capita), !is.na(const_usd_m),\n         gdp_share &lt; 10, per_capita &gt; 10) %&gt;%\n  mutate(bn = const_usd_m / 1000)\ntop_lbl &lt;- df %&gt;% slice_max(bn, n = 12)\np &lt;- ggplot(df, aes(gdp_share, per_capita, size = bn)) +\n  geom_point(alpha = 0.55, color = \"#1F618D\", fill = \"#5499C7\", shape = 21, stroke = 0.7) +\n  geom_text_repel(data = top_lbl, aes(label = Country), size = 3, color = \"grey15\", show.legend = FALSE) +\n  scale_y_log10(labels = label_number(suffix = \" $\")) +\n  scale_size_area(max_size = 16, name = \"Gasto (B$)\") +\n  labs(title = \"Intensidad relativa vs. gasto por habitante (2024)\",\n       subtitle = \"Tamaño proporcional al volumen total de gasto militar\",\n       x = \"% del PIB\", y = \"Gasto per cápita (USD, escala log)\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/10-burbujas-percapita-pib-total/index.html#fuente",
+    "href": "entries/10-burbujas-percapita-pib-total/index.html#fuente",
+    "title": "Tres dimensiones del gasto militar: PIB, per cápita y volumen (Burbujas)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
+  },
+  {
+    "objectID": "entries/10-burbujas-percapita-pib-total/index.html#nota-metodológica",
+    "href": "entries/10-burbujas-percapita-pib-total/index.html#nota-metodológica",
+    "title": "Tres dimensiones del gasto militar: PIB, per cápita y volumen (Burbujas)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nEje X: % del PIB; eje Y: gasto per cápita (escala logarítmica); tamaño de burbuja proporcional al gasto total en USD constantes de 2024."
+  },
+  {
+    "objectID": "entries/08-distribucion-pib-ridgeline/index.html",
+    "href": "entries/08-distribucion-pib-ridgeline/index.html",
+    "title": "Distribución global del gasto en defensa por década (Ridgeline)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(ggridges)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year &gt;= 1960, year &lt;= 2024, !is.na(gdp_share), gdp_share &lt;= 8) %&gt;%\n  mutate(decada = paste0(floor(year / 10) * 10, \"s\"))\np &lt;- ggplot(df, aes(x = gdp_share, y = decada, fill = after_stat(x))) +\n  geom_density_ridges_gradient(scale = 2.1, rel_min_height = 0.01, color = \"white\", linewidth = 0.4) +\n  scale_fill_viridis_c(option = \"C\", name = \"% PIB\") +\n  labs(title = \"Distribución mundial del gasto militar por década\",\n       subtitle = \"% del PIB (países entre 0 % y 8 % del PIB)\", x = \"% del PIB\", y = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/08-distribucion-pib-ridgeline/index.html#gráfico",
+    "href": "entries/08-distribucion-pib-ridgeline/index.html#gráfico",
+    "title": "Distribución global del gasto en defensa por década (Ridgeline)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(ggridges)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year &gt;= 1960, year &lt;= 2024, !is.na(gdp_share), gdp_share &lt;= 8) %&gt;%\n  mutate(decada = paste0(floor(year / 10) * 10, \"s\"))\np &lt;- ggplot(df, aes(x = gdp_share, y = decada, fill = after_stat(x))) +\n  geom_density_ridges_gradient(scale = 2.1, rel_min_height = 0.01, color = \"white\", linewidth = 0.4) +\n  scale_fill_viridis_c(option = \"C\", name = \"% PIB\") +\n  labs(title = \"Distribución mundial del gasto militar por década\",\n       subtitle = \"% del PIB (países entre 0 % y 8 % del PIB)\", x = \"% del PIB\", y = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/08-distribucion-pib-ridgeline/index.html#fuente",
+    "href": "entries/08-distribucion-pib-ridgeline/index.html#fuente",
+    "title": "Distribución global del gasto en defensa por década (Ridgeline)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
+  },
+  {
+    "objectID": "entries/08-distribucion-pib-ridgeline/index.html#nota-metodológica",
+    "href": "entries/08-distribucion-pib-ridgeline/index.html#nota-metodológica",
+    "title": "Distribución global del gasto en defensa por década (Ridgeline)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nDensidad del gasto militar como % del PIB entre todos los países con datos disponibles por década (valores acotados al 8 % para legibilidad)."
+  },
+  {
+    "objectID": "entries/06-gasto-per-capita-lollipop/index.html",
+    "href": "entries/06-gasto-per-capita-lollipop/index.html",
+    "title": "Top 20 en gasto militar per cápita en 2024 (Lollipop)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(forcats); library(scales)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year == 2024, !is.na(per_capita)) %&gt;%\n  slice_max(per_capita, n = 20) %&gt;%\n  mutate(Country = fct_reorder(Country, per_capita))\np &lt;- ggplot(df, aes(per_capita, Country)) +\n  geom_segment(aes(x = 0, xend = per_capita, yend = Country), color = \"grey75\", linewidth = 0.9) +\n  geom_point(color = \"#9C2F2F\", size = 3.3) +\n  geom_text(aes(label = label_number(big.mark = \".\", suffix = \" $\")(round(per_capita))),\n            hjust = -0.22, size = 3, color = \"grey25\") +\n  scale_x_continuous(expand = expansion(mult = c(0, 0.22))) +\n  labs(title = \"Gasto militar per cápita (Top 20, 2024)\",\n       subtitle = \"Dólares estadounidenses por habitante\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 10.5) +\n  theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/06-gasto-per-capita-lollipop/index.html#gráfico",
+    "href": "entries/06-gasto-per-capita-lollipop/index.html#gráfico",
+    "title": "Top 20 en gasto militar per cápita en 2024 (Lollipop)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(forcats); library(scales)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year == 2024, !is.na(per_capita)) %&gt;%\n  slice_max(per_capita, n = 20) %&gt;%\n  mutate(Country = fct_reorder(Country, per_capita))\np &lt;- ggplot(df, aes(per_capita, Country)) +\n  geom_segment(aes(x = 0, xend = per_capita, yend = Country), color = \"grey75\", linewidth = 0.9) +\n  geom_point(color = \"#9C2F2F\", size = 3.3) +\n  geom_text(aes(label = label_number(big.mark = \".\", suffix = \" $\")(round(per_capita))),\n            hjust = -0.22, size = 3, color = \"grey25\") +\n  scale_x_continuous(expand = expansion(mult = c(0, 0.22))) +\n  labs(title = \"Gasto militar per cápita (Top 20, 2024)\",\n       subtitle = \"Dólares estadounidenses por habitante\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 10.5) +\n  theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/06-gasto-per-capita-lollipop/index.html#fuente",
+    "href": "entries/06-gasto-per-capita-lollipop/index.html#fuente",
+    "title": "Top 20 en gasto militar per cápita en 2024 (Lollipop)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
+  },
+  {
+    "objectID": "entries/06-gasto-per-capita-lollipop/index.html#nota-metodológica",
+    "href": "entries/06-gasto-per-capita-lollipop/index.html#nota-metodológica",
+    "title": "Top 20 en gasto militar per cápita en 2024 (Lollipop)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nGasto militar anual dividido por población total en USD corrientes de 2024 (20 valores más altos)."
+  },
+  {
+    "objectID": "entries/04-top15-gasto-militar-barras/index.html",
+    "href": "entries/04-top15-gasto-militar-barras/index.html",
+    "title": "Las 15 potencias con mayor gasto militar en 2024 (Barras horizontales)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(forcats)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year == 2024, !is.na(const_usd_m)) %&gt;%\n  slice_max(const_usd_m, n = 15) %&gt;%\n  mutate(bn = const_usd_m / 1000, Country = fct_reorder(Country, bn))\np &lt;- ggplot(df, aes(bn, Country)) +\n  geom_col(fill = \"#1F4E79\", width = 0.72) +\n  geom_text(aes(label = sprintf(\"%.1f B$\", bn)), hjust = -0.12, size = 3.1, color = \"grey25\") +\n  scale_x_continuous(expand = expansion(mult = c(0, 0.16))) +\n  labs(title = \"Top 15 países en gasto militar (2024)\",\n       subtitle = \"Miles de millones de USD constantes de 2024\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/04-top15-gasto-militar-barras/index.html#gráfico",
+    "href": "entries/04-top15-gasto-militar-barras/index.html#gráfico",
+    "title": "Las 15 potencias con mayor gasto militar en 2024 (Barras horizontales)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(forcats)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year == 2024, !is.na(const_usd_m)) %&gt;%\n  slice_max(const_usd_m, n = 15) %&gt;%\n  mutate(bn = const_usd_m / 1000, Country = fct_reorder(Country, bn))\np &lt;- ggplot(df, aes(bn, Country)) +\n  geom_col(fill = \"#1F4E79\", width = 0.72) +\n  geom_text(aes(label = sprintf(\"%.1f B$\", bn)), hjust = -0.12, size = 3.1, color = \"grey25\") +\n  scale_x_continuous(expand = expansion(mult = c(0, 0.16))) +\n  labs(title = \"Top 15 países en gasto militar (2024)\",\n       subtitle = \"Miles de millones de USD constantes de 2024\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/04-top15-gasto-militar-barras/index.html#fuente",
+    "href": "entries/04-top15-gasto-militar-barras/index.html#fuente",
+    "title": "Las 15 potencias con mayor gasto militar en 2024 (Barras horizontales)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
+  },
+  {
+    "objectID": "entries/04-top15-gasto-militar-barras/index.html#nota-metodológica",
+    "href": "entries/04-top15-gasto-militar-barras/index.html#nota-metodológica",
+    "title": "Las 15 potencias con mayor gasto militar en 2024 (Barras horizontales)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nLos 15 países con mayor gasto militar en 2024 medido en miles de millones de dólares constantes de 2024."
   },
   {
     "objectID": "entries/02-arms-transfers/index.html",
@@ -56,6 +532,13 @@
     "text": "Nota metodológica\nLos flujos representan transferencias de armas mayores expresadas en millones de TIV (Trend Indicator Values), unidad propia de SIPRI que mide el valor de transferencia según capacidad militar del sistema, no precio de mercado. Se incluyen únicamente los flujos que superan el 20% de las importaciones totales de cada receptor en el periodo 2014-2025."
   },
   {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Galería de visualización de datos",
+    "section": "",
+    "text": "Colección de 38 visualizaciones distintas en R (ggplot2, circlize, ggridges, treemapify, ggalluvial, maps, hexbin) sobre gasto militar internacional (SIPRI), flujos de armamento y elecciones generales en España (29-N 2026). Cada entrada incluye su código reproducible y nota metodológica.\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nGasto en defensa de los países de la OTAN\n\n\n\nDefensa\n\nOTAN\n\nHeatmap\n\n\n\n\n\n\n\n\n\n\n\n\n\nFlujos globales de exportación de armas\n\n\n\nArmas\n\nFlujos\n\nChord Diagram\n\n\n\n\n\n\n\n\n\n\n\n\n\nEvolución del gasto militar mundial por regiones (Área apilada)\n\n\n\nDefensa\n\nSeries temporales\n\nÁrea apilada\n\n\n\n\n\n\n\n\n\n\n\n\n\nLas 15 potencias con mayor gasto militar en 2024 (Barras horizontales)\n\n\n\nDefensa\n\nRanking\n\nBarras\n\n\n\n\n\n\n\n\n\n\n\n\n\nSalto del esfuerzo de defensa en la OTAN: 2014 vs. 2024 (Mancuernas)\n\n\n\nDefensa\n\nOTAN\n\nMancuernas\n\n\n\n\n\n\n\n\n\n\n\n\n\nTop 20 en gasto militar per cápita en 2024 (Lollipop)\n\n\n\nDefensa\n\nRanking\n\nLollipop\n\n\n\n\n\n\n\n\n\n\n\n\n\nTrayectoria del gasto militar de las grandes potencias (Líneas)\n\n\n\nDefensa\n\nSeries temporales\n\nLíneas\n\n\n\n\n\n\n\n\n\n\n\n\n\nDistribución global del gasto en defensa por década (Ridgeline)\n\n\n\nDefensa\n\nDistribución\n\nRidgeline\n\n\n\n\n\n\n\n\n\n\n\n\n\nEsfuerzo militar sobre PIB vs. gasto público en 2024 (Dispersión)\n\n\n\nDefensa\n\nRelaciones\n\nDispersión\n\n\n\n\n\n\n\n\n\n\n\n\n\nTres dimensiones del gasto militar: PIB, per cápita y volumen (Burbujas)\n\n\n\nDefensa\n\nRelaciones\n\nBurbujas\n\n\n\n\n\n\n\n\n\n\n\n\n\nMapa mundial del gasto en defensa sobre el PIB (Mapa coroplético)\n\n\n\nDefensa\n\nMapas\n\nCoropletas\n\n\n\n\n\n\n\n\n\n\n\n\n\nCuota de cada potencia en el gasto militar global (Treemap)\n\n\n\nDefensa\n\nComposición\n\nTreemap\n\n\n\n\n\n\n\n\n\n\n\n\n\nCambio de esfuerzo militar en aliados europeos (Slopegraph)\n\n\n\nDefensa\n\nOTAN\n\nSlopegraph\n\n\n\n\n\n\n\n\n\n\n\n\n\nVariación real del gasto militar en Europa 2014–2024 (Barras divergentes)\n\n\n\nDefensa\n\nEuropa\n\nBarras divergentes\n\n\n\n\n\n\n\n\n\n\n\n\n\nDispersión del esfuerzo militar por bloque geográfico (Violín + Boxplot)\n\n\n\nDefensa\n\nDistribución\n\nViolín\n\n\n\n\n\n\n\n\n\n\n\n\n\nPrincipales exportadores de armas mayores 2014–2025 (Cleveland Dot Plot)\n\n\n\nArmas\n\nRanking\n\nDot Plot\n\n\n\n\n\n\n\n\n\n\n\n\n\nCorredores de exportación e importación de armas (Aluvial / Sankey)\n\n\n\nArmas\n\nFlujos\n\nAluvial\n\n\n\n\n\n\n\n\n\n\n\n\n\nDependencia armamentística por proveedor y receptor (Matriz de puntos)\n\n\n\nArmas\n\nMatrices\n\nDependencia\n\n\n\n\n\n\n\n\n\n\n\n\n\nDiversificación vs. monopolio de proveedores de armas (Apiladas 100 %)\n\n\n\nArmas\n\nComposición\n\nBarras apiladas\n\n\n\n\n\n\n\n\n\n\n\n\n\nEvolución del gasto en defensa en 12 países europeos (Pequeños múltiplos)\n\n\n\nDefensa\n\nEuropa\n\nPequeños múltiplos\n\n\n\n\n\n\n\n\n\n\n\n\n\nGasto militar de EE. UU. desde 1949: Guerra Fría y ciclos (Escalonado)\n\n\n\nDefensa\n\nHistoria\n\nEscalonado\n\n\n\n\n\n\n\n\n\n\n\n\n\nPeso relativo de cada región en el gasto militar global (Área 100 %)\n\n\n\nDefensa\n\nSeries temporales\n\nComposición\n\n\n\n\n\n\n\n\n\n\n\n\n\nDesplazamiento de la distribución OTAN: 2014 vs. 2024 (Densidad)\n\n\n\nDefensa\n\nOTAN\n\nDensidad\n\n\n\n\n\n\n\n\n\n\n\n\n\nGasto militar per cápita en la OTAN (Barras circulares)\n\n\n\nDefensa\n\nOTAN\n\nCircular\n\n\n\n\n\n\n\n\n\n\n\n\n\nCuota de mercado de los grandes exportadores de armas (Anillo)\n\n\n\nArmas\n\nComposición\n\nAnillo\n\n\n\n\n\n\n\n\n\n\n\n\n\nLos 350 escaños del Congreso en cuadrícula (Waffle Chart · 29-N)\n\n\n\nElecciones\n\nEspaña 29-N\n\nWaffle\n\n\n\n\n\n\n\n\n\n\n\n\n\nHemiciclo parlamentario de España (29-N 2026)\n\n\n\nElecciones\n\nEspaña 29-N\n\nHemiciclo\n\n\n\n\n\n\n\n\n\n\n\n\n\nPrima y castigo de la Ley D’Hondt en el 29-N (% votos vs. % escaños)\n\n\n\nElecciones\n\nEspaña 29-N\n\nMancuernas\n\n\n\n\n\n\n\n\n\n\n\n\n\nParticipación electoral por comunidad autónoma (29-N 2026)\n\n\n\nElecciones\n\nEspaña 29-N\n\nBarras\n\n\n\n\n\n\n\n\n\n\n\n\n\nPeso electoral de bloques por comunidad autónoma (Pirámide · 29-N)\n\n\n\nElecciones\n\nEspaña 29-N\n\nPirámide\n\n\n\n\n\n\n\n\n\n\n\n\n\nCoste en votos de cada escaño según tamaño provincial (Escala log)\n\n\n\nElecciones\n\nEspaña 29-N\n\nDispersión\n\n\n\n\n\n\n\n\n\n\n\n\n\nVariabilidad provincial del voto a los grandes partidos (Boxplot + Jitter)\n\n\n\nElecciones\n\nEspaña 29-N\n\nBoxplot\n\n\n\n\n\n\n\n\n\n\n\n\n\nDensidad histórica PIB vs. gasto público militar (Hexbin · 1988–2024)\n\n\n\nDefensa\n\nHistoria\n\nHexbin\n\n\n\n\n\n\n\n\n\n\n\n\n\nDistribución acumulada del gasto en defensa: 2014 vs. 2024 (ECDF)\n\n\n\nDefensa\n\nDistribución\n\nECDF\n\n\n\n\n\n\n\n\n\n\n\n\n\nCambios en el Top 10 mundial de gasto militar (Bump Chart)\n\n\n\nDefensa\n\nRanking\n\nBump Chart\n\n\n\n\n\n\n\n\n\n\n\n\n\nContribución al aumento del gasto OTAN 2014–2024 (Cascada)\n\n\n\nDefensa\n\nOTAN\n\nCascada\n\n\n\n\n\n\n\n\n\n\n\n\n\nPerfil comparado de 5 aliados en 4 indicadores militares (Radar)\n\n\n\nDefensa\n\nOTAN\n\nRadar\n\n\n\n\n\n\n\n\n\n\n\n\n\nCorrelación provincial entre participación y voto a partidos (Matriz · 29-N)\n\n\n\nElecciones\n\nEspaña 29-N\n\nCorrelación\n\n\n\n\n\n\nNo hay resultados"
+  },
+  {
     "objectID": "entries/01-nato-defense-spending/index.html",
     "href": "entries/01-nato-defense-spending/index.html",
     "title": "Gasto en defensa de los países de la OTAN",
@@ -84,31 +567,507 @@
     "text": "Nota metodológica\nEl indicador representa el gasto en defensa de cada país como porcentaje de su PIB. Un valor alto no implica necesariamente mayor capacidad militar absoluta, sino mayor esfuerzo relativo respecto al tamaño de la economía."
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Prueba",
+    "objectID": "entries/03-evolucion-gasto-regional/index.html",
+    "href": "entries/03-evolucion-gasto-regional/index.html",
+    "title": "Evolución del gasto militar mundial por regiones (Área apilada)",
     "section": "",
-    "text": "Descripcion\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFlujos globales de exportación de armas\n\n\n\n\n\n\n\n\n\n\n\n\nGasto en defensa de los países de la OTAN\n\n\n\n\n\nNo hay resultados"
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(scales)\nreg &lt;- read_csv(\"../../data/sipri_regional.csv\", show_col_types = FALSE) %&gt;%\n  mutate(Region = factor(Region, levels = c(\"Americas\", \"Asia & Oceania\", \"Europe\", \"Middle East\", \"Africa\")))\npal &lt;- c(\"Americas\"=\"#2B5C8F\", \"Asia & Oceania\"=\"#D97B29\", \"Europe\"=\"#2E7D5B\", \"Middle East\"=\"#B53838\", \"Africa\"=\"#7A6A9B\")\np &lt;- ggplot(reg, aes(year, usd_bn, fill = Region)) +\n  geom_area(alpha = 0.9, color = \"white\", linewidth = 0.25) +\n  scale_fill_manual(values = pal, name = NULL) +\n  scale_y_continuous(labels = label_number(suffix = \" B$\")) +\n  labs(title = \"Gasto militar mundial por regiones (1988–2025)\",\n       subtitle = \"Miles de millones de USD constantes de 2024\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"bottom\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
   },
   {
-    "objectID": "data-sources.html",
-    "href": "data-sources.html",
-    "title": "Fuentes de datos",
+    "objectID": "entries/03-evolucion-gasto-regional/index.html#gráfico",
+    "href": "entries/03-evolucion-gasto-regional/index.html#gráfico",
+    "title": "Evolución del gasto militar mundial por regiones (Área apilada)",
     "section": "",
-    "text": "Variable: Gasto en defensa como % del PIB\nCobertura: 1949–2025, todos los países\nDescargado: Junio 2026\nUsado en: 01-nato-defense-spending\nURL: sipri.org/databases/milex\n\n\n\n\n\nVariable: Transferencias de armas mayores en millones de TIV\nCobertura: 2014–2025, top 20 importadores\nDescargado: Junio 2026\nUsado en: 02-arms-transfers\nURL: sipri.org/databases/armstransfers"
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(scales)\nreg &lt;- read_csv(\"../../data/sipri_regional.csv\", show_col_types = FALSE) %&gt;%\n  mutate(Region = factor(Region, levels = c(\"Americas\", \"Asia & Oceania\", \"Europe\", \"Middle East\", \"Africa\")))\npal &lt;- c(\"Americas\"=\"#2B5C8F\", \"Asia & Oceania\"=\"#D97B29\", \"Europe\"=\"#2E7D5B\", \"Middle East\"=\"#B53838\", \"Africa\"=\"#7A6A9B\")\np &lt;- ggplot(reg, aes(year, usd_bn, fill = Region)) +\n  geom_area(alpha = 0.9, color = \"white\", linewidth = 0.25) +\n  scale_fill_manual(values = pal, name = NULL) +\n  scale_y_continuous(labels = label_number(suffix = \" B$\")) +\n  labs(title = \"Gasto militar mundial por regiones (1988–2025)\",\n       subtitle = \"Miles de millones de USD constantes de 2024\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"bottom\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
   },
   {
-    "objectID": "data-sources.html#sipri-military-expenditure-database",
-    "href": "data-sources.html#sipri-military-expenditure-database",
-    "title": "Fuentes de datos",
-    "section": "",
-    "text": "Variable: Gasto en defensa como % del PIB\nCobertura: 1949–2025, todos los países\nDescargado: Junio 2026\nUsado en: 01-nato-defense-spending\nURL: sipri.org/databases/milex"
+    "objectID": "entries/03-evolucion-gasto-regional/index.html#fuente",
+    "href": "entries/03-evolucion-gasto-regional/index.html#fuente",
+    "title": "Evolución del gasto militar mundial por regiones (Área apilada)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
   },
   {
-    "objectID": "data-sources.html#sipri-arms-transfers-database",
-    "href": "data-sources.html#sipri-arms-transfers-database",
-    "title": "Fuentes de datos",
+    "objectID": "entries/03-evolucion-gasto-regional/index.html#nota-metodológica",
+    "href": "entries/03-evolucion-gasto-regional/index.html#nota-metodológica",
+    "title": "Evolución del gasto militar mundial por regiones (Área apilada)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nGasto militar agregado por gran región geográfica en miles de millones de dólares constantes de 2024 (1988–2025)."
+  },
+  {
+    "objectID": "entries/05-cambio-otan-dumbbell/index.html",
+    "href": "entries/05-cambio-otan-dumbbell/index.html",
+    "title": "Salto del esfuerzo de defensa en la OTAN: 2014 vs. 2024 (Mancuernas)",
     "section": "",
-    "text": "Variable: Transferencias de armas mayores en millones de TIV\nCobertura: 2014–2025, top 20 importadores\nDescargado: Junio 2026\nUsado en: 02-arms-transfers\nURL: sipri.org/databases/armstransfers"
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(tidyr); library(ggplot2); library(forcats)\notan &lt;- c(\"United States of America\",\"Poland\",\"Estonia\",\"Latvia\",\"Lithuania\",\"Greece\",\"United Kingdom\",\n          \"Finland\",\"Denmark\",\"Romania\",\"Hungary\",\"Germany\",\"France\",\"Norway\",\"Netherlands\",\n          \"Czechia\",\"Slovakia\",\"Bulgaria\",\"Italy\",\"Spain\",\"Portugal\",\"Belgium\",\"Canada\")\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(Country %in% otan, year %in% c(2014, 2024), !is.na(gdp_share)) %&gt;%\n  select(Country, year, gdp_share) %&gt;%\n  pivot_wider(names_from = year, values_from = gdp_share, names_prefix = \"y\") %&gt;%\n  filter(!is.na(y2014), !is.na(y2024)) %&gt;%\n  mutate(Country = fct_reorder(Country, y2024))\np &lt;- ggplot(df) +\n  geom_vline(xintercept = 2, linetype = \"dashed\", color = \"#B53838\", linewidth = 0.5) +\n  geom_segment(aes(x = y2014, xend = y2024, y = Country, yend = Country), color = \"grey70\", linewidth = 1.4) +\n  geom_point(aes(x = y2014, y = Country, color = \"2014\"), size = 2.8) +\n  geom_point(aes(x = y2024, y = Country, color = \"2024\"), size = 3.2) +\n  scale_color_manual(values = c(\"2014\" = \"#8FA8C8\", \"2024\" = \"#1B4F72\"), name = NULL) +\n  labs(title = \"Esfuerzo de defensa en la OTAN: 2014 frente a 2024\",\n       subtitle = \"Gasto militar como % del PIB · Línea roja: objetivo del 2 %\",\n       x = \"% del PIB\", y = NULL) +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/05-cambio-otan-dumbbell/index.html#gráfico",
+    "href": "entries/05-cambio-otan-dumbbell/index.html#gráfico",
+    "title": "Salto del esfuerzo de defensa en la OTAN: 2014 vs. 2024 (Mancuernas)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(tidyr); library(ggplot2); library(forcats)\notan &lt;- c(\"United States of America\",\"Poland\",\"Estonia\",\"Latvia\",\"Lithuania\",\"Greece\",\"United Kingdom\",\n          \"Finland\",\"Denmark\",\"Romania\",\"Hungary\",\"Germany\",\"France\",\"Norway\",\"Netherlands\",\n          \"Czechia\",\"Slovakia\",\"Bulgaria\",\"Italy\",\"Spain\",\"Portugal\",\"Belgium\",\"Canada\")\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(Country %in% otan, year %in% c(2014, 2024), !is.na(gdp_share)) %&gt;%\n  select(Country, year, gdp_share) %&gt;%\n  pivot_wider(names_from = year, values_from = gdp_share, names_prefix = \"y\") %&gt;%\n  filter(!is.na(y2014), !is.na(y2024)) %&gt;%\n  mutate(Country = fct_reorder(Country, y2024))\np &lt;- ggplot(df) +\n  geom_vline(xintercept = 2, linetype = \"dashed\", color = \"#B53838\", linewidth = 0.5) +\n  geom_segment(aes(x = y2014, xend = y2024, y = Country, yend = Country), color = \"grey70\", linewidth = 1.4) +\n  geom_point(aes(x = y2014, y = Country, color = \"2014\"), size = 2.8) +\n  geom_point(aes(x = y2024, y = Country, color = \"2024\"), size = 3.2) +\n  scale_color_manual(values = c(\"2014\" = \"#8FA8C8\", \"2024\" = \"#1B4F72\"), name = NULL) +\n  labs(title = \"Esfuerzo de defensa en la OTAN: 2014 frente a 2024\",\n       subtitle = \"Gasto militar como % del PIB · Línea roja: objetivo del 2 %\",\n       x = \"% del PIB\", y = NULL) +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/05-cambio-otan-dumbbell/index.html#fuente",
+    "href": "entries/05-cambio-otan-dumbbell/index.html#fuente",
+    "title": "Salto del esfuerzo de defensa en la OTAN: 2014 vs. 2024 (Mancuernas)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
+  },
+  {
+    "objectID": "entries/05-cambio-otan-dumbbell/index.html#nota-metodológica",
+    "href": "entries/05-cambio-otan-dumbbell/index.html#nota-metodológica",
+    "title": "Salto del esfuerzo de defensa en la OTAN: 2014 vs. 2024 (Mancuernas)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nComparación del gasto en defensa (% del PIB) en países de la OTAN entre la cumbre de Gales (2014) y 2024."
+  },
+  {
+    "objectID": "entries/07-trayectorias-potencias-lineas/index.html",
+    "href": "entries/07-trayectorias-potencias-lineas/index.html",
+    "title": "Trayectoria del gasto militar de las grandes potencias (Líneas)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(ggrepel)\npaises &lt;- c(\"United States of America\", \"China\", \"Russia\", \"India\", \"Germany\", \"France\")\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(Country %in% paises, year &gt;= 1992, year &lt;= 2024, !is.na(const_usd_m)) %&gt;%\n  mutate(bn = const_usd_m / 1000,\n         etiqueta = recode(Country, \"United States of America\" = \"EE. UU.\"))\nult &lt;- df %&gt;% group_by(etiqueta) %&gt;% slice_max(year, n = 1)\npal &lt;- c(\"EE. UU.\"=\"#1F4E79\", \"China\"=\"#C0392B\", \"Russia\"=\"#7D3C98\", \"India\"=\"#D68910\", \"Germany\"=\"#2E7D32\", \"France\"=\"#2980B9\")\np &lt;- ggplot(df, aes(year, bn, color = etiqueta)) +\n  geom_line(linewidth = 1.1) +\n  geom_text_repel(data = ult, aes(label = sprintf(\"%s (%.0f B$)\", etiqueta, bn)),\n                  nudge_x = 1.2, direction = \"y\", hjust = 0, size = 3.2, segment.alpha = 0.4) +\n  scale_color_manual(values = pal) +\n  scale_x_continuous(limits = c(1992, 2031), breaks = seq(1995, 2025, 5)) +\n  labs(title = \"Trayectorias del gasto militar (1992–2024)\",\n       subtitle = \"Miles de millones de USD constantes de 2024\", x = NULL, y = \"Miles de millones USD\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/07-trayectorias-potencias-lineas/index.html#gráfico",
+    "href": "entries/07-trayectorias-potencias-lineas/index.html#gráfico",
+    "title": "Trayectoria del gasto militar de las grandes potencias (Líneas)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(ggrepel)\npaises &lt;- c(\"United States of America\", \"China\", \"Russia\", \"India\", \"Germany\", \"France\")\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(Country %in% paises, year &gt;= 1992, year &lt;= 2024, !is.na(const_usd_m)) %&gt;%\n  mutate(bn = const_usd_m / 1000,\n         etiqueta = recode(Country, \"United States of America\" = \"EE. UU.\"))\nult &lt;- df %&gt;% group_by(etiqueta) %&gt;% slice_max(year, n = 1)\npal &lt;- c(\"EE. UU.\"=\"#1F4E79\", \"China\"=\"#C0392B\", \"Russia\"=\"#7D3C98\", \"India\"=\"#D68910\", \"Germany\"=\"#2E7D32\", \"France\"=\"#2980B9\")\np &lt;- ggplot(df, aes(year, bn, color = etiqueta)) +\n  geom_line(linewidth = 1.1) +\n  geom_text_repel(data = ult, aes(label = sprintf(\"%s (%.0f B$)\", etiqueta, bn)),\n                  nudge_x = 1.2, direction = \"y\", hjust = 0, size = 3.2, segment.alpha = 0.4) +\n  scale_color_manual(values = pal) +\n  scale_x_continuous(limits = c(1992, 2031), breaks = seq(1995, 2025, 5)) +\n  labs(title = \"Trayectorias del gasto militar (1992–2024)\",\n       subtitle = \"Miles de millones de USD constantes de 2024\", x = NULL, y = \"Miles de millones USD\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/07-trayectorias-potencias-lineas/index.html#fuente",
+    "href": "entries/07-trayectorias-potencias-lineas/index.html#fuente",
+    "title": "Trayectoria del gasto militar de las grandes potencias (Líneas)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
+  },
+  {
+    "objectID": "entries/07-trayectorias-potencias-lineas/index.html#nota-metodológica",
+    "href": "entries/07-trayectorias-potencias-lineas/index.html#nota-metodológica",
+    "title": "Trayectoria del gasto militar de las grandes potencias (Líneas)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nEvolución de 6 grandes actores estatales entre 1992 y 2024 en miles de millones de USD constantes de 2024."
+  },
+  {
+    "objectID": "entries/09-dispersion-pib-vs-gobierno/index.html",
+    "href": "entries/09-dispersion-pib-vs-gobierno/index.html",
+    "title": "Esfuerzo militar sobre PIB vs. gasto público en 2024 (Dispersión)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(ggrepel)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year == 2024, !is.na(gdp_share), !is.na(govt_share), gdp_share &lt; 12, govt_share &lt; 40)\ndest &lt;- df %&gt;% filter(Country %in% c(\"United States of America\",\"Poland\",\"Israel\",\"Spain\",\"Germany\",\"France\",\"Russia\",\"South Korea\",\"Saudi Arabia\",\"India\"))\np &lt;- ggplot(df, aes(gdp_share, govt_share)) +\n  geom_smooth(method = \"lm\", se = TRUE, color = \"#B53838\", fill = \"#F2D7D5\", linewidth = 0.8) +\n  geom_point(alpha = 0.65, color = \"#2C3E50\", size = 2.2) +\n  geom_text_repel(data = dest, aes(label = Country), size = 3, color = \"#1B2631\", max.overlaps = 15) +\n  labs(title = \"Gasto militar: % del PIB frente a % del gasto público (2024)\",\n       subtitle = \"Cada punto representa un país · Recta de regresión lineal\",\n       x = \"% del PIB\", y = \"% del gasto público\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/09-dispersion-pib-vs-gobierno/index.html#gráfico",
+    "href": "entries/09-dispersion-pib-vs-gobierno/index.html#gráfico",
+    "title": "Esfuerzo militar sobre PIB vs. gasto público en 2024 (Dispersión)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(ggrepel)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year == 2024, !is.na(gdp_share), !is.na(govt_share), gdp_share &lt; 12, govt_share &lt; 40)\ndest &lt;- df %&gt;% filter(Country %in% c(\"United States of America\",\"Poland\",\"Israel\",\"Spain\",\"Germany\",\"France\",\"Russia\",\"South Korea\",\"Saudi Arabia\",\"India\"))\np &lt;- ggplot(df, aes(gdp_share, govt_share)) +\n  geom_smooth(method = \"lm\", se = TRUE, color = \"#B53838\", fill = \"#F2D7D5\", linewidth = 0.8) +\n  geom_point(alpha = 0.65, color = \"#2C3E50\", size = 2.2) +\n  geom_text_repel(data = dest, aes(label = Country), size = 3, color = \"#1B2631\", max.overlaps = 15) +\n  labs(title = \"Gasto militar: % del PIB frente a % del gasto público (2024)\",\n       subtitle = \"Cada punto representa un país · Recta de regresión lineal\",\n       x = \"% del PIB\", y = \"% del gasto público\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/09-dispersion-pib-vs-gobierno/index.html#fuente",
+    "href": "entries/09-dispersion-pib-vs-gobierno/index.html#fuente",
+    "title": "Esfuerzo militar sobre PIB vs. gasto público en 2024 (Dispersión)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
+  },
+  {
+    "objectID": "entries/09-dispersion-pib-vs-gobierno/index.html#nota-metodológica",
+    "href": "entries/09-dispersion-pib-vs-gobierno/index.html#nota-metodológica",
+    "title": "Esfuerzo militar sobre PIB vs. gasto público en 2024 (Dispersión)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nRelación lineal entre gasto militar como % del PIB y como % del gasto público total en 2024 (se excluyen valores extremos &gt; 12 % PIB)."
+  },
+  {
+    "objectID": "entries/11-mapa-coropletas-defensa/index.html",
+    "href": "entries/11-mapa-coropletas-defensa/index.html",
+    "title": "Mapa mundial del gasto en defensa sobre el PIB (Mapa coroplético)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(maps)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year == 2024, !is.na(gdp_share)) %&gt;%\n  mutate(region = recode(Country,\n    \"United States of America\" = \"USA\", \"United Kingdom\" = \"UK\",\n    \"Türkiye\" = \"Turkey\", \"Czechia\" = \"Czech Republic\",\n    \"Viet Nam\" = \"Vietnam\", \"Korea, South\" = \"South Korea\"))\nmundo &lt;- map_data(\"world\") %&gt;% filter(region != \"Antarctica\") %&gt;%\n  left_join(df %&gt;% select(region, gdp_share), by = \"region\")\np &lt;- ggplot(mundo, aes(long, lat, group = group, fill = pmin(gdp_share, 6))) +\n  geom_polygon(color = \"white\", linewidth = 0.12) +\n  coord_quickmap(ylim = c(-55, 80)) +\n  scale_fill_viridis_c(option = \"mako\", direction = -1, na.value = \"grey90\",\n                       name = \"% PIB (tope 6 %)\") +\n  labs(title = \"Gasto militar como porcentaje del PIB (2024)\",\n       subtitle = \"Escala continua acotada al 6 % del PIB · Gris: sin dato\") +\n  theme_void(base_size = 10.5) +\n  theme(legend.position = \"bottom\", legend.key.width = unit(1.6, \"cm\"),\n        plot.title = element_text(face = \"bold\", margin = margin(b = 4)),\n        plot.subtitle = element_text(margin = margin(b = 8)))\np"
+  },
+  {
+    "objectID": "entries/11-mapa-coropletas-defensa/index.html#gráfico",
+    "href": "entries/11-mapa-coropletas-defensa/index.html#gráfico",
+    "title": "Mapa mundial del gasto en defensa sobre el PIB (Mapa coroplético)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(maps)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year == 2024, !is.na(gdp_share)) %&gt;%\n  mutate(region = recode(Country,\n    \"United States of America\" = \"USA\", \"United Kingdom\" = \"UK\",\n    \"Türkiye\" = \"Turkey\", \"Czechia\" = \"Czech Republic\",\n    \"Viet Nam\" = \"Vietnam\", \"Korea, South\" = \"South Korea\"))\nmundo &lt;- map_data(\"world\") %&gt;% filter(region != \"Antarctica\") %&gt;%\n  left_join(df %&gt;% select(region, gdp_share), by = \"region\")\np &lt;- ggplot(mundo, aes(long, lat, group = group, fill = pmin(gdp_share, 6))) +\n  geom_polygon(color = \"white\", linewidth = 0.12) +\n  coord_quickmap(ylim = c(-55, 80)) +\n  scale_fill_viridis_c(option = \"mako\", direction = -1, na.value = \"grey90\",\n                       name = \"% PIB (tope 6 %)\") +\n  labs(title = \"Gasto militar como porcentaje del PIB (2024)\",\n       subtitle = \"Escala continua acotada al 6 % del PIB · Gris: sin dato\") +\n  theme_void(base_size = 10.5) +\n  theme(legend.position = \"bottom\", legend.key.width = unit(1.6, \"cm\"),\n        plot.title = element_text(face = \"bold\", margin = margin(b = 4)),\n        plot.subtitle = element_text(margin = margin(b = 8)))\np"
+  },
+  {
+    "objectID": "entries/11-mapa-coropletas-defensa/index.html#fuente",
+    "href": "entries/11-mapa-coropletas-defensa/index.html#fuente",
+    "title": "Mapa mundial del gasto en defensa sobre el PIB (Mapa coroplético)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
+  },
+  {
+    "objectID": "entries/11-mapa-coropletas-defensa/index.html#nota-metodológica",
+    "href": "entries/11-mapa-coropletas-defensa/index.html#nota-metodológica",
+    "title": "Mapa mundial del gasto en defensa sobre el PIB (Mapa coroplético)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nCartografía base de maps::map_data('world') cruzada con los valores de % PIB de SIPRI en 2024 (escala acotada al 6 % para distinguir variación global)."
+  },
+  {
+    "objectID": "entries/13-pendientes-otan-slopegraph/index.html",
+    "href": "entries/13-pendientes-otan-slopegraph/index.html",
+    "title": "Cambio de esfuerzo militar en aliados europeos (Slopegraph)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(ggrepel)\nsel &lt;- c(\"Poland\",\"Estonia\",\"Greece\",\"United Kingdom\",\"Germany\",\"France\",\"Italy\",\"Spain\",\"Netherlands\",\"Romania\")\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(Country %in% sel, year %in% c(2014, 2024), !is.na(gdp_share))\np &lt;- ggplot(df, aes(factor(year), gdp_share, group = Country, color = Country == \"Spain\")) +\n  geom_line(linewidth = 1) +\n  geom_point(size = 2.6) +\n  geom_text_repel(data = filter(df, year == 2014), aes(label = sprintf(\"%s (%.1f%%)\", Country, gdp_share)),\n                  nudge_x = -0.15, hjust = 1, direction = \"y\", size = 3) +\n  geom_text_repel(data = filter(df, year == 2024), aes(label = sprintf(\"%s (%.1f%%)\", Country, gdp_share)),\n                  nudge_x = 0.15, hjust = 0, direction = \"y\", size = 3) +\n  scale_color_manual(values = c(\"FALSE\" = \"#4A6572\", \"TRUE\" = \"#C0392B\")) +\n  labs(title = \"De 2014 a 2024: ascenso del gasto en defensa en Europa\",\n       subtitle = \"Porcentaje del PIB · España destacada en rojo\", x = NULL, y = \"% del PIB\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/13-pendientes-otan-slopegraph/index.html#gráfico",
+    "href": "entries/13-pendientes-otan-slopegraph/index.html#gráfico",
+    "title": "Cambio de esfuerzo militar en aliados europeos (Slopegraph)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(ggrepel)\nsel &lt;- c(\"Poland\",\"Estonia\",\"Greece\",\"United Kingdom\",\"Germany\",\"France\",\"Italy\",\"Spain\",\"Netherlands\",\"Romania\")\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(Country %in% sel, year %in% c(2014, 2024), !is.na(gdp_share))\np &lt;- ggplot(df, aes(factor(year), gdp_share, group = Country, color = Country == \"Spain\")) +\n  geom_line(linewidth = 1) +\n  geom_point(size = 2.6) +\n  geom_text_repel(data = filter(df, year == 2014), aes(label = sprintf(\"%s (%.1f%%)\", Country, gdp_share)),\n                  nudge_x = -0.15, hjust = 1, direction = \"y\", size = 3) +\n  geom_text_repel(data = filter(df, year == 2024), aes(label = sprintf(\"%s (%.1f%%)\", Country, gdp_share)),\n                  nudge_x = 0.15, hjust = 0, direction = \"y\", size = 3) +\n  scale_color_manual(values = c(\"FALSE\" = \"#4A6572\", \"TRUE\" = \"#C0392B\")) +\n  labs(title = \"De 2014 a 2024: ascenso del gasto en defensa en Europa\",\n       subtitle = \"Porcentaje del PIB · España destacada en rojo\", x = NULL, y = \"% del PIB\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/13-pendientes-otan-slopegraph/index.html#fuente",
+    "href": "entries/13-pendientes-otan-slopegraph/index.html#fuente",
+    "title": "Cambio de esfuerzo militar en aliados europeos (Slopegraph)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
+  },
+  {
+    "objectID": "entries/13-pendientes-otan-slopegraph/index.html#nota-metodológica",
+    "href": "entries/13-pendientes-otan-slopegraph/index.html#nota-metodológica",
+    "title": "Cambio de esfuerzo militar en aliados europeos (Slopegraph)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nComparación directa del % PIB destinado a defensa entre 2014 y 2024 en diez países europeos de la OTAN."
+  },
+  {
+    "objectID": "entries/15-violin-regiones-defensa/index.html",
+    "href": "entries/15-violin-regiones-defensa/index.html",
+    "title": "Dispersión del esfuerzo militar por bloque geográfico (Violín + Boxplot)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year == 2024, !is.na(gdp_share), gdp_share &lt;= 9) %&gt;%\n  mutate(Grupo = case_when(\n    Country %in% c(\"United States of America\",\"Canada\",\"United Kingdom\",\"France\",\"Germany\",\"Italy\",\"Spain\",\"Poland\",\"Netherlands\",\"Belgium\",\"Portugal\",\"Norway\",\"Denmark\",\"Greece\",\"Romania\",\"Hungary\",\"Czechia\",\"Slovakia\",\"Bulgaria\",\"Croatia\",\"Estonia\",\"Latvia\",\"Lithuania\",\"Finland\",\"Sweden\") ~ \"OTAN\",\n    Country %in% c(\"Saudi Arabia\",\"Israel\",\"United Arab Emirates\",\"Qatar\",\"Kuwait\",\"Oman\",\"Jordan\",\"Iraq\",\"Iran\",\"Egypt\",\"Algeria\",\"Morocco\",\"Türkiye\") ~ \"MENA\",\n    Country %in% c(\"China\",\"India\",\"Japan\",\"South Korea\",\"Australia\",\"Pakistan\",\"Indonesia\",\"Singapore\",\"Taiwan\",\"Viet Nam\",\"Thailand\",\"Philippines\") ~ \"Indo-Pacífico\",\n    TRUE ~ \"Resto\"\n  ))\np &lt;- ggplot(df, aes(Grupo, gdp_share, fill = Grupo)) +\n  geom_violin(alpha = 0.55, color = NA, trim = FALSE) +\n  geom_boxplot(width = 0.16, fill = \"white\", outlier.size = 1.4, color = \"grey25\") +\n  scale_fill_manual(values = c(\"OTAN\"=\"#2B5C8F\", \"MENA\"=\"#B53838\", \"Indo-Pacífico\"=\"#D97B29\", \"Resto\"=\"#7F8C8D\")) +\n  labs(title = \"Distribución del gasto militar (% PIB) por bloque (2024)\",\n       subtitle = \"Violín de densidad y diagrama de caja interior\", x = NULL, y = \"% del PIB\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/15-violin-regiones-defensa/index.html#gráfico",
+    "href": "entries/15-violin-regiones-defensa/index.html#gráfico",
+    "title": "Dispersión del esfuerzo militar por bloque geográfico (Violín + Boxplot)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year == 2024, !is.na(gdp_share), gdp_share &lt;= 9) %&gt;%\n  mutate(Grupo = case_when(\n    Country %in% c(\"United States of America\",\"Canada\",\"United Kingdom\",\"France\",\"Germany\",\"Italy\",\"Spain\",\"Poland\",\"Netherlands\",\"Belgium\",\"Portugal\",\"Norway\",\"Denmark\",\"Greece\",\"Romania\",\"Hungary\",\"Czechia\",\"Slovakia\",\"Bulgaria\",\"Croatia\",\"Estonia\",\"Latvia\",\"Lithuania\",\"Finland\",\"Sweden\") ~ \"OTAN\",\n    Country %in% c(\"Saudi Arabia\",\"Israel\",\"United Arab Emirates\",\"Qatar\",\"Kuwait\",\"Oman\",\"Jordan\",\"Iraq\",\"Iran\",\"Egypt\",\"Algeria\",\"Morocco\",\"Türkiye\") ~ \"MENA\",\n    Country %in% c(\"China\",\"India\",\"Japan\",\"South Korea\",\"Australia\",\"Pakistan\",\"Indonesia\",\"Singapore\",\"Taiwan\",\"Viet Nam\",\"Thailand\",\"Philippines\") ~ \"Indo-Pacífico\",\n    TRUE ~ \"Resto\"\n  ))\np &lt;- ggplot(df, aes(Grupo, gdp_share, fill = Grupo)) +\n  geom_violin(alpha = 0.55, color = NA, trim = FALSE) +\n  geom_boxplot(width = 0.16, fill = \"white\", outlier.size = 1.4, color = \"grey25\") +\n  scale_fill_manual(values = c(\"OTAN\"=\"#2B5C8F\", \"MENA\"=\"#B53838\", \"Indo-Pacífico\"=\"#D97B29\", \"Resto\"=\"#7F8C8D\")) +\n  labs(title = \"Distribución del gasto militar (% PIB) por bloque (2024)\",\n       subtitle = \"Violín de densidad y diagrama de caja interior\", x = NULL, y = \"% del PIB\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/15-violin-regiones-defensa/index.html#fuente",
+    "href": "entries/15-violin-regiones-defensa/index.html#fuente",
+    "title": "Dispersión del esfuerzo militar por bloque geográfico (Violín + Boxplot)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
+  },
+  {
+    "objectID": "entries/15-violin-regiones-defensa/index.html#nota-metodológica",
+    "href": "entries/15-violin-regiones-defensa/index.html#nota-metodológica",
+    "title": "Dispersión del esfuerzo militar por bloque geográfico (Violín + Boxplot)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nDistribución del gasto en defensa (% PIB) en 2024 agrupando países en bloques geopolíticos ilustrativos."
+  },
+  {
+    "objectID": "entries/17-aluvial-flujos-armas/index.html",
+    "href": "entries/17-aluvial-flujos-armas/index.html",
+    "title": "Corredores de exportación e importación de armas (Aluvial / Sankey)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(ggalluvial)\ndf &lt;- read_csv(\"../../data/flows_import-export-top_2014-2025.csv\", show_col_types = FALSE) %&gt;%\n  filter(value &gt;= 3000)\np &lt;- ggplot(df, aes(axis1 = from, axis2 = to, y = value)) +\n  geom_alluvium(aes(fill = from), width = 0.2, alpha = 0.72) +\n  geom_stratum(width = 0.22, fill = \"grey95\", color = \"grey45\") +\n  geom_text(stat = \"stratum\", aes(label = after_stat(stratum)), size = 2.9) +\n  scale_x_discrete(limits = c(\"Exportador\", \"Importador\"), expand = c(0.12, 0.05)) +\n  scale_fill_brewer(palette = \"Set2\", name = \"Exportador\") +\n  labs(title = \"Principales flujos bilaterales de armas (2014–2025)\",\n       subtitle = \"Flujos &gt;= 3.000 millones TIV\", y = \"Millones TIV\", x = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/17-aluvial-flujos-armas/index.html#gráfico",
+    "href": "entries/17-aluvial-flujos-armas/index.html#gráfico",
+    "title": "Corredores de exportación e importación de armas (Aluvial / Sankey)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(ggalluvial)\ndf &lt;- read_csv(\"../../data/flows_import-export-top_2014-2025.csv\", show_col_types = FALSE) %&gt;%\n  filter(value &gt;= 3000)\np &lt;- ggplot(df, aes(axis1 = from, axis2 = to, y = value)) +\n  geom_alluvium(aes(fill = from), width = 0.2, alpha = 0.72) +\n  geom_stratum(width = 0.22, fill = \"grey95\", color = \"grey45\") +\n  geom_text(stat = \"stratum\", aes(label = after_stat(stratum)), size = 2.9) +\n  scale_x_discrete(limits = c(\"Exportador\", \"Importador\"), expand = c(0.12, 0.05)) +\n  scale_fill_brewer(palette = \"Set2\", name = \"Exportador\") +\n  labs(title = \"Principales flujos bilaterales de armas (2014–2025)\",\n       subtitle = \"Flujos &gt;= 3.000 millones TIV\", y = \"Millones TIV\", x = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/17-aluvial-flujos-armas/index.html#fuente",
+    "href": "entries/17-aluvial-flujos-armas/index.html#fuente",
+    "title": "Corredores de exportación e importación de armas (Aluvial / Sankey)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Arms Transfers Database (2014–2025). Disponible en: https://www.sipri.org/databases/armstransfers"
+  },
+  {
+    "objectID": "entries/17-aluvial-flujos-armas/index.html#nota-metodológica",
+    "href": "entries/17-aluvial-flujos-armas/index.html#nota-metodológica",
+    "title": "Corredores de exportación e importación de armas (Aluvial / Sankey)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nPrincipales transferencias bilaterales de armas (value &gt;= 3.000 TIV) entre exportador y receptor en 2014–2025."
+  },
+  {
+    "objectID": "entries/19-barras-apiladas-100-armas/index.html",
+    "href": "entries/19-barras-apiladas-100-armas/index.html",
+    "title": "Diversificación vs. monopolio de proveedores de armas (Apiladas 100 %)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(forcats)\ndf &lt;- read_csv(\"../../data/flows_import-export-top_2014-2025.csv\", show_col_types = FALSE) %&gt;%\n  mutate(prov = ifelse(from %in% c(\"United States\",\"Russia\",\"France\",\"China\",\"Germany\"), from, \"Otros\")) %&gt;%\n  group_by(to, prov) %&gt;% summarise(val = sum(value), .groups = \"drop\")\norden &lt;- df %&gt;% group_by(to) %&gt;% summarise(tot = sum(val)) %&gt;% arrange(tot) %&gt;% pull(to)\ndf &lt;- df %&gt;% mutate(to = factor(to, levels = orden))\npal &lt;- c(\"United States\"=\"#2B5C8F\", \"Russia\"=\"#AD3B3B\", \"France\"=\"#3B82A6\", \"China\"=\"#C97A2B\", \"Germany\"=\"#4A8A4A\", \"Otros\"=\"#A8A8A8\")\np &lt;- ggplot(df, aes(val, to, fill = prov)) +\n  geom_col(position = \"fill\", width = 0.74, color = \"white\", linewidth = 0.25) +\n  scale_x_continuous(labels = scales::percent) +\n  scale_fill_manual(values = pal, name = NULL) +\n  labs(title = \"Composición de proveedores por gran importador (2014–2025)\",\n       subtitle = \"Proporción sobre los principales flujos registrados por SIPRI\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/19-barras-apiladas-100-armas/index.html#gráfico",
+    "href": "entries/19-barras-apiladas-100-armas/index.html#gráfico",
+    "title": "Diversificación vs. monopolio de proveedores de armas (Apiladas 100 %)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(forcats)\ndf &lt;- read_csv(\"../../data/flows_import-export-top_2014-2025.csv\", show_col_types = FALSE) %&gt;%\n  mutate(prov = ifelse(from %in% c(\"United States\",\"Russia\",\"France\",\"China\",\"Germany\"), from, \"Otros\")) %&gt;%\n  group_by(to, prov) %&gt;% summarise(val = sum(value), .groups = \"drop\")\norden &lt;- df %&gt;% group_by(to) %&gt;% summarise(tot = sum(val)) %&gt;% arrange(tot) %&gt;% pull(to)\ndf &lt;- df %&gt;% mutate(to = factor(to, levels = orden))\npal &lt;- c(\"United States\"=\"#2B5C8F\", \"Russia\"=\"#AD3B3B\", \"France\"=\"#3B82A6\", \"China\"=\"#C97A2B\", \"Germany\"=\"#4A8A4A\", \"Otros\"=\"#A8A8A8\")\np &lt;- ggplot(df, aes(val, to, fill = prov)) +\n  geom_col(position = \"fill\", width = 0.74, color = \"white\", linewidth = 0.25) +\n  scale_x_continuous(labels = scales::percent) +\n  scale_fill_manual(values = pal, name = NULL) +\n  labs(title = \"Composición de proveedores por gran importador (2014–2025)\",\n       subtitle = \"Proporción sobre los principales flujos registrados por SIPRI\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/19-barras-apiladas-100-armas/index.html#fuente",
+    "href": "entries/19-barras-apiladas-100-armas/index.html#fuente",
+    "title": "Diversificación vs. monopolio de proveedores de armas (Apiladas 100 %)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Arms Transfers Database (2014–2025). Disponible en: https://www.sipri.org/databases/armstransfers"
+  },
+  {
+    "objectID": "entries/19-barras-apiladas-100-armas/index.html#nota-metodológica",
+    "href": "entries/19-barras-apiladas-100-armas/index.html#nota-metodológica",
+    "title": "Diversificación vs. monopolio de proveedores de armas (Apiladas 100 %)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nCuota relativa de los principales proveedores en cada gran importador de armas mayores (2014–2025)."
+  },
+  {
+    "objectID": "entries/21-escalonado-guerra-fria/index.html",
+    "href": "entries/21-escalonado-guerra-fria/index.html",
+    "title": "Gasto militar de EE. UU. desde 1949: Guerra Fría y ciclos (Escalonado)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(Country == \"United States of America\", !is.na(gdp_share))\nhitos &lt;- tibble(year = c(1953, 1968, 1985, 1991, 2010),\n                y = c(13.8, 9.6, 6.7, 5.2, 5.1),\n                lbl = c(\"Corea\", \"Vietnam\", \"Reagan\", \"Fin URSS\", \"Irak/Afgan.\"))\np &lt;- ggplot(df, aes(year, gdp_share)) +\n  geom_step(color = \"#1B4F72\", linewidth = 0.95) +\n  geom_text(data = hitos, aes(year, y, label = lbl), size = 3, color = \"#922B21\", fontface = \"bold\") +\n  labs(title = \"Gasto militar de Estados Unidos (1949–2024)\",\n       subtitle = \"Gráfico escalonado anual (% del PIB)\", x = NULL, y = \"% del PIB\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/21-escalonado-guerra-fria/index.html#gráfico",
+    "href": "entries/21-escalonado-guerra-fria/index.html#gráfico",
+    "title": "Gasto militar de EE. UU. desde 1949: Guerra Fría y ciclos (Escalonado)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(Country == \"United States of America\", !is.na(gdp_share))\nhitos &lt;- tibble(year = c(1953, 1968, 1985, 1991, 2010),\n                y = c(13.8, 9.6, 6.7, 5.2, 5.1),\n                lbl = c(\"Corea\", \"Vietnam\", \"Reagan\", \"Fin URSS\", \"Irak/Afgan.\"))\np &lt;- ggplot(df, aes(year, gdp_share)) +\n  geom_step(color = \"#1B4F72\", linewidth = 0.95) +\n  geom_text(data = hitos, aes(year, y, label = lbl), size = 3, color = \"#922B21\", fontface = \"bold\") +\n  labs(title = \"Gasto militar de Estados Unidos (1949–2024)\",\n       subtitle = \"Gráfico escalonado anual (% del PIB)\", x = NULL, y = \"% del PIB\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/21-escalonado-guerra-fria/index.html#fuente",
+    "href": "entries/21-escalonado-guerra-fria/index.html#fuente",
+    "title": "Gasto militar de EE. UU. desde 1949: Guerra Fría y ciclos (Escalonado)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
+  },
+  {
+    "objectID": "entries/21-escalonado-guerra-fria/index.html#nota-metodológica",
+    "href": "entries/21-escalonado-guerra-fria/index.html#nota-metodológica",
+    "title": "Gasto militar de EE. UU. desde 1949: Guerra Fría y ciclos (Escalonado)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nSerie histórica completa (1949–2024) del esfuerzo militar estadounidense como % del PIB con anotaciones de hitos clave."
+  },
+  {
+    "objectID": "entries/23-densidad-comparada-otan/index.html",
+    "href": "entries/23-densidad-comparada-otan/index.html",
+    "title": "Desplazamiento de la distribución OTAN: 2014 vs. 2024 (Densidad)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2)\notan &lt;- c(\"United States of America\",\"Poland\",\"Estonia\",\"Latvia\",\"Lithuania\",\"Greece\",\"United Kingdom\",\n          \"Finland\",\"Denmark\",\"Romania\",\"Hungary\",\"Germany\",\"France\",\"Norway\",\"Netherlands\",\n          \"Czechia\",\"Slovakia\",\"Bulgaria\",\"Italy\",\"Spain\",\"Portugal\",\"Belgium\",\"Canada\",\"Türkiye\",\"Croatia\",\"Albania\",\"Slovenia\")\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(Country %in% otan, year %in% c(2014, 2024), !is.na(gdp_share))\np &lt;- ggplot(df, aes(gdp_share, fill = factor(year), color = factor(year))) +\n  geom_vline(xintercept = 2, linetype = \"dashed\", color = \"grey35\") +\n  geom_density(alpha = 0.38, linewidth = 0.9) +\n  scale_fill_manual(values = c(\"2014\"=\"#95A5A6\", \"2024\"=\"#1F618D\"), name = \"Año\") +\n  scale_color_manual(values = c(\"2014\"=\"#566573\", \"2024\"=\"#154360\"), name = \"Año\") +\n  labs(title = \"Distribución del esfuerzo militar en la OTAN: 2014 vs. 2024\",\n       subtitle = \"Línea vertical: umbral del 2 % del PIB\", x = \"% del PIB\", y = \"Densidad\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/23-densidad-comparada-otan/index.html#gráfico",
+    "href": "entries/23-densidad-comparada-otan/index.html#gráfico",
+    "title": "Desplazamiento de la distribución OTAN: 2014 vs. 2024 (Densidad)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2)\notan &lt;- c(\"United States of America\",\"Poland\",\"Estonia\",\"Latvia\",\"Lithuania\",\"Greece\",\"United Kingdom\",\n          \"Finland\",\"Denmark\",\"Romania\",\"Hungary\",\"Germany\",\"France\",\"Norway\",\"Netherlands\",\n          \"Czechia\",\"Slovakia\",\"Bulgaria\",\"Italy\",\"Spain\",\"Portugal\",\"Belgium\",\"Canada\",\"Türkiye\",\"Croatia\",\"Albania\",\"Slovenia\")\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(Country %in% otan, year %in% c(2014, 2024), !is.na(gdp_share))\np &lt;- ggplot(df, aes(gdp_share, fill = factor(year), color = factor(year))) +\n  geom_vline(xintercept = 2, linetype = \"dashed\", color = \"grey35\") +\n  geom_density(alpha = 0.38, linewidth = 0.9) +\n  scale_fill_manual(values = c(\"2014\"=\"#95A5A6\", \"2024\"=\"#1F618D\"), name = \"Año\") +\n  scale_color_manual(values = c(\"2014\"=\"#566573\", \"2024\"=\"#154360\"), name = \"Año\") +\n  labs(title = \"Distribución del esfuerzo militar en la OTAN: 2014 vs. 2024\",\n       subtitle = \"Línea vertical: umbral del 2 % del PIB\", x = \"% del PIB\", y = \"Densidad\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/23-densidad-comparada-otan/index.html#fuente",
+    "href": "entries/23-densidad-comparada-otan/index.html#fuente",
+    "title": "Desplazamiento de la distribución OTAN: 2014 vs. 2024 (Densidad)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
+  },
+  {
+    "objectID": "entries/23-densidad-comparada-otan/index.html#nota-metodológica",
+    "href": "entries/23-densidad-comparada-otan/index.html#nota-metodológica",
+    "title": "Desplazamiento de la distribución OTAN: 2014 vs. 2024 (Densidad)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nCurvas de densidad kernel del % PIB en defensa de los miembros de la OTAN comparando 2014 y 2024."
+  },
+  {
+    "objectID": "entries/25-donut-cuota-exportadores/index.html",
+    "href": "entries/25-donut-cuota-exportadores/index.html",
+    "title": "Cuota de mercado de los grandes exportadores de armas (Anillo)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2)\ndf &lt;- read_csv(\"../../data/flows_import-export-top_2014-2025.csv\", show_col_types = FALSE) %&gt;%\n  mutate(grupo = ifelse(from %in% c(\"United States\",\"Russia\",\"France\",\"China\",\"Germany\"), from, \"Otros\")) %&gt;%\n  group_by(grupo) %&gt;% summarise(val = sum(value), .groups = \"drop\") %&gt;%\n  mutate(pct = 100 * val / sum(val),\n         lbl = sprintf(\"%s\\n%.1f %%\", grupo, pct))\npal &lt;- c(\"United States\"=\"#2B5C8F\",\"Russia\"=\"#AD3B3B\",\"France\"=\"#3B82A6\",\"China\"=\"#C97A2B\",\"Germany\"=\"#4A8A4A\",\"Otros\"=\"#95A5A6\")\np &lt;- ggplot(df, aes(x = 2, y = pct, fill = grupo)) +\n  geom_col(color = \"white\", linewidth = 0.8) +\n  coord_polar(theta = \"y\") +\n  xlim(0.7, 2.5) +\n  geom_text(aes(label = ifelse(pct &gt;= 5, lbl, \"\")), position = position_stack(vjust = 0.5),\n            color = \"white\", size = 3.1, fontface = \"bold\") +\n  scale_fill_manual(values = pal, name = NULL) +\n  labs(title = \"Cuota de los grandes exportadores de armas (2014–2025)\",\n       subtitle = \"Sobre flujos principales en millones TIV\") +\n  theme_void(base_size = 11) +\n  theme(legend.position = \"bottom\", plot.title = element_text(face = \"bold\", hjust = 0.5),\n        plot.subtitle = element_text(hjust = 0.5, margin = margin(b = 6)))\np"
+  },
+  {
+    "objectID": "entries/25-donut-cuota-exportadores/index.html#gráfico",
+    "href": "entries/25-donut-cuota-exportadores/index.html#gráfico",
+    "title": "Cuota de mercado de los grandes exportadores de armas (Anillo)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2)\ndf &lt;- read_csv(\"../../data/flows_import-export-top_2014-2025.csv\", show_col_types = FALSE) %&gt;%\n  mutate(grupo = ifelse(from %in% c(\"United States\",\"Russia\",\"France\",\"China\",\"Germany\"), from, \"Otros\")) %&gt;%\n  group_by(grupo) %&gt;% summarise(val = sum(value), .groups = \"drop\") %&gt;%\n  mutate(pct = 100 * val / sum(val),\n         lbl = sprintf(\"%s\\n%.1f %%\", grupo, pct))\npal &lt;- c(\"United States\"=\"#2B5C8F\",\"Russia\"=\"#AD3B3B\",\"France\"=\"#3B82A6\",\"China\"=\"#C97A2B\",\"Germany\"=\"#4A8A4A\",\"Otros\"=\"#95A5A6\")\np &lt;- ggplot(df, aes(x = 2, y = pct, fill = grupo)) +\n  geom_col(color = \"white\", linewidth = 0.8) +\n  coord_polar(theta = \"y\") +\n  xlim(0.7, 2.5) +\n  geom_text(aes(label = ifelse(pct &gt;= 5, lbl, \"\")), position = position_stack(vjust = 0.5),\n            color = \"white\", size = 3.1, fontface = \"bold\") +\n  scale_fill_manual(values = pal, name = NULL) +\n  labs(title = \"Cuota de los grandes exportadores de armas (2014–2025)\",\n       subtitle = \"Sobre flujos principales en millones TIV\") +\n  theme_void(base_size = 11) +\n  theme(legend.position = \"bottom\", plot.title = element_text(face = \"bold\", hjust = 0.5),\n        plot.subtitle = element_text(hjust = 0.5, margin = margin(b = 6)))\np"
+  },
+  {
+    "objectID": "entries/25-donut-cuota-exportadores/index.html#fuente",
+    "href": "entries/25-donut-cuota-exportadores/index.html#fuente",
+    "title": "Cuota de mercado de los grandes exportadores de armas (Anillo)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Arms Transfers Database (2014–2025). Disponible en: https://www.sipri.org/databases/armstransfers"
+  },
+  {
+    "objectID": "entries/25-donut-cuota-exportadores/index.html#nota-metodológica",
+    "href": "entries/25-donut-cuota-exportadores/index.html#nota-metodológica",
+    "title": "Cuota de mercado de los grandes exportadores de armas (Anillo)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nParticipación porcentual sobre el volumen TIV total de los principales flujos registrados entre 2014 y 2025."
+  },
+  {
+    "objectID": "entries/27-hemiciclo-congreso-29n/index.html",
+    "href": "entries/27-hemiciclo-congreso-29n/index.html",
+    "title": "Hemiciclo parlamentario de España (29-N 2026)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2)\nnac &lt;- read_csv(\"../../data/elecciones_29n_nacional.csv\", show_col_types = FALSE) %&gt;% filter(escanos &gt; 0)\norden &lt;- c(\"BILDU\",\"FA\",\"COMPROMIS\",\"BNG\",\"ADELANTE\",\"ERC\",\"PSOE\",\"PNV\",\"JUNTS\",\"CC\",\"UPN\",\"PP\",\"VOX\")\nnac &lt;- nac %&gt;% mutate(ord = match(fuerza, orden)) %&gt;% arrange(ord)\ncols &lt;- setNames(nac$color, nac$nombre_corto)\nradios &lt;- seq(0.4, 1, length.out = 10)\nn_fila &lt;- floor(350 * radios / sum(radios))\nfalta &lt;- 350 - sum(n_fila)\nn_fila[(10 - falta + 1):10] &lt;- n_fila[(10 - falta + 1):10] + 1\npts &lt;- bind_rows(lapply(seq_along(radios), function(i) {\n  ang &lt;- seq(pi, 0, length.out = n_fila[i])\n  tibble(ang = ang, r = radios[i], x = radios[i] * cos(ang), y = radios[i] * sin(ang))\n})) %&gt;% arrange(desc(ang), r)\npts$partido &lt;- factor(rep(nac$nombre_corto, nac$escanos), levels = nac$nombre_corto)\np &lt;- ggplot(pts, aes(x, y, color = partido)) +\n  geom_point(size = 2.6) +\n  annotate(\"text\", x = 0, y = 0.08, label = \"350\", size = 7, fontface = \"bold\", color = \"grey20\") +\n  annotate(\"text\", x = 0, y = -0.02, label = \"mayoría 176\", size = 3.2, color = \"grey45\") +\n  scale_color_manual(values = cols, name = NULL) +\n  coord_equal() +\n  labs(title = \"Hemiciclo del Congreso · Elecciones generales 29-N 2026\") +\n  theme_void(base_size = 10.5) +\n  theme(legend.position = \"bottom\", plot.title = element_text(face = \"bold\", hjust = 0.5, margin = margin(b = 8)))\np"
+  },
+  {
+    "objectID": "entries/27-hemiciclo-congreso-29n/index.html#gráfico",
+    "href": "entries/27-hemiciclo-congreso-29n/index.html#gráfico",
+    "title": "Hemiciclo parlamentario de España (29-N 2026)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2)\nnac &lt;- read_csv(\"../../data/elecciones_29n_nacional.csv\", show_col_types = FALSE) %&gt;% filter(escanos &gt; 0)\norden &lt;- c(\"BILDU\",\"FA\",\"COMPROMIS\",\"BNG\",\"ADELANTE\",\"ERC\",\"PSOE\",\"PNV\",\"JUNTS\",\"CC\",\"UPN\",\"PP\",\"VOX\")\nnac &lt;- nac %&gt;% mutate(ord = match(fuerza, orden)) %&gt;% arrange(ord)\ncols &lt;- setNames(nac$color, nac$nombre_corto)\nradios &lt;- seq(0.4, 1, length.out = 10)\nn_fila &lt;- floor(350 * radios / sum(radios))\nfalta &lt;- 350 - sum(n_fila)\nn_fila[(10 - falta + 1):10] &lt;- n_fila[(10 - falta + 1):10] + 1\npts &lt;- bind_rows(lapply(seq_along(radios), function(i) {\n  ang &lt;- seq(pi, 0, length.out = n_fila[i])\n  tibble(ang = ang, r = radios[i], x = radios[i] * cos(ang), y = radios[i] * sin(ang))\n})) %&gt;% arrange(desc(ang), r)\npts$partido &lt;- factor(rep(nac$nombre_corto, nac$escanos), levels = nac$nombre_corto)\np &lt;- ggplot(pts, aes(x, y, color = partido)) +\n  geom_point(size = 2.6) +\n  annotate(\"text\", x = 0, y = 0.08, label = \"350\", size = 7, fontface = \"bold\", color = \"grey20\") +\n  annotate(\"text\", x = 0, y = -0.02, label = \"mayoría 176\", size = 3.2, color = \"grey45\") +\n  scale_color_manual(values = cols, name = NULL) +\n  coord_equal() +\n  labs(title = \"Hemiciclo del Congreso · Elecciones generales 29-N 2026\") +\n  theme_void(base_size = 10.5) +\n  theme(legend.position = \"bottom\", plot.title = element_text(face = \"bold\", hjust = 0.5, margin = margin(b = 8)))\np"
+  },
+  {
+    "objectID": "entries/27-hemiciclo-congreso-29n/index.html#fuente",
+    "href": "entries/27-hemiciclo-congreso-29n/index.html#fuente",
+    "title": "Hemiciclo parlamentario de España (29-N 2026)",
+    "section": "Fuente",
+    "text": "Fuente\nMinisterio del Interior (escrutinio provisional del 29 de noviembre de 2026, vía generales29n.com)."
+  },
+  {
+    "objectID": "entries/27-hemiciclo-congreso-29n/index.html#nota-metodológica",
+    "href": "entries/27-hemiciclo-congreso-29n/index.html#nota-metodológica",
+    "title": "Hemiciclo parlamentario de España (29-N 2026)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nProyección semicircular de los 350 escaños distribuidos en 10 arcos concéntricos proporcionales al radio."
+  },
+  {
+    "objectID": "entries/29-participacion-ccaa-29n/index.html",
+    "href": "entries/29-participacion-ccaa-29n/index.html",
+    "title": "Participación electoral por comunidad autónoma (29-N 2026)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(forcats)\nprov &lt;- read_csv(\"../../data/elecciones_29n_provincias.csv\", show_col_types = FALSE) %&gt;%\n  distinct(slug, ccaa, votantes, censo) %&gt;% filter(!is.na(votantes), !is.na(censo))\nccaa &lt;- prov %&gt;% group_by(ccaa) %&gt;%\n  summarise(part = 100 * sum(votantes) / sum(censo), .groups = \"drop\") %&gt;%\n  mutate(ccaa = fct_reorder(ccaa, part))\nmedia &lt;- 100 * sum(prov$votantes) / sum(prov$censo)\np &lt;- ggplot(ccaa, aes(part, ccaa, fill = part &gt;= media)) +\n  geom_col(width = 0.72) +\n  geom_vline(xintercept = media, linetype = \"dashed\", color = \"#922B21\", linewidth = 0.7) +\n  geom_text(aes(label = sprintf(\"%.1f %%\", part)), hjust = -0.15, size = 3) +\n  scale_fill_manual(values = c(\"FALSE\" = \"#95A5A6\", \"TRUE\" = \"#2B5C8F\")) +\n  scale_x_continuous(limits = c(0, 95)) +\n  labs(title = \"Participación por comunidad autónoma (29-N 2026)\",\n       subtitle = sprintf(\"Línea roja: media estatal (%.1f %%)\", media),\n       x = \"Participación (%)\", y = NULL) +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"none\", panel.grid.major.y = element_blank(),\n        panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/29-participacion-ccaa-29n/index.html#gráfico",
+    "href": "entries/29-participacion-ccaa-29n/index.html#gráfico",
+    "title": "Participación electoral por comunidad autónoma (29-N 2026)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(forcats)\nprov &lt;- read_csv(\"../../data/elecciones_29n_provincias.csv\", show_col_types = FALSE) %&gt;%\n  distinct(slug, ccaa, votantes, censo) %&gt;% filter(!is.na(votantes), !is.na(censo))\nccaa &lt;- prov %&gt;% group_by(ccaa) %&gt;%\n  summarise(part = 100 * sum(votantes) / sum(censo), .groups = \"drop\") %&gt;%\n  mutate(ccaa = fct_reorder(ccaa, part))\nmedia &lt;- 100 * sum(prov$votantes) / sum(prov$censo)\np &lt;- ggplot(ccaa, aes(part, ccaa, fill = part &gt;= media)) +\n  geom_col(width = 0.72) +\n  geom_vline(xintercept = media, linetype = \"dashed\", color = \"#922B21\", linewidth = 0.7) +\n  geom_text(aes(label = sprintf(\"%.1f %%\", part)), hjust = -0.15, size = 3) +\n  scale_fill_manual(values = c(\"FALSE\" = \"#95A5A6\", \"TRUE\" = \"#2B5C8F\")) +\n  scale_x_continuous(limits = c(0, 95)) +\n  labs(title = \"Participación por comunidad autónoma (29-N 2026)\",\n       subtitle = sprintf(\"Línea roja: media estatal (%.1f %%)\", media),\n       x = \"Participación (%)\", y = NULL) +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"none\", panel.grid.major.y = element_blank(),\n        panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/29-participacion-ccaa-29n/index.html#fuente",
+    "href": "entries/29-participacion-ccaa-29n/index.html#fuente",
+    "title": "Participación electoral por comunidad autónoma (29-N 2026)",
+    "section": "Fuente",
+    "text": "Fuente\nMinisterio del Interior (escrutinio provisional del 29 de noviembre de 2026, vía generales29n.com)."
+  },
+  {
+    "objectID": "entries/29-participacion-ccaa-29n/index.html#nota-metodológica",
+    "href": "entries/29-participacion-ccaa-29n/index.html#nota-metodológica",
+    "title": "Participación electoral por comunidad autónoma (29-N 2026)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nPorcentaje de votantes sobre el censo de residentes por comunidad autónoma (sin voto CERA). Línea discontinua: media estatal."
+  },
+  {
+    "objectID": "entries/31-coste-escano-circunscripcion/index.html",
+    "href": "entries/31-coste-escano-circunscripcion/index.html",
+    "title": "Coste en votos de cada escaño según tamaño provincial (Escala log)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(ggrepel); library(scales)\nprov &lt;- read_csv(\"../../data/elecciones_29n_provincias.csv\", show_col_types = FALSE) %&gt;%\n  distinct(slug, provincia, escanos_prov, validos) %&gt;%\n  mutate(votos_por_esc = validos / escanos_prov)\ndest &lt;- prov %&gt;% filter(provincia %in% c(\"Madrid\",\"Barcelona\",\"Valencia/València\",\"Sevilla\",\"Soria\",\"Teruel\",\"Ceuta\",\"Melilla\",\"Ávila\",\"Segovia\",\"Bizkaia\"))\np &lt;- ggplot(prov, aes(escanos_prov, votos_por_esc)) +\n  geom_smooth(method = \"loess\", se = FALSE, color = \"#C0392B\", linewidth = 0.8) +\n  geom_point(color = \"#1F4E79\", alpha = 0.75, size = 2.6) +\n  geom_text_repel(data = dest, aes(label = provincia), size = 3) +\n  scale_x_log10(breaks = c(1, 2, 3, 5, 10, 20, 37)) +\n  scale_y_continuous(labels = label_number(big.mark = \".\")) +\n  labs(title = \"Votos necesarios por escaño según magnitud provincial (29-N)\",\n       subtitle = \"Las circunscripciones pequeñas están sobrerrepresentadas por el mínimo constitucional\",\n       x = \"Escaños asignados a la provincia (escala log)\", y = \"Votos válidos por escaño\") +\n  theme_minimal(base_size = 10.5) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/31-coste-escano-circunscripcion/index.html#gráfico",
+    "href": "entries/31-coste-escano-circunscripcion/index.html#gráfico",
+    "title": "Coste en votos de cada escaño según tamaño provincial (Escala log)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2); library(ggrepel); library(scales)\nprov &lt;- read_csv(\"../../data/elecciones_29n_provincias.csv\", show_col_types = FALSE) %&gt;%\n  distinct(slug, provincia, escanos_prov, validos) %&gt;%\n  mutate(votos_por_esc = validos / escanos_prov)\ndest &lt;- prov %&gt;% filter(provincia %in% c(\"Madrid\",\"Barcelona\",\"Valencia/València\",\"Sevilla\",\"Soria\",\"Teruel\",\"Ceuta\",\"Melilla\",\"Ávila\",\"Segovia\",\"Bizkaia\"))\np &lt;- ggplot(prov, aes(escanos_prov, votos_por_esc)) +\n  geom_smooth(method = \"loess\", se = FALSE, color = \"#C0392B\", linewidth = 0.8) +\n  geom_point(color = \"#1F4E79\", alpha = 0.75, size = 2.6) +\n  geom_text_repel(data = dest, aes(label = provincia), size = 3) +\n  scale_x_log10(breaks = c(1, 2, 3, 5, 10, 20, 37)) +\n  scale_y_continuous(labels = label_number(big.mark = \".\")) +\n  labs(title = \"Votos necesarios por escaño según magnitud provincial (29-N)\",\n       subtitle = \"Las circunscripciones pequeñas están sobrerrepresentadas por el mínimo constitucional\",\n       x = \"Escaños asignados a la provincia (escala log)\", y = \"Votos válidos por escaño\") +\n  theme_minimal(base_size = 10.5) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/31-coste-escano-circunscripcion/index.html#fuente",
+    "href": "entries/31-coste-escano-circunscripcion/index.html#fuente",
+    "title": "Coste en votos de cada escaño según tamaño provincial (Escala log)",
+    "section": "Fuente",
+    "text": "Fuente\nMinisterio del Interior (escrutinio provisional del 29 de noviembre de 2026, vía generales29n.com)."
+  },
+  {
+    "objectID": "entries/31-coste-escano-circunscripcion/index.html#nota-metodológica",
+    "href": "entries/31-coste-escano-circunscripcion/index.html#nota-metodológica",
+    "title": "Coste en votos de cada escaño según tamaño provincial (Escala log)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nVotos válidos totales divididos por el número de escaños asignados en cada una de las 52 circunscripciones (eje X logarítmico)."
+  },
+  {
+    "objectID": "entries/33-hexbin-gasto-historico/index.html",
+    "href": "entries/33-hexbin-gasto-historico/index.html",
+    "title": "Densidad histórica PIB vs. gasto público militar (Hexbin · 1988–2024)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year &gt;= 1988, year &lt;= 2024, !is.na(gdp_share), !is.na(govt_share),\n         gdp_share &lt;= 8, govt_share &lt;= 25)\np &lt;- ggplot(df, aes(gdp_share, govt_share)) +\n  geom_hex(bins = 28) +\n  scale_fill_viridis_c(option = \"inferno\", direction = -1, name = \"País-año\") +\n  labs(title = \"Concentración histórica del esfuerzo militar (1988–2024)\",\n       subtitle = \"Mapa de densidad hexagonal (% PIB frente a % gasto público)\",\n       x = \"% del PIB\", y = \"% del gasto público\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/33-hexbin-gasto-historico/index.html#gráfico",
+    "href": "entries/33-hexbin-gasto-historico/index.html#gráfico",
+    "title": "Densidad histórica PIB vs. gasto público militar (Hexbin · 1988–2024)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year &gt;= 1988, year &lt;= 2024, !is.na(gdp_share), !is.na(govt_share),\n         gdp_share &lt;= 8, govt_share &lt;= 25)\np &lt;- ggplot(df, aes(gdp_share, govt_share)) +\n  geom_hex(bins = 28) +\n  scale_fill_viridis_c(option = \"inferno\", direction = -1, name = \"País-año\") +\n  labs(title = \"Concentración histórica del esfuerzo militar (1988–2024)\",\n       subtitle = \"Mapa de densidad hexagonal (% PIB frente a % gasto público)\",\n       x = \"% del PIB\", y = \"% del gasto público\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/33-hexbin-gasto-historico/index.html#fuente",
+    "href": "entries/33-hexbin-gasto-historico/index.html#fuente",
+    "title": "Densidad histórica PIB vs. gasto público militar (Hexbin · 1988–2024)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
+  },
+  {
+    "objectID": "entries/33-hexbin-gasto-historico/index.html#nota-metodológica",
+    "href": "entries/33-hexbin-gasto-historico/index.html#nota-metodológica",
+    "title": "Densidad histórica PIB vs. gasto público militar (Hexbin · 1988–2024)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nMás de 4.500 observaciones país-año (1988–2024) agrupadas en celdas hexagonales para visualizar la concentración sin solapamiento."
+  },
+  {
+    "objectID": "entries/35-bump-chart-potencias/index.html",
+    "href": "entries/35-bump-chart-potencias/index.html",
+    "title": "Cambios en el Top 10 mundial de gasto militar (Bump Chart)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2)\nanos &lt;- c(1995, 2000, 2005, 2010, 2015, 2020, 2024)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year %in% anos, !is.na(const_usd_m)) %&gt;%\n  group_by(year) %&gt;% mutate(rk = min_rank(desc(const_usd_m))) %&gt;% ungroup()\ntop24 &lt;- df %&gt;% filter(year == 2024, rk &lt;= 10) %&gt;% pull(Country)\nsub &lt;- df %&gt;% filter(Country %in% top24) %&gt;%\n  mutate(lbl = recode(Country, \"United States of America\"=\"EE. UU.\", \"United Kingdom\"=\"R. Unido\", \"Saudi Arabia\"=\"Arabia Saudí\"))\np &lt;- ggplot(sub, aes(factor(year), rk, group = lbl, color = lbl)) +\n  geom_line(linewidth = 1.2) +\n  geom_point(size = 3) +\n  geom_text(data = filter(sub, year == 2024), aes(label = paste0(\" \", lbl)), hjust = 0, size = 3.1) +\n  scale_y_reverse(breaks = 1:15) +\n  scale_x_discrete(expand = expansion(mult = c(0.05, 0.25))) +\n  labs(title = \"Evolución del ranking de gasto militar (1995–2024)\",\n       subtitle = \"Trayectoria de los 10 mayores presupuestos de 2024\", x = NULL, y = \"Posición mundial\") +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/35-bump-chart-potencias/index.html#gráfico",
+    "href": "entries/35-bump-chart-potencias/index.html#gráfico",
+    "title": "Cambios en el Top 10 mundial de gasto militar (Bump Chart)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(ggplot2)\nanos &lt;- c(1995, 2000, 2005, 2010, 2015, 2020, 2024)\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year %in% anos, !is.na(const_usd_m)) %&gt;%\n  group_by(year) %&gt;% mutate(rk = min_rank(desc(const_usd_m))) %&gt;% ungroup()\ntop24 &lt;- df %&gt;% filter(year == 2024, rk &lt;= 10) %&gt;% pull(Country)\nsub &lt;- df %&gt;% filter(Country %in% top24) %&gt;%\n  mutate(lbl = recode(Country, \"United States of America\"=\"EE. UU.\", \"United Kingdom\"=\"R. Unido\", \"Saudi Arabia\"=\"Arabia Saudí\"))\np &lt;- ggplot(sub, aes(factor(year), rk, group = lbl, color = lbl)) +\n  geom_line(linewidth = 1.2) +\n  geom_point(size = 3) +\n  geom_text(data = filter(sub, year == 2024), aes(label = paste0(\" \", lbl)), hjust = 0, size = 3.1) +\n  scale_y_reverse(breaks = 1:15) +\n  scale_x_discrete(expand = expansion(mult = c(0.05, 0.25))) +\n  labs(title = \"Evolución del ranking de gasto militar (1995–2024)\",\n       subtitle = \"Trayectoria de los 10 mayores presupuestos de 2024\", x = NULL, y = \"Posición mundial\") +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/35-bump-chart-potencias/index.html#fuente",
+    "href": "entries/35-bump-chart-potencias/index.html#fuente",
+    "title": "Cambios en el Top 10 mundial de gasto militar (Bump Chart)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
+  },
+  {
+    "objectID": "entries/35-bump-chart-potencias/index.html#nota-metodológica",
+    "href": "entries/35-bump-chart-potencias/index.html#nota-metodológica",
+    "title": "Cambios en el Top 10 mundial de gasto militar (Bump Chart)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nPosición anual (del 1 al 10) de las diez mayores potencias por gasto militar en años clave entre 1995 y 2024."
+  },
+  {
+    "objectID": "entries/37-radar-perfil-defensa/index.html",
+    "href": "entries/37-radar-perfil-defensa/index.html",
+    "title": "Perfil comparado de 5 aliados en 4 indicadores militares (Radar)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(tidyr); library(ggplot2)\nsel &lt;- c(\"United States of America\",\"Poland\",\"France\",\"Germany\",\"Spain\")\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year == 2024, Country %in% sel) %&gt;%\n  mutate(Pais = recode(Country, \"United States of America\"=\"EE. UU.\")) %&gt;%\n  transmute(Pais,\n            `% PIB` = 100 * gdp_share / max(gdp_share),\n            `% Gasto púb.` = 100 * govt_share / max(govt_share),\n            `Per cápita` = 100 * per_capita / max(per_capita),\n            `Volumen total` = 100 * const_usd_m / max(const_usd_m)) %&gt;%\n  pivot_longer(-Pais, names_to = \"ind\", values_to = \"val\")\n# Cerrar polígono\ndf_close &lt;- bind_rows(df, df %&gt;% group_by(Pais) %&gt;% slice(1))\npal &lt;- c(\"EE. UU.\"=\"#1F4E79\",\"Poland\"=\"#B53838\",\"France\"=\"#2E7D5B\",\"Germany\"=\"#D97B29\",\"Spain\"=\"#8E44AD\")\np &lt;- ggplot(df_close, aes(ind, val, group = Pais, color = Pais, fill = Pais)) +\n  geom_polygon(alpha = 0.14, linewidth = 0.9) +\n  geom_point(size = 2) +\n  coord_polar() +\n  scale_color_manual(values = pal, name = NULL) +\n  scale_fill_manual(values = pal, name = NULL) +\n  scale_y_continuous(limits = c(0, 105), breaks = c(25, 50, 75, 100)) +\n  labs(title = \"Perfil militar comparado en 4 dimensiones (2024)\",\n       subtitle = \"Valores normalizados de 0 a 100 respecto al máximo del grupo\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"bottom\", axis.text.y = element_blank(),\n        plot.title = element_text(face = \"bold\", hjust = 0.5),\n        plot.subtitle = element_text(hjust = 0.5))\np"
+  },
+  {
+    "objectID": "entries/37-radar-perfil-defensa/index.html#gráfico",
+    "href": "entries/37-radar-perfil-defensa/index.html#gráfico",
+    "title": "Perfil comparado de 5 aliados en 4 indicadores militares (Radar)",
+    "section": "",
+    "text": "Ver código\nlibrary(readr); library(dplyr); library(tidyr); library(ggplot2)\nsel &lt;- c(\"United States of America\",\"Poland\",\"France\",\"Germany\",\"Spain\")\ndf &lt;- read_csv(\"../../data/sipri_milex.csv\", show_col_types = FALSE) %&gt;%\n  filter(year == 2024, Country %in% sel) %&gt;%\n  mutate(Pais = recode(Country, \"United States of America\"=\"EE. UU.\")) %&gt;%\n  transmute(Pais,\n            `% PIB` = 100 * gdp_share / max(gdp_share),\n            `% Gasto púb.` = 100 * govt_share / max(govt_share),\n            `Per cápita` = 100 * per_capita / max(per_capita),\n            `Volumen total` = 100 * const_usd_m / max(const_usd_m)) %&gt;%\n  pivot_longer(-Pais, names_to = \"ind\", values_to = \"val\")\n# Cerrar polígono\ndf_close &lt;- bind_rows(df, df %&gt;% group_by(Pais) %&gt;% slice(1))\npal &lt;- c(\"EE. UU.\"=\"#1F4E79\",\"Poland\"=\"#B53838\",\"France\"=\"#2E7D5B\",\"Germany\"=\"#D97B29\",\"Spain\"=\"#8E44AD\")\np &lt;- ggplot(df_close, aes(ind, val, group = Pais, color = Pais, fill = Pais)) +\n  geom_polygon(alpha = 0.14, linewidth = 0.9) +\n  geom_point(size = 2) +\n  coord_polar() +\n  scale_color_manual(values = pal, name = NULL) +\n  scale_fill_manual(values = pal, name = NULL) +\n  scale_y_continuous(limits = c(0, 105), breaks = c(25, 50, 75, 100)) +\n  labs(title = \"Perfil militar comparado en 4 dimensiones (2024)\",\n       subtitle = \"Valores normalizados de 0 a 100 respecto al máximo del grupo\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"bottom\", axis.text.y = element_blank(),\n        plot.title = element_text(face = \"bold\", hjust = 0.5),\n        plot.subtitle = element_text(hjust = 0.5))\np"
+  },
+  {
+    "objectID": "entries/37-radar-perfil-defensa/index.html#fuente",
+    "href": "entries/37-radar-perfil-defensa/index.html#fuente",
+    "title": "Perfil comparado de 5 aliados en 4 indicadores militares (Radar)",
+    "section": "Fuente",
+    "text": "Fuente\nSIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex"
+  },
+  {
+    "objectID": "entries/37-radar-perfil-defensa/index.html#nota-metodológica",
+    "href": "entries/37-radar-perfil-defensa/index.html#nota-metodológica",
+    "title": "Perfil comparado de 5 aliados en 4 indicadores militares (Radar)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nCuatro dimensiones normalizadas de 0 a 100 entre los cinco países comparados (2024): % PIB, % gasto público, gasto per cápita y volumen total."
   }
 ]

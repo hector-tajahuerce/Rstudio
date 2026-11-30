@@ -1,0 +1,44 @@
+---
+title: "Peso relativo de cada región en el gasto militar global (Área 100 %)"
+image: miniatura.png
+date: 2026-07-20
+categories: ["Defensa", "Series temporales", "Composición"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5
+
+library(readr); library(dplyr); library(ggplot2); library(scales)
+reg <- read_csv("../../data/sipri_regional.csv", show_col_types = FALSE) %>%
+  mutate(Region = factor(Region, levels = c("Americas", "Asia & Oceania", "Europe", "Middle East", "Africa")))
+pal <- c("Americas"="#2B5C8F", "Asia & Oceania"="#D97B29", "Europe"="#2E7D5B", "Middle East"="#B53838", "Africa"="#7A6A9B")
+p <- ggplot(reg, aes(year, usd_bn, fill = Region)) +
+  geom_area(position = "fill", color = "white", linewidth = 0.25, alpha = 0.9) +
+  scale_fill_manual(values = pal, name = NULL) +
+  scale_y_continuous(labels = percent) +
+  labs(title = "Cuota regional del gasto militar mundial (1988–2025)",
+       subtitle = "Desplazamiento del peso relativo hacia Asia y Oceanía", x = NULL, y = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank(),
+        plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+SIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex
+
+## Nota metodológica
+
+Proporción anual (0 %–100 %) de cada región sobre el gasto militar mundial total entre 1988 y 2025.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5, dpi = 150, bg = "white")
+```

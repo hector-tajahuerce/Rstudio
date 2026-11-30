@@ -1,0 +1,44 @@
+---
+title: "Gasto militar de EE. UU. desde 1949: Guerra Fría y ciclos (Escalonado)"
+image: miniatura.png
+date: 2026-07-19
+categories: ["Defensa", "Historia", "Escalonado"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 4.8
+
+library(readr); library(dplyr); library(ggplot2)
+df <- read_csv("../../data/sipri_milex.csv", show_col_types = FALSE) %>%
+  filter(Country == "United States of America", !is.na(gdp_share))
+hitos <- tibble(year = c(1953, 1968, 1985, 1991, 2010),
+                y = c(13.8, 9.6, 6.7, 5.2, 5.1),
+                lbl = c("Corea", "Vietnam", "Reagan", "Fin URSS", "Irak/Afgan."))
+p <- ggplot(df, aes(year, gdp_share)) +
+  geom_step(color = "#1B4F72", linewidth = 0.95) +
+  geom_text(data = hitos, aes(year, y, label = lbl), size = 3, color = "#922B21", fontface = "bold") +
+  labs(title = "Gasto militar de Estados Unidos (1949–2024)",
+       subtitle = "Gráfico escalonado anual (% del PIB)", x = NULL, y = "% del PIB") +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+SIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex
+
+## Nota metodológica
+
+Serie histórica completa (1949–2024) del esfuerzo militar estadounidense como % del PIB con anotaciones de hitos clave.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 4.8, dpi = 150, bg = "white")
+```

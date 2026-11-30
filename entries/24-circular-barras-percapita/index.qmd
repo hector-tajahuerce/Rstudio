@@ -1,0 +1,48 @@
+---
+title: "Gasto militar per cápita en la OTAN (Barras circulares)"
+image: miniatura.png
+date: 2026-07-22
+categories: ["Defensa", "OTAN", "Circular"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7
+#| fig-height: 7
+
+library(readr); library(dplyr); library(ggplot2); library(forcats)
+otan <- c("United States of America","Norway","Denmark","Finland","United Kingdom","Poland","Estonia",
+          "Netherlands","Germany","France","Lithuania","Latvia","Sweden","Greece","Italy","Canada","Spain","Portugal")
+df <- read_csv("../../data/sipri_milex.csv", show_col_types = FALSE) %>%
+  filter(Country %in% otan, year == 2024, !is.na(per_capita)) %>%
+  mutate(lbl = recode(Country, "United States of America"="EE. UU.", "United Kingdom"="R. Unido"),
+         lbl = fct_reorder(lbl, per_capita))
+p <- ggplot(df, aes(lbl, per_capita, fill = per_capita)) +
+  geom_col(width = 0.78) +
+  coord_polar(start = 0) +
+  scale_fill_viridis_c(option = "D", direction = -1, name = "USD/hab.") +
+  labs(title = "Gasto militar per cápita en la OTAN (2024)",
+       subtitle = "Dólares por habitante en proyección polar", x = NULL, y = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(axis.text.y = element_blank(), panel.grid.minor = element_blank(),
+        plot.title = element_text(face = "bold", hjust = 0.5),
+        plot.subtitle = element_text(hjust = 0.5))
+p
+```
+
+## Fuente
+
+SIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex
+
+## Nota metodológica
+
+Gasto militar per cápita en 2024 para 18 aliados de la OTAN proyectado en coordenadas polares.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7, height = 7, dpi = 150, bg = "white")
+```

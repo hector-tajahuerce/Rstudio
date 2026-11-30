@@ -1,0 +1,48 @@
+---
+title: "Cambio de esfuerzo militar en aliados europeos (Slopegraph)"
+image: miniatura.png
+date: 2026-07-11
+categories: ["Defensa", "OTAN", "Slopegraph"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7
+#| fig-height: 6
+
+library(readr); library(dplyr); library(ggplot2); library(ggrepel)
+sel <- c("Poland","Estonia","Greece","United Kingdom","Germany","France","Italy","Spain","Netherlands","Romania")
+df <- read_csv("../../data/sipri_milex.csv", show_col_types = FALSE) %>%
+  filter(Country %in% sel, year %in% c(2014, 2024), !is.na(gdp_share))
+p <- ggplot(df, aes(factor(year), gdp_share, group = Country, color = Country == "Spain")) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2.6) +
+  geom_text_repel(data = filter(df, year == 2014), aes(label = sprintf("%s (%.1f%%)", Country, gdp_share)),
+                  nudge_x = -0.15, hjust = 1, direction = "y", size = 3) +
+  geom_text_repel(data = filter(df, year == 2024), aes(label = sprintf("%s (%.1f%%)", Country, gdp_share)),
+                  nudge_x = 0.15, hjust = 0, direction = "y", size = 3) +
+  scale_color_manual(values = c("FALSE" = "#4A6572", "TRUE" = "#C0392B")) +
+  labs(title = "De 2014 a 2024: ascenso del gasto en defensa en Europa",
+       subtitle = "Porcentaje del PIB · España destacada en rojo", x = NULL, y = "% del PIB") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank(),
+        plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+SIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex
+
+## Nota metodológica
+
+Comparación directa del % PIB destinado a defensa entre 2014 y 2024 en diez países europeos de la OTAN.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7, height = 6, dpi = 150, bg = "white")
+```

@@ -1,0 +1,45 @@
+---
+title: "Corredores de exportación e importación de armas (Aluvial / Sankey)"
+image: miniatura.png
+date: 2026-07-15
+categories: ["Armas", "Flujos", "Aluvial"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 8
+#| fig-height: 5.5
+
+library(readr); library(dplyr); library(ggplot2); library(ggalluvial)
+df <- read_csv("../../data/flows_import-export-top_2014-2025.csv", show_col_types = FALSE) %>%
+  filter(value >= 3000)
+p <- ggplot(df, aes(axis1 = from, axis2 = to, y = value)) +
+  geom_alluvium(aes(fill = from), width = 0.2, alpha = 0.72) +
+  geom_stratum(width = 0.22, fill = "grey95", color = "grey45") +
+  geom_text(stat = "stratum", aes(label = after_stat(stratum)), size = 2.9) +
+  scale_x_discrete(limits = c("Exportador", "Importador"), expand = c(0.12, 0.05)) +
+  scale_fill_brewer(palette = "Set2", name = "Exportador") +
+  labs(title = "Principales flujos bilaterales de armas (2014–2025)",
+       subtitle = "Flujos >= 3.000 millones TIV", y = "Millones TIV", x = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid = element_blank(),
+        plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+SIPRI Arms Transfers Database (2014–2025). Disponible en: https://www.sipri.org/databases/armstransfers
+
+## Nota metodológica
+
+Principales transferencias bilaterales de armas (value >= 3.000 TIV) entre exportador y receptor en 2014–2025.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 8, height = 5.5, dpi = 150, bg = "white")
+```

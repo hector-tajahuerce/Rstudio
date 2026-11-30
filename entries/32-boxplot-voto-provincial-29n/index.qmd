@@ -1,0 +1,48 @@
+---
+title: "Variabilidad provincial del voto a los grandes partidos (Boxplot + Jitter)"
+image: miniatura.png
+date: 2026-07-30
+categories: ["Elecciones", "España 29-N", "Boxplot"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5
+
+library(readr); library(dplyr); library(ggplot2)
+df <- read_csv("../../data/elecciones_29n_provincias.csv", show_col_types = FALSE) %>%
+  filter(fuerza %in% c("PP","PSOE","VOX","FA","SALF")) %>%
+  mutate(pct = 100 * votos / validos,
+         nombre_corto = factor(nombre_corto, levels = c("PP","PSOE","Vox","Frente Amplio","SALF")))
+cols <- c("PP"="#1d84ce","PSOE"="#e30613","Vox"="#5ac035","Frente Amplio"="#c2185b","SALF"="#7a4b2a")
+set.seed(42)
+p <- ggplot(df, aes(nombre_corto, pct, color = nombre_corto, fill = nombre_corto)) +
+  geom_boxplot(alpha = 0.22, outlier.shape = NA, width = 0.5) +
+  geom_jitter(width = 0.16, alpha = 0.7, size = 1.8) +
+  scale_color_manual(values = cols) +
+  scale_fill_manual(values = cols) +
+  labs(title = "Dispersión provincial del voto estatal (29-N 2026)",
+       subtitle = "Cada punto representa una circunscripción", x = NULL, y = "% de voto válido") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank(),
+        plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Ministerio del Interior (escrutinio provisional del 29 de noviembre de 2026, vía generales29n.com).
+
+## Nota metodológica
+
+Cada punto es una provincia donde concurrió el partido en el 29-N 2026; la caja muestra mediana y rango intercuartílico.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5, dpi = 150, bg = "white")
+```

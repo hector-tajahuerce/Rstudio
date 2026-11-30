@@ -1,10 +1,14 @@
 ---
-title: "Prueba"
+title: "Galería de visualización de datos"
 listing:
   contents: entries
   type: grid
-  image-height: 200px
-  fields: [image, title]
+  sort: "date asc"
+  page-size: 45
+  categories: true
+  filter-ui: true
+  image-height: 220px
+  fields: [image, title, categories]
 ---
 
-Descripcion
+Colección de **38 visualizaciones distintas** en R (`ggplot2`, `circlize`, `ggridges`, `treemapify`, `ggalluvial`, `maps`, `hexbin`) sobre gasto militar internacional (SIPRI), flujos de armamento y elecciones generales en España (29-N 2026). Cada entrada incluye su código reproducible y nota metodológica.

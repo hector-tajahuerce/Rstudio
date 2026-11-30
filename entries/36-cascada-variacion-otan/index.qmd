@@ -1,0 +1,66 @@
+---
+title: "Contribución al aumento del gasto OTAN 2014–2024 (Cascada)"
+image: miniatura.png
+date: 2026-08-03
+categories: ["Defensa", "OTAN", "Cascada"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.8
+#| fig-height: 5
+
+library(readr); library(dplyr); library(tidyr); library(ggplot2)
+otan <- c("United States of America","United Kingdom","France","Germany","Italy","Spain","Poland",
+          "Netherlands","Belgium","Portugal","Norway","Denmark","Greece","Türkiye","Romania",
+          "Hungary","Czechia","Slovakia","Bulgaria","Croatia","Albania","Montenegro",
+          "North Macedonia","Latvia","Lithuania","Estonia","Luxembourg","Slovenia","Canada","Finland","Sweden")
+df <- read_csv("../../data/sipri_milex.csv", show_col_types = FALSE) %>%
+  filter(Country %in% otan, year %in% c(2014, 2024), !is.na(const_usd_m)) %>%
+  select(Country, year, const_usd_m) %>%
+  pivot_wider(names_from = year, values_from = const_usd_m, names_prefix = "y") %>%
+  filter(!is.na(y2014), !is.na(y2024)) %>%
+  mutate(d = (y2024 - y2014) / 1000)
+top5 <- df %>% slice_max(d, n = 5) %>%
+  mutate(cat = recode(Country, "United States of America"="EE. UU.", "United Kingdom"="R. Unido")) %>%
+  select(cat, d)
+resto <- tibble(cat = "Resto OTAN", d = sum(df$d) - sum(top5$d))
+base14 <- sum(df$y2014) / 1000; tot24 <- sum(df$y2024) / 1000
+wf <- bind_rows(tibble(cat = "OTAN 2014", d = base14, tipo = "Total"),
+                bind_rows(top5, resto) %>% mutate(tipo = "Aumento"),
+                tibble(cat = "OTAN 2024", d = tot24, tipo = "Total")) %>%
+  mutate(id = row_number(),
+         ymin = ifelse(tipo == "Total", 0, lag(cumsum(ifelse(tipo == "Total", d, d)), default = 0)),
+         ymax = ifelse(tipo == "Total", d, ymin + d))
+wf$ymin[2:7] <- base14 + c(0, head(cumsum(wf$d[2:7]), -1))
+wf$ymax[2:7] <- base14 + cumsum(wf$d[2:7])
+wf$cat <- factor(wf$cat, levels = wf$cat)
+p <- ggplot(wf) +
+  geom_rect(aes(xmin = id - 0.36, xmax = id + 0.36, ymin = ymin, ymax = ymax, fill = tipo)) +
+  geom_text(aes(x = id, y = ymax + 35, label = ifelse(tipo == "Total", sprintf("%.0f B$", d), sprintf("+%.0f", d))), size = 3.1) +
+  scale_x_continuous(breaks = wf$id, labels = wf$cat) +
+  scale_fill_manual(values = c("Total" = "#1F4E79", "Aumento" = "#2E8B57"), name = NULL) +
+  labs(title = "Quién explica el aumento del gasto de la OTAN (2014–2024)",
+       subtitle = "Miles de millones de USD constantes de 2024", x = NULL, y = "Miles de millones USD") +
+  theme_minimal(base_size = 10.5) +
+  theme(legend.position = "none", panel.grid.minor = element_blank(),
+        axis.text.x = element_text(angle = 20, hjust = 1), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+SIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex
+
+## Nota metodológica
+
+Descomposición del incremento del gasto militar real de la OTAN entre 2014 y 2024 en miles de millones de USD constantes de 2024.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.8, height = 5, dpi = 150, bg = "white")
+```

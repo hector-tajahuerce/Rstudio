@@ -1,0 +1,53 @@
+---
+title: "Salto del esfuerzo de defensa en la OTAN: 2014 vs. 2024 (Mancuernas)"
+image: miniatura.png
+date: 2026-07-03
+categories: ["Defensa", "OTAN", "Mancuernas"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 6.5
+
+library(readr); library(dplyr); library(tidyr); library(ggplot2); library(forcats)
+otan <- c("United States of America","Poland","Estonia","Latvia","Lithuania","Greece","United Kingdom",
+          "Finland","Denmark","Romania","Hungary","Germany","France","Norway","Netherlands",
+          "Czechia","Slovakia","Bulgaria","Italy","Spain","Portugal","Belgium","Canada")
+df <- read_csv("../../data/sipri_milex.csv", show_col_types = FALSE) %>%
+  filter(Country %in% otan, year %in% c(2014, 2024), !is.na(gdp_share)) %>%
+  select(Country, year, gdp_share) %>%
+  pivot_wider(names_from = year, values_from = gdp_share, names_prefix = "y") %>%
+  filter(!is.na(y2014), !is.na(y2024)) %>%
+  mutate(Country = fct_reorder(Country, y2024))
+p <- ggplot(df) +
+  geom_vline(xintercept = 2, linetype = "dashed", color = "#B53838", linewidth = 0.5) +
+  geom_segment(aes(x = y2014, xend = y2024, y = Country, yend = Country), color = "grey70", linewidth = 1.4) +
+  geom_point(aes(x = y2014, y = Country, color = "2014"), size = 2.8) +
+  geom_point(aes(x = y2024, y = Country, color = "2024"), size = 3.2) +
+  scale_color_manual(values = c("2014" = "#8FA8C8", "2024" = "#1B4F72"), name = NULL) +
+  labs(title = "Esfuerzo de defensa en la OTAN: 2014 frente a 2024",
+       subtitle = "Gasto militar como % del PIB · Línea roja: objetivo del 2 %",
+       x = "% del PIB", y = NULL) +
+  theme_minimal(base_size = 10.5) +
+  theme(legend.position = "top", panel.grid.minor = element_blank(),
+        plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+SIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex
+
+## Nota metodológica
+
+Comparación del gasto en defensa (% del PIB) en países de la OTAN entre la cumbre de Gales (2014) y 2024.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 6.5, dpi = 150, bg = "white")
+```

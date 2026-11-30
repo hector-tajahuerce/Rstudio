@@ -1,0 +1,49 @@
+---
+title: "Los 350 escaños del Congreso en cuadrícula (Waffle Chart · 29-N)"
+image: miniatura.png
+date: 2026-07-24
+categories: ["Elecciones", "España 29-N", "Waffle"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 8
+#| fig-height: 4.8
+
+library(readr); library(dplyr); library(ggplot2)
+nac <- read_csv("../../data/elecciones_29n_nacional.csv", show_col_types = FALSE) %>%
+  filter(escanos > 0)
+orden <- c("BILDU","FA","COMPROMIS","BNG","ADELANTE","ERC","PSOE","PNV","JUNTS","CC","UPN","PP","VOX")
+nac <- nac %>% mutate(ord = match(fuerza, orden)) %>% arrange(ord)
+cols <- setNames(nac$color, nac$nombre_corto)
+seq_p <- rep(nac$nombre_corto, nac$escanos)
+grid <- tibble(idx = 0:349, x = idx %/% 10, y = idx %% 10,
+               partido = factor(seq_p, levels = nac$nombre_corto))
+p <- ggplot(grid, aes(x, y, fill = partido)) +
+  geom_tile(color = "white", linewidth = 0.6) +
+  scale_fill_manual(values = cols, name = NULL) +
+  coord_equal() +
+  labs(title = "Congreso de los Diputados · 29-N 2026 (350 escaños)",
+       subtitle = "Cada celda equivale a 1 escaño · Ordenados de izquierda a derecha") +
+  theme_void(base_size = 10.5) +
+  theme(legend.position = "bottom", plot.title = element_text(face = "bold", margin = margin(b = 4)),
+        plot.subtitle = element_text(margin = margin(b = 8)))
+p
+```
+
+## Fuente
+
+Ministerio del Interior (escrutinio provisional del 29 de noviembre de 2026, vía generales29n.com).
+
+## Nota metodológica
+
+Cada cuadrado representa exactamente 1 escaño del Congreso de los Diputados en una matriz de 35 columnas × 10 filas (350 escaños).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 8, height = 4.8, dpi = 150, bg = "white")
+```

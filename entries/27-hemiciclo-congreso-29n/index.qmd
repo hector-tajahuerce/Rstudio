@@ -1,0 +1,54 @@
+---
+title: "Hemiciclo parlamentario de España (29-N 2026)"
+image: miniatura.png
+date: 2026-07-25
+categories: ["Elecciones", "España 29-N", "Hemiciclo"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5
+
+library(readr); library(dplyr); library(ggplot2)
+nac <- read_csv("../../data/elecciones_29n_nacional.csv", show_col_types = FALSE) %>% filter(escanos > 0)
+orden <- c("BILDU","FA","COMPROMIS","BNG","ADELANTE","ERC","PSOE","PNV","JUNTS","CC","UPN","PP","VOX")
+nac <- nac %>% mutate(ord = match(fuerza, orden)) %>% arrange(ord)
+cols <- setNames(nac$color, nac$nombre_corto)
+radios <- seq(0.4, 1, length.out = 10)
+n_fila <- floor(350 * radios / sum(radios))
+falta <- 350 - sum(n_fila)
+n_fila[(10 - falta + 1):10] <- n_fila[(10 - falta + 1):10] + 1
+pts <- bind_rows(lapply(seq_along(radios), function(i) {
+  ang <- seq(pi, 0, length.out = n_fila[i])
+  tibble(ang = ang, r = radios[i], x = radios[i] * cos(ang), y = radios[i] * sin(ang))
+})) %>% arrange(desc(ang), r)
+pts$partido <- factor(rep(nac$nombre_corto, nac$escanos), levels = nac$nombre_corto)
+p <- ggplot(pts, aes(x, y, color = partido)) +
+  geom_point(size = 2.6) +
+  annotate("text", x = 0, y = 0.08, label = "350", size = 7, fontface = "bold", color = "grey20") +
+  annotate("text", x = 0, y = -0.02, label = "mayoría 176", size = 3.2, color = "grey45") +
+  scale_color_manual(values = cols, name = NULL) +
+  coord_equal() +
+  labs(title = "Hemiciclo del Congreso · Elecciones generales 29-N 2026") +
+  theme_void(base_size = 10.5) +
+  theme(legend.position = "bottom", plot.title = element_text(face = "bold", hjust = 0.5, margin = margin(b = 8)))
+p
+```
+
+## Fuente
+
+Ministerio del Interior (escrutinio provisional del 29 de noviembre de 2026, vía generales29n.com).
+
+## Nota metodológica
+
+Proyección semicircular de los 350 escaños distribuidos en 10 arcos concéntricos proporcionales al radio.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5, dpi = 150, bg = "white")
+```

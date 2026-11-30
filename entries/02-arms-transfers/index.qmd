@@ -2,6 +2,7 @@
 title: "Flujos globales de exportación de armas"
 image: chord_armstransfers.png
 date: 2026-06-20
+categories: ["Armas", "Flujos", "Chord Diagram"]
 ---
 
 ## Gráfico

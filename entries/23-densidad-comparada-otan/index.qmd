@@ -1,0 +1,47 @@
+---
+title: "Desplazamiento de la distribución OTAN: 2014 vs. 2024 (Densidad)"
+image: miniatura.png
+date: 2026-07-21
+categories: ["Defensa", "OTAN", "Densidad"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 4.8
+
+library(readr); library(dplyr); library(ggplot2)
+otan <- c("United States of America","Poland","Estonia","Latvia","Lithuania","Greece","United Kingdom",
+          "Finland","Denmark","Romania","Hungary","Germany","France","Norway","Netherlands",
+          "Czechia","Slovakia","Bulgaria","Italy","Spain","Portugal","Belgium","Canada","Türkiye","Croatia","Albania","Slovenia")
+df <- read_csv("../../data/sipri_milex.csv", show_col_types = FALSE) %>%
+  filter(Country %in% otan, year %in% c(2014, 2024), !is.na(gdp_share))
+p <- ggplot(df, aes(gdp_share, fill = factor(year), color = factor(year))) +
+  geom_vline(xintercept = 2, linetype = "dashed", color = "grey35") +
+  geom_density(alpha = 0.38, linewidth = 0.9) +
+  scale_fill_manual(values = c("2014"="#95A5A6", "2024"="#1F618D"), name = "Año") +
+  scale_color_manual(values = c("2014"="#566573", "2024"="#154360"), name = "Año") +
+  labs(title = "Distribución del esfuerzo militar en la OTAN: 2014 vs. 2024",
+       subtitle = "Línea vertical: umbral del 2 % del PIB", x = "% del PIB", y = "Densidad") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "top", panel.grid.minor = element_blank(),
+        plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+SIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex
+
+## Nota metodológica
+
+Curvas de densidad kernel del % PIB en defensa de los miembros de la OTAN comparando 2014 y 2024.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 4.8, dpi = 150, bg = "white")
+```

@@ -1,0 +1,50 @@
+---
+title: "Trayectoria del gasto militar de las grandes potencias (Líneas)"
+image: miniatura.png
+date: 2026-07-05
+categories: ["Defensa", "Series temporales", "Líneas"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5
+
+library(readr); library(dplyr); library(ggplot2); library(ggrepel)
+paises <- c("United States of America", "China", "Russia", "India", "Germany", "France")
+df <- read_csv("../../data/sipri_milex.csv", show_col_types = FALSE) %>%
+  filter(Country %in% paises, year >= 1992, year <= 2024, !is.na(const_usd_m)) %>%
+  mutate(bn = const_usd_m / 1000,
+         etiqueta = recode(Country, "United States of America" = "EE. UU."))
+ult <- df %>% group_by(etiqueta) %>% slice_max(year, n = 1)
+pal <- c("EE. UU."="#1F4E79", "China"="#C0392B", "Russia"="#7D3C98", "India"="#D68910", "Germany"="#2E7D32", "France"="#2980B9")
+p <- ggplot(df, aes(year, bn, color = etiqueta)) +
+  geom_line(linewidth = 1.1) +
+  geom_text_repel(data = ult, aes(label = sprintf("%s (%.0f B$)", etiqueta, bn)),
+                  nudge_x = 1.2, direction = "y", hjust = 0, size = 3.2, segment.alpha = 0.4) +
+  scale_color_manual(values = pal) +
+  scale_x_continuous(limits = c(1992, 2031), breaks = seq(1995, 2025, 5)) +
+  labs(title = "Trayectorias del gasto militar (1992–2024)",
+       subtitle = "Miles de millones de USD constantes de 2024", x = NULL, y = "Miles de millones USD") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank(),
+        plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+SIPRI Military Expenditure Database (1949–2025). Disponible en: https://www.sipri.org/databases/milex
+
+## Nota metodológica
+
+Evolución de 6 grandes actores estatales entre 1992 y 2024 en miles de millones de USD constantes de 2024.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5, dpi = 150, bg = "white")
+```
