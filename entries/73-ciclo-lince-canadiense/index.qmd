@@ -1,0 +1,42 @@
+---
+title: "Ciclos depredador-presa del lince canadiense 1821–1934 (Serie cíclica)"
+image: miniatura.png
+date: 2026-09-09
+categories: ["Ecología", "Series temporales", "Líneas"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.8
+#| fig-height: 4.6
+
+library(ggplot2); library(dplyr)
+df <- tibble(year = as.numeric(time(lynx)), n = as.numeric(lynx))
+picos <- df %>% filter(n > 3500)
+p <- ggplot(df, aes(year, n)) +
+  geom_line(color = "#1E8449", linewidth = 0.85) +
+  geom_point(data = picos, color = "#B53838", size = 2.4) +
+  labs(title = "Ciclos poblacionales del lince canadiense (1821–1934)",
+       subtitle = "Oscilación regular ~10 años · Puntos rojos: máximos > 3.500",
+       x = NULL, y = "Capturas anuales") +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete base `datasets` de R.
+
+## Nota metodológica
+
+Capturas anuales de lince en el río Mackenzie (Canadá) entre 1821 y 1934 (`lynx`), ejemplo clásico de ciclo ecológico decenal.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.8, height = 4.6, dpi = 150, bg = "white")
+```

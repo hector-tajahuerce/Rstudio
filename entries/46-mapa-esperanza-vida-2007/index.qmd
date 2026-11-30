@@ -1,0 +1,48 @@
+---
+title: "Mapa mundial de la esperanza de vida en 2007 (Coropletas)"
+image: miniatura.png
+date: 2026-08-13
+categories: ["Desarrollo global", "Mapas", "Coropletas"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 8
+#| fig-height: 4.8
+
+library(gapminder); library(dplyr); library(ggplot2); library(maps)
+df <- gapminder %>% filter(year == 2007) %>%
+  mutate(region = recode(as.character(country),
+    "United States"="USA", "United Kingdom"="UK", "Korea, Rep."="South Korea",
+    "Congo, Dem. Rep."="Democratic Republic of the Congo", "Congo, Rep."="Republic of Congo",
+    "Cote d'Ivoire"="Ivory Coast", "Slovak Republic"="Slovakia", "Czech Republic"="Czech Republic"))
+mundo <- map_data("world") %>% filter(region != "Antarctica") %>%
+  left_join(df %>% select(region, lifeExp), by = "region")
+p <- ggplot(mundo, aes(long, lat, group = group, fill = lifeExp)) +
+  geom_polygon(color = "white", linewidth = 0.12) +
+  coord_quickmap(ylim = c(-55, 80)) +
+  scale_fill_viridis_c(option = "C", na.value = "grey90", name = "Años") +
+  labs(title = "Esperanza de vida al nacer por país (2007)", subtitle = "Fuente: Gapminder · Gris: sin dato") +
+  theme_void(base_size = 10.5) +
+  theme(legend.position = "bottom", legend.key.width = unit(1.6, "cm"),
+        plot.title = element_text(face = "bold", margin = margin(b = 4)),
+        plot.subtitle = element_text(margin = margin(b = 8)))
+p
+```
+
+## Fuente
+
+Gapminder Foundation (paquete `gapminder` en R, 1952–2007).
+
+## Nota metodológica
+
+Cartografía mundial cruzada con los datos de esperanza de vida de Gapminder para el año 2007.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 8, height = 4.8, dpi = 150, bg = "white")
+```

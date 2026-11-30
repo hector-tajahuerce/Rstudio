@@ -1,0 +1,43 @@
+---
+title: "Expansión telefónica mundial por región 1951–1961 (Barras agrupadas)"
+image: miniatura.png
+date: 2026-08-25
+categories: ["Economía", "Historia", "Barras"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5
+
+library(dplyr); library(tidyr); library(ggplot2)
+df <- as.data.frame(WorldPhones) %>% tibble::rownames_to_column("year") %>%
+  pivot_longer(-year, names_to = "region", values_to = "miles") %>%
+  filter(year %in% c("1951","1956","1961"), region %in% c("N.Amer","Europe","Asia","S.Amer")) %>%
+  mutate(millones = miles / 1000)
+p <- ggplot(df, aes(region, millones, fill = year)) +
+  geom_col(position = "dodge", width = 0.7) +
+  scale_fill_manual(values = c("1951"="#A9CCE3", "1956"="#2E86C1", "1961"="#1B4F72"), name = "Año") +
+  labs(title = "Crecimiento del parque telefónico mundial (1951–1961)",
+       subtitle = "Millones de líneas por gran región", x = NULL, y = "Millones de teléfonos") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "top", panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete base `datasets` de R.
+
+## Nota metodológica
+
+Número de teléfonos (en millones) por región del mundo entre 1951 y 1961 (`WorldPhones`).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5, dpi = 150, bg = "white")
+```

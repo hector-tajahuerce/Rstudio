@@ -1,0 +1,40 @@
+---
+title: "Magnitud sísmica frente a estaciones detectoras (Densidad 2D + puntos)"
+image: miniatura.png
+date: 2026-09-01
+categories: ["Clima y ciencia", "Relaciones", "Contornos"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5
+
+library(ggplot2)
+p <- ggplot(quakes, aes(mag, stations)) +
+  geom_point(alpha = 0.25, color = "#2C3E50", size = 1.5) +
+  geom_density_2d(color = "#C0392B", linewidth = 0.7) +
+  labs(title = "Magnitud del sismo y red de estaciones detectoras",
+       subtitle = "Contornos de densidad bidimensional sobre 1.000 eventos",
+       x = "Magnitud (Richter)", y = "Estaciones que reportan") +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete base `datasets` de R.
+
+## Nota metodológica
+
+Relación entre la magnitud Richter de cada sismo y el número de estaciones sismológicas que lo registraron (`quakes`).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5, dpi = 150, bg = "white")
+```

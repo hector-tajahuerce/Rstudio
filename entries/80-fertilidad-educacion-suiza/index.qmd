@@ -1,0 +1,44 @@
+---
+title: "Fertilidad frente a educación en provincias suizas de 1888 (Dispersión)"
+image: miniatura.png
+date: 2026-09-16
+categories: ["Sociedad", "Demografía", "Dispersión"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5
+
+library(dplyr); library(ggplot2); library(ggrepel)
+df <- swiss %>% tibble::rownames_to_column("provincia")
+dest <- df %>% filter(Education > 25 | Fertility < 50 | Fertility > 90)
+p <- ggplot(df, aes(Education, Fertility, color = Catholic)) +
+  geom_smooth(method = "loess", se = FALSE, color = "grey45", linetype = "dashed") +
+  geom_point(size = 2.8, alpha = 0.85) +
+  geom_text_repel(data = dest, aes(label = provincia), size = 3, color = "grey20") +
+  scale_color_viridis_c(option = "C", name = "% Católico") +
+  labs(title = "Transición demográfica en Suiza (1888): educación y fertilidad",
+       subtitle = "Color según porcentaje de población católica",
+       x = "Educación superior a primaria (%)", y = "Índice de fertilidad") +
+  theme_minimal(base_size = 10.5) +
+  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete base `datasets` de R.
+
+## Nota metodológica
+
+Transición demográfica histórica: índice de fertilidad frente a % de población con educación más allá de primaria (`swiss`).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5, dpi = 150, bg = "white")
+```

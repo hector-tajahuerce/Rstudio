@@ -1,0 +1,45 @@
+---
+title: "Curva de Preston: renta per cápita y esperanza de vida en 2007 (Burbujas)"
+image: miniatura.png
+date: 2026-08-06
+categories: ["Desarrollo global", "Demografía", "Burbujas"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5.2
+
+library(gapminder); library(dplyr); library(ggplot2); library(ggrepel); library(scales)
+df <- gapminder %>% filter(year == 2007)
+dest <- df %>% filter(country %in% c("Spain","United States","China","India","Japan","Brazil","Nigeria","South Africa","Norway","Afghanistan"))
+p <- ggplot(df, aes(gdpPercap, lifeExp, size = pop, color = continent)) +
+  geom_point(alpha = 0.72) +
+  geom_text_repel(data = dest, aes(label = country), size = 3, color = "grey15", show.legend = FALSE) +
+  scale_x_log10(labels = label_dollar()) +
+  scale_size_area(max_size = 16, guide = "none") +
+  scale_color_brewer(palette = "Set1", name = NULL) +
+  labs(title = "Renta per cápita y esperanza de vida (2007)",
+       subtitle = "142 países · Tamaño de burbuja proporcional a la población",
+       x = "PIB per cápita (USD, escala log)", y = "Esperanza de vida (años)") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "top", panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Gapminder Foundation (paquete `gapminder` en R, 1952–2007).
+
+## Nota metodológica
+
+Relación logarítmica entre PIB per cápita y esperanza de vida al nacer en 142 países (2007). Tamaño proporcional a la población.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5.2, dpi = 150, bg = "white")
+```

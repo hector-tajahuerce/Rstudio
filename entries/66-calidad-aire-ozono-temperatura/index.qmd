@@ -1,0 +1,43 @@
+---
+title: "Ozono en Nueva York frente a temperatura y viento (Burbujas)"
+image: miniatura.png
+date: 2026-09-02
+categories: ["Clima y ciencia", "Relaciones", "Burbujas"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5
+
+library(ggplot2); library(dplyr)
+df <- airquality %>% filter(!is.na(Ozone), !is.na(Solar.R)) %>%
+  mutate(temp_c = (Temp - 32) * 5 / 9)
+p <- ggplot(df, aes(temp_c, Ozone, color = Wind, size = Solar.R)) +
+  geom_point(alpha = 0.78) +
+  scale_color_viridis_c(option = "D", direction = -1, name = "Viento (mph)") +
+  scale_size_continuous(range = c(1.5, 6), name = "Radiación") +
+  labs(title = "Ozono superficial frente a temperatura en Nueva York (1973)",
+       subtitle = "Los días más cálidos y con menos viento disparan el ozono",
+       x = "Temperatura máxima (°C)", y = "Ozono (ppb)") +
+  theme_minimal(base_size = 10.5) +
+  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete base `datasets` de R.
+
+## Nota metodológica
+
+Mediciones diarias en Nueva York entre mayo y septiembre de 1973 (`airquality`). Temperatura convertida a °C.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5, dpi = 150, bg = "white")
+```

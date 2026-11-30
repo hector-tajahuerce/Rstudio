@@ -1,0 +1,40 @@
+---
+title: "Estacionalidad de ventas de vivienda en Houston (Heatmap año × mes)"
+image: miniatura.png
+date: 2026-08-20
+categories: ["Economía", "Vivienda", "Heatmap"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5
+
+library(ggplot2); library(dplyr)
+df <- txhousing %>% filter(city == "Houston", !is.na(sales))
+p <- ggplot(df, aes(factor(month), factor(year), fill = sales)) +
+  geom_tile(color = "white", linewidth = 0.35) +
+  scale_fill_viridis_c(option = "G", direction = -1, name = "Ventas") +
+  labs(title = "Ciclo estacional de ventas de vivienda en Houston (2000–2015)",
+       subtitle = "Picos recurrentes en primavera-verano y caída tras 2008", x = "Mes", y = "Año") +
+  theme_minimal(base_size = 10.5) +
+  theme(panel.grid = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete `ggplot2` de R.
+
+## Nota metodológica
+
+Número mensual de viviendas vendidas en el área metropolitana de Houston entre 2000 y 2015 (`ggplot2::txhousing`).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5, dpi = 150, bg = "white")
+```

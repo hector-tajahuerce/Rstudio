@@ -1,0 +1,41 @@
+---
+title: "Espiral estacional del CO₂ atmosférico 1959–1997 (Gráfico polar)"
+image: miniatura.png
+date: 2026-08-27
+categories: ["Clima y ciencia", "Circular", "Series temporales"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 6.8
+#| fig-height: 6.2
+
+library(ggplot2); library(dplyr)
+df <- tibble(year = floor(as.numeric(time(co2))), mes = cycle(co2), ppm = as.numeric(co2))
+p <- ggplot(df, aes(factor(mes), ppm, group = year, color = year)) +
+  geom_line(linewidth = 0.65, alpha = 0.85) +
+  coord_polar() +
+  scale_color_viridis_c(option = "C", name = "Año") +
+  labs(title = "Espiral climática del CO₂ en Mauna Loa (1959–1997)",
+       subtitle = "Concentración mensual (ppm) en coordenadas polares", x = NULL, y = NULL) +
+  theme_minimal(base_size = 10.5) +
+  theme(plot.title = element_text(face = "bold", hjust = 0.5), plot.subtitle = element_text(hjust = 0.5))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete base `datasets` de R.
+
+## Nota metodológica
+
+Cada vuelta completa representa un año (meses de enero a diciembre); la espiral hacia afuera muestra el aumento acumulado de CO₂.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 6.8, height = 6.2, dpi = 150, bg = "white")
+```

@@ -1,0 +1,42 @@
+---
+title: "Estructura del consumo de los hogares en EE. UU. 1940–1960 (Apiladas 100 %)"
+image: miniatura.png
+date: 2026-08-24
+categories: ["Economía", "Historia", "Barras apiladas"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 4.8
+
+library(dplyr); library(tidyr); library(ggplot2); library(scales)
+df <- as.data.frame(USPersonalExpenditure) %>% tibble::rownames_to_column("categoria") %>%
+  pivot_longer(-categoria, names_to = "year", values_to = "gasto")
+p <- ggplot(df, aes(year, gasto, fill = categoria)) +
+  geom_col(position = "fill", width = 0.62, color = "white") +
+  scale_y_continuous(labels = percent) +
+  scale_fill_brewer(palette = "Set2", name = NULL) +
+  labs(title = "Composición del consumo de los hogares en EE. UU. (1940–1960)",
+       subtitle = "Proporción de cada partida sobre el gasto total", x = NULL, y = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete base `datasets` de R.
+
+## Nota metodológica
+
+Distribución porcentual del gasto personal en cinco grandes partidas entre 1940 y 1960 (`USPersonalExpenditure`).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 4.8, dpi = 150, bg = "white")
+```

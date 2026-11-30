@@ -1,0 +1,45 @@
+---
+title: "Ranking de PIB per cápita en 8 países europeos 1952–2007 (Bump Chart)"
+image: miniatura.png
+date: 2026-08-15
+categories: ["Desarrollo global", "Europa", "Bump Chart"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 8
+#| fig-height: 5.2
+
+library(gapminder); library(dplyr); library(ggplot2)
+sel <- c("Norway","Switzerland","Ireland","Netherlands","Germany","France","United Kingdom","Spain")
+df <- gapminder %>% filter(country %in% sel, year %in% c(1952, 1967, 1982, 1997, 2007)) %>%
+  group_by(year) %>% mutate(rk = min_rank(desc(gdpPercap))) %>% ungroup()
+p <- ggplot(df, aes(factor(year), rk, group = country, color = country == "Spain")) +
+  geom_line(linewidth = 1.2) + geom_point(size = 3) +
+  geom_text(data = filter(df, year == 2007), aes(label = paste0(" ", country)), hjust = 0, size = 3.2) +
+  scale_y_reverse(breaks = 1:8) +
+  scale_x_discrete(expand = expansion(mult = c(0.05, 0.25))) +
+  scale_color_manual(values = c("FALSE" = "#5D6D7E", "TRUE" = "#C0392B")) +
+  labs(title = "Ranking de PIB per cápita en Europa (1952–2007)",
+       subtitle = "España destacada en rojo", x = NULL, y = "Posición") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Gapminder Foundation (paquete `gapminder` en R, 1952–2007).
+
+## Nota metodológica
+
+Evolución de la posición relativa en PIB per cápita entre ocho economías europeas seleccionadas.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 8, height = 5.2, dpi = 150, bg = "white")
+```

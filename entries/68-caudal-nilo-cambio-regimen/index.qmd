@@ -1,0 +1,44 @@
+---
+title: "Caudal anual del río Nilo en Asuán 1871–1970 (Cambio de régimen)"
+image: miniatura.png
+date: 2026-09-04
+categories: ["Clima y ciencia", "Historia", "Líneas"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 4.8
+
+library(ggplot2); library(dplyr)
+df <- tibble(year = as.numeric(time(Nile)), flujo = as.numeric(Nile),
+             regimen = ifelse(year <= 1898, "1871–1898", "1899–1970"))
+med <- df %>% group_by(regimen) %>% summarise(m = mean(flujo), x1 = min(year), x2 = max(year))
+p <- ggplot(df, aes(year, flujo)) +
+  geom_line(color = "#2C3E50", linewidth = 0.75) +
+  geom_vline(xintercept = 1898.5, linetype = "dashed", color = "#B53838") +
+  geom_segment(data = med, aes(x = x1, xend = x2, y = m, yend = m), color = "#B53838", linewidth = 1.1) +
+  labs(title = "Caudal anual del río Nilo en Asuán (1871–1970)",
+       subtitle = "Líneas rojas: media de cada régimen hidrológico antes y después de 1898",
+       x = NULL, y = "Caudal (10⁸ m³)") +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete base `datasets` de R.
+
+## Nota metodológica
+
+Caudal anual del río Nilo (10⁸ m³) en Asuán; medias diferenciadas antes y después de la ruptura hidrológica de 1898 (`Nile`).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 4.8, dpi = 150, bg = "white")
+```

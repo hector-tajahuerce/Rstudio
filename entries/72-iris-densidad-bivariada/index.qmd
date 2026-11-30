@@ -1,0 +1,41 @@
+---
+title: "Contornos de densidad 2D en medidas florales de Iris (Contornos)"
+image: miniatura.png
+date: 2026-09-08
+categories: ["Ecología", "Contornos", "Distribución"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5
+
+library(ggplot2)
+p <- ggplot(iris, aes(Petal.Length, Petal.Width, color = Species)) +
+  geom_density_2d(linewidth = 0.75) +
+  geom_point(alpha = 0.65, size = 1.8) +
+  scale_color_brewer(palette = "Dark2", name = "Especie") +
+  labs(title = "Densidad bidimensional de pétalos en tres especies de Iris",
+       subtitle = "Curvas de isodensidad sobre 150 ejemplares",
+       x = "Longitud del pétalo (cm)", y = "Anchura del pétalo (cm)") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "top", panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete base `datasets` de R.
+
+## Nota metodológica
+
+Densidad bidimensional de longitud y anchura de pétalos en las tres especies del clásico dataset `iris` (Anderson/Fisher).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5, dpi = 150, bg = "white")
+```

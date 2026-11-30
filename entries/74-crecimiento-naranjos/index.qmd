@@ -1,0 +1,40 @@
+---
+title: "Curvas de crecimiento individual en naranjos (Líneas longitudinales)"
+image: miniatura.png
+date: 2026-09-10
+categories: ["Ecología", "Series temporales", "Líneas"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 4.8
+
+library(ggplot2)
+p <- ggplot(Orange, aes(age, circumference, color = Tree, group = Tree)) +
+  geom_line(linewidth = 1) + geom_point(size = 2.4) +
+  scale_color_brewer(palette = "Dark2", name = "Árbol") +
+  labs(title = "Crecimiento longitudinal del tronco en cinco naranjos",
+       subtitle = "Seguimiento repetido desde el día 118 hasta el 1.582",
+       x = "Edad (días)", y = "Circunferencia (mm)") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "top", panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete base `datasets` de R.
+
+## Nota metodológica
+
+Circunferencia del tronco (mm) medida repetidamente en cinco árboles durante 1.582 días (`Orange`).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 4.8, dpi = 150, bg = "white")
+```

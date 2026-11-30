@@ -3,15 +3,28 @@ project:
   output-dir: docs
   render:
     - "index.qmd"
+    - "fuentes.qmd"
     - "entries/**/*.qmd"
 
 website:
-  title: "PruebaRstudio"
-  description: ""
+  title: "Galería de Datos"
+  description: "88 visualizaciones de datos en R y Quarto sobre economía, clima, desarrollo global, sociedad, defensa y elecciones."
   navbar:
+    background: light
+    border: true
     left:
       - href: index.qmd
-        text: Inicio
+        text: Galería
+      - href: fuentes.qmd
+        text: Fuentes
+    right:
+      - href: https://hector-tajahuerce.github.io/simulador-29n/
+        text: Simulador 29-N
+      - href: https://hector-tajahuerce.github.io/portfolio/
+        text: Portfolio
+      - icon: github
+        href: https://github.com/hector-tajahuerce/pruebaRstudio
+        aria-label: Repositorio en GitHub
 
 format:
   html:

@@ -1,0 +1,41 @@
+---
+title: "Pobreza frente a titulación universitaria en 437 condados (Dispersión)"
+image: miniatura.png
+date: 2026-09-22
+categories: ["Sociedad", "Economía", "Dispersión"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5.2
+
+library(ggplot2)
+p <- ggplot(midwest, aes(percollege, percbelowpoverty, color = state)) +
+  geom_point(alpha = 0.65, size = 2) +
+  geom_smooth(method = "lm", se = FALSE, linewidth = 0.8) +
+  scale_color_brewer(palette = "Set1", name = "Estado") +
+  labs(title = "Educación universitaria y tasa de pobreza en el Medio Oeste",
+       subtitle = "437 condados en IL, IN, MI, OH y WI",
+       x = "Población con estudios universitarios (%)", y = "Población bajo el umbral de pobreza (%)") +
+  theme_minimal(base_size = 10.5) +
+  theme(legend.position = "top", panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete `ggplot2` de R.
+
+## Nota metodológica
+
+Condados de cinco estados del Medio Oeste estadounidense (`ggplot2::midwest`, Censo 2000).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5.2, dpi = 150, bg = "white")
+```

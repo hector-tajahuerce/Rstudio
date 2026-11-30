@@ -1,0 +1,40 @@
+---
+title: "Crecimiento de la población mundial por continente 1952–2007 (Área apilada)"
+image: miniatura.png
+date: 2026-08-10
+categories: ["Desarrollo global", "Demografía", "Área apilada"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5
+
+library(gapminder); library(dplyr); library(ggplot2)
+df <- gapminder %>% group_by(year, continent) %>% summarise(pop_bn = sum(as.numeric(pop)) / 1e9, .groups = "drop")
+p <- ggplot(df, aes(year, pop_bn, fill = continent)) +
+  geom_area(alpha = 0.9, color = "white", linewidth = 0.25) +
+  scale_fill_brewer(palette = "Set2", name = NULL) +
+  labs(title = "Población mundial por continente (1952–2007)",
+       subtitle = "Miles de millones de habitantes", x = NULL, y = "Miles de millones") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "bottom", panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Gapminder Foundation (paquete `gapminder` en R, 1952–2007).
+
+## Nota metodológica
+
+Población agregada (en miles de millones de habitantes) de los 142 países incluidos en Gapminder.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5, dpi = 150, bg = "white")
+```

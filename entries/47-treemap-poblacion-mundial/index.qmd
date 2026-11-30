@@ -1,0 +1,42 @@
+---
+title: "Distribución de la población mundial por país en 2007 (Treemap)"
+image: miniatura.png
+date: 2026-08-14
+categories: ["Desarrollo global", "Demografía", "Treemap"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5.5
+
+library(gapminder); library(dplyr); library(ggplot2); library(treemapify)
+df <- gapminder %>% filter(year == 2007) %>% slice_max(pop, n = 25) %>%
+  mutate(lbl = sprintf("%s\n%.0f M", country, pop / 1e6))
+p <- ggplot(df, aes(area = pop, fill = continent, label = lbl)) +
+  geom_treemap(color = "white", linewidth = 1) +
+  geom_treemap_text(color = "white", place = "centre", reflow = TRUE, min.size = 6) +
+  scale_fill_brewer(palette = "Set2", name = NULL) +
+  labs(title = "Los 25 países más poblados del mundo (2007)",
+       subtitle = "Población en millones de habitantes") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "bottom", plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Gapminder Foundation (paquete `gapminder` en R, 1952–2007).
+
+## Nota metodológica
+
+Superficie proporcional a la población total de los 25 países más poblados (2007), coloreados por continente.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5.5, dpi = 150, bg = "white")
+```

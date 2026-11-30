@@ -1,0 +1,44 @@
+---
+title: "Tasa de ahorro nacional frente a renta disponible en 50 países (Dispersión)"
+image: miniatura.png
+date: 2026-08-23
+categories: ["Economía", "Demografía", "Dispersión"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5.2
+
+library(dplyr); library(ggplot2); library(ggrepel)
+df <- LifeCycleSavings %>% tibble::rownames_to_column("pais")
+dest <- df %>% filter(pais %in% c("Japan","Spain","United States","Sweden","France","Italy","India","Chile","Germany","United Kingdom"))
+p <- ggplot(df, aes(dpi, sr, size = pop75)) +
+  geom_smooth(method = "lm", se = FALSE, color = "#B53838", linetype = "dashed", linewidth = 0.7) +
+  geom_point(color = "#1F618D", alpha = 0.7) +
+  geom_text_repel(data = dest, aes(label = pais), size = 3, show.legend = FALSE) +
+  scale_size_continuous(name = "% >75 años", range = c(1.8, 6.5)) +
+  labs(title = "Ahorro agregado y renta disponible en 50 países (1960–1970)",
+       subtitle = "Tamaño proporcional al peso de población mayor de 75 años",
+       x = "Renta disponible per cápita (USD)", y = "Tasa de ahorro (%)") +
+  theme_minimal(base_size = 10.5) +
+  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete base `datasets` de R.
+
+## Nota metodológica
+
+Hipótesis del ciclo vital (Modigliani): ahorro personal agregado (% renta disponible) frente a renta real per cápita en 50 países (`LifeCycleSavings`, 1960–1970).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5.2, dpi = 150, bg = "white")
+```

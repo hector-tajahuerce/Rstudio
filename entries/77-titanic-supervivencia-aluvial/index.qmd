@@ -1,0 +1,44 @@
+---
+title: "Supervivencia en el Titanic por clase y sexo (Aluvial)"
+image: miniatura.png
+date: 2026-09-13
+categories: ["Sociedad", "Historia", "Aluvial"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.8
+#| fig-height: 5.2
+
+library(dplyr); library(ggplot2); library(ggalluvial)
+df <- as.data.frame(Titanic) %>% filter(Freq > 0) %>%
+  mutate(Survived = recode(as.character(Survived), "No" = "Fallecido", "Yes" = "Superviviente"))
+p <- ggplot(df, aes(axis1 = Class, axis2 = Sex, axis3 = Survived, y = Freq)) +
+  geom_alluvium(aes(fill = Survived), width = 0.22, alpha = 0.75) +
+  geom_stratum(width = 0.24, fill = "grey96", color = "grey45") +
+  geom_text(stat = "stratum", aes(label = after_stat(stratum)), size = 3) +
+  scale_x_discrete(limits = c("Clase", "Sexo", "Resultado"), expand = c(0.1, 0.05)) +
+  scale_fill_manual(values = c("Fallecido" = "#B53838", "Superviviente" = "#1E8449")) +
+  labs(title = "Supervivencia en el RMS Titanic por clase y sexo",
+       subtitle = "Total: 2.201 personas a bordo", y = "Personas", x = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete base `datasets` de R.
+
+## Nota metodológica
+
+Desglose de los 2.201 pasajeros y tripulantes del RMS Titanic según clase, sexo y supervivencia (`Titanic`).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.8, height = 5.2, dpi = 150, bg = "white")
+```

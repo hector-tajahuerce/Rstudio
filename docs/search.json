@@ -1,5 +1,705 @@
 [
   {
+    "objectID": "entries/88-voto-republicano-eeuu-historico/index.html",
+    "href": "entries/88-voto-republicano-eeuu-historico/index.html",
+    "title": "Un siglo de voto republicano por estado en EE. UU. 1856–1976 (Heatmap)",
+    "section": "",
+    "text": "Ver código\nlibrary(cluster); library(dplyr); library(tidyr); library(ggplot2); library(forcats)\ndf &lt;- as.data.frame(votes.repub) %&gt;% tibble::rownames_to_column(\"estado\") %&gt;%\n  pivot_longer(-estado, names_to = \"year\", values_to = \"pct\") %&gt;%\n  mutate(year = as.integer(sub(\"^X\", \"\", year))) %&gt;%\n  filter(year &gt;= 1900)\nord &lt;- df %&gt;% group_by(estado) %&gt;% summarise(m = mean(pct, na.rm = TRUE)) %&gt;% arrange(m) %&gt;% pull(estado)\ndf &lt;- df %&gt;% mutate(estado = factor(estado, levels = ord))\np &lt;- ggplot(df, aes(factor(year), estado, fill = pct)) +\n  geom_tile(color = \"white\", linewidth = 0.2) +\n  scale_fill_gradient2(low = \"#1F618D\", mid = \"#F7F7F7\", high = \"#B53838\", midpoint = 50, na.value = \"grey90\", name = \"% Rep.\") +\n  labs(title = \"Voto presidencial republicano por estado (1900–1976)\",\n       subtitle = \"Azul &lt; 50 % · Rojo &gt; 50 % · Realineamiento del Sur tras 1964\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 8.5) +\n  theme(axis.text.x = element_text(angle = 45, hjust = 1), panel.grid = element_blank(),\n        plot.title = element_text(face = \"bold\", size = 12))\np"
+  },
+  {
+    "objectID": "entries/88-voto-republicano-eeuu-historico/index.html#gráfico",
+    "href": "entries/88-voto-republicano-eeuu-historico/index.html#gráfico",
+    "title": "Un siglo de voto republicano por estado en EE. UU. 1856–1976 (Heatmap)",
+    "section": "",
+    "text": "Ver código\nlibrary(cluster); library(dplyr); library(tidyr); library(ggplot2); library(forcats)\ndf &lt;- as.data.frame(votes.repub) %&gt;% tibble::rownames_to_column(\"estado\") %&gt;%\n  pivot_longer(-estado, names_to = \"year\", values_to = \"pct\") %&gt;%\n  mutate(year = as.integer(sub(\"^X\", \"\", year))) %&gt;%\n  filter(year &gt;= 1900)\nord &lt;- df %&gt;% group_by(estado) %&gt;% summarise(m = mean(pct, na.rm = TRUE)) %&gt;% arrange(m) %&gt;% pull(estado)\ndf &lt;- df %&gt;% mutate(estado = factor(estado, levels = ord))\np &lt;- ggplot(df, aes(factor(year), estado, fill = pct)) +\n  geom_tile(color = \"white\", linewidth = 0.2) +\n  scale_fill_gradient2(low = \"#1F618D\", mid = \"#F7F7F7\", high = \"#B53838\", midpoint = 50, na.value = \"grey90\", name = \"% Rep.\") +\n  labs(title = \"Voto presidencial republicano por estado (1900–1976)\",\n       subtitle = \"Azul &lt; 50 % · Rojo &gt; 50 % · Realineamiento del Sur tras 1964\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 8.5) +\n  theme(axis.text.x = element_text(angle = 45, hjust = 1), panel.grid = element_blank(),\n        plot.title = element_text(face = \"bold\", size = 12))\np"
+  },
+  {
+    "objectID": "entries/88-voto-republicano-eeuu-historico/index.html#fuente",
+    "href": "entries/88-voto-republicano-eeuu-historico/index.html#fuente",
+    "title": "Un siglo de voto republicano por estado en EE. UU. 1856–1976 (Heatmap)",
+    "section": "Fuente",
+    "text": "Fuente\nPaquete cluster en R (cluster::votes.repub)."
+  },
+  {
+    "objectID": "entries/88-voto-republicano-eeuu-historico/index.html#nota-metodológica",
+    "href": "entries/88-voto-republicano-eeuu-historico/index.html#nota-metodológica",
+    "title": "Un siglo de voto republicano por estado en EE. UU. 1856–1976 (Heatmap)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nPorcentaje de voto al candidato presidencial republicano en elecciones presidenciales estadounidenses desde 1856 hasta 1976."
+  },
+  {
+    "objectID": "entries/86-pobreza-universidad-midwest/index.html",
+    "href": "entries/86-pobreza-universidad-midwest/index.html",
+    "title": "Pobreza frente a titulación universitaria en 437 condados (Dispersión)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2)\np &lt;- ggplot(midwest, aes(percollege, percbelowpoverty, color = state)) +\n  geom_point(alpha = 0.65, size = 2) +\n  geom_smooth(method = \"lm\", se = FALSE, linewidth = 0.8) +\n  scale_color_brewer(palette = \"Set1\", name = \"Estado\") +\n  labs(title = \"Educación universitaria y tasa de pobreza en el Medio Oeste\",\n       subtitle = \"437 condados en IL, IN, MI, OH y WI\",\n       x = \"Población con estudios universitarios (%)\", y = \"Población bajo el umbral de pobreza (%)\") +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/86-pobreza-universidad-midwest/index.html#gráfico",
+    "href": "entries/86-pobreza-universidad-midwest/index.html#gráfico",
+    "title": "Pobreza frente a titulación universitaria en 437 condados (Dispersión)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2)\np &lt;- ggplot(midwest, aes(percollege, percbelowpoverty, color = state)) +\n  geom_point(alpha = 0.65, size = 2) +\n  geom_smooth(method = \"lm\", se = FALSE, linewidth = 0.8) +\n  scale_color_brewer(palette = \"Set1\", name = \"Estado\") +\n  labs(title = \"Educación universitaria y tasa de pobreza en el Medio Oeste\",\n       subtitle = \"437 condados en IL, IN, MI, OH y WI\",\n       x = \"Población con estudios universitarios (%)\", y = \"Población bajo el umbral de pobreza (%)\") +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/86-pobreza-universidad-midwest/index.html#fuente",
+    "href": "entries/86-pobreza-universidad-midwest/index.html#fuente",
+    "title": "Pobreza frente a titulación universitaria en 437 condados (Dispersión)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete ggplot2 de R."
+  },
+  {
+    "objectID": "entries/86-pobreza-universidad-midwest/index.html#nota-metodológica",
+    "href": "entries/86-pobreza-universidad-midwest/index.html#nota-metodológica",
+    "title": "Pobreza frente a titulación universitaria en 437 condados (Dispersión)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nCondados de cinco estados del Medio Oeste estadounidense (ggplot2::midwest, Censo 2000)."
+  },
+  {
+    "objectID": "entries/84-cilindrada-vs-consumo/index.html",
+    "href": "entries/84-cilindrada-vs-consumo/index.html",
+    "title": "Cilindrada frente a consumo en autopista según tracción (Dispersión)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- mpg %&gt;% mutate(traccion = recode(drv, \"f\"=\"Delantera\", \"r\"=\"Trasera\", \"4\"=\"4x4\"))\np &lt;- ggplot(df, aes(displ, hwy, color = traccion)) +\n  geom_point(alpha = 0.75, size = 2.2) +\n  geom_smooth(method = \"loess\", se = FALSE, linewidth = 0.9) +\n  scale_color_manual(values = c(\"Delantera\"=\"#1F618D\", \"Trasera\"=\"#C0392B\", \"4x4\"=\"#1E8449\"), name = \"Tracción\") +\n  labs(title = \"Cilindrada del motor frente a eficiencia en autopista\",\n       subtitle = \"Curvas suavizadas por tipo de tracción\", x = \"Cilindrada (litros)\", y = \"Millas por galón\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/84-cilindrada-vs-consumo/index.html#gráfico",
+    "href": "entries/84-cilindrada-vs-consumo/index.html#gráfico",
+    "title": "Cilindrada frente a consumo en autopista según tracción (Dispersión)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- mpg %&gt;% mutate(traccion = recode(drv, \"f\"=\"Delantera\", \"r\"=\"Trasera\", \"4\"=\"4x4\"))\np &lt;- ggplot(df, aes(displ, hwy, color = traccion)) +\n  geom_point(alpha = 0.75, size = 2.2) +\n  geom_smooth(method = \"loess\", se = FALSE, linewidth = 0.9) +\n  scale_color_manual(values = c(\"Delantera\"=\"#1F618D\", \"Trasera\"=\"#C0392B\", \"4x4\"=\"#1E8449\"), name = \"Tracción\") +\n  labs(title = \"Cilindrada del motor frente a eficiencia en autopista\",\n       subtitle = \"Curvas suavizadas por tipo de tracción\", x = \"Cilindrada (litros)\", y = \"Millas por galón\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/84-cilindrada-vs-consumo/index.html#fuente",
+    "href": "entries/84-cilindrada-vs-consumo/index.html#fuente",
+    "title": "Cilindrada frente a consumo en autopista según tracción (Dispersión)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete ggplot2 de R."
+  },
+  {
+    "objectID": "entries/84-cilindrada-vs-consumo/index.html#nota-metodológica",
+    "href": "entries/84-cilindrada-vs-consumo/index.html#nota-metodológica",
+    "title": "Cilindrada frente a consumo en autopista según tracción (Dispersión)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nTamaño del motor en litros frente a millas por galón en autopista distinguiendo tracción delantera, trasera y 4×4 (mpg)."
+  },
+  {
+    "objectID": "entries/82-pasajeros-aereos-estacional/index.html",
+    "href": "entries/82-pasajeros-aereos-estacional/index.html",
+    "title": "Estacionalidad de pasajeros aéreos internacionales 1949–1960 (Años superpuestos)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- tibble(year = floor(as.numeric(time(AirPassengers))),\n             mes = factor(cycle(AirPassengers), levels = 1:12, labels = c(\"Ene\",\"Feb\",\"Mar\",\"Abr\",\"May\",\"Jun\",\"Jul\",\"Ago\",\"Sep\",\"Oct\",\"Nov\",\"Dic\")),\n             pax = as.numeric(AirPassengers))\np &lt;- ggplot(df, aes(mes, pax, group = year, color = year)) +\n  geom_line(linewidth = 0.9) +\n  scale_color_viridis_c(option = \"D\", direction = -1, name = \"Año\") +\n  labs(title = \"Crecimiento y estacionalidad del tráfico aéreo (1949–1960)\",\n       subtitle = \"Miles de pasajeros internacionales por mes\", x = NULL, y = \"Miles de pasajeros\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/82-pasajeros-aereos-estacional/index.html#gráfico",
+    "href": "entries/82-pasajeros-aereos-estacional/index.html#gráfico",
+    "title": "Estacionalidad de pasajeros aéreos internacionales 1949–1960 (Años superpuestos)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- tibble(year = floor(as.numeric(time(AirPassengers))),\n             mes = factor(cycle(AirPassengers), levels = 1:12, labels = c(\"Ene\",\"Feb\",\"Mar\",\"Abr\",\"May\",\"Jun\",\"Jul\",\"Ago\",\"Sep\",\"Oct\",\"Nov\",\"Dic\")),\n             pax = as.numeric(AirPassengers))\np &lt;- ggplot(df, aes(mes, pax, group = year, color = year)) +\n  geom_line(linewidth = 0.9) +\n  scale_color_viridis_c(option = \"D\", direction = -1, name = \"Año\") +\n  labs(title = \"Crecimiento y estacionalidad del tráfico aéreo (1949–1960)\",\n       subtitle = \"Miles de pasajeros internacionales por mes\", x = NULL, y = \"Miles de pasajeros\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/82-pasajeros-aereos-estacional/index.html#fuente",
+    "href": "entries/82-pasajeros-aereos-estacional/index.html#fuente",
+    "title": "Estacionalidad de pasajeros aéreos internacionales 1949–1960 (Años superpuestos)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/82-pasajeros-aereos-estacional/index.html#nota-metodológica",
+    "href": "entries/82-pasajeros-aereos-estacional/index.html#nota-metodológica",
+    "title": "Estacionalidad de pasajeros aéreos internacionales 1949–1960 (Años superpuestos)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nMiles de pasajeros mensuales en aerolíneas internacionales superponiendo cada año para destacar el crecimiento y el pico estival (AirPassengers)."
+  },
+  {
+    "objectID": "entries/80-fertilidad-educacion-suiza/index.html",
+    "href": "entries/80-fertilidad-educacion-suiza/index.html",
+    "title": "Fertilidad frente a educación en provincias suizas de 1888 (Dispersión)",
+    "section": "",
+    "text": "Ver código\nlibrary(dplyr); library(ggplot2); library(ggrepel)\ndf &lt;- swiss %&gt;% tibble::rownames_to_column(\"provincia\")\ndest &lt;- df %&gt;% filter(Education &gt; 25 | Fertility &lt; 50 | Fertility &gt; 90)\np &lt;- ggplot(df, aes(Education, Fertility, color = Catholic)) +\n  geom_smooth(method = \"loess\", se = FALSE, color = \"grey45\", linetype = \"dashed\") +\n  geom_point(size = 2.8, alpha = 0.85) +\n  geom_text_repel(data = dest, aes(label = provincia), size = 3, color = \"grey20\") +\n  scale_color_viridis_c(option = \"C\", name = \"% Católico\") +\n  labs(title = \"Transición demográfica en Suiza (1888): educación y fertilidad\",\n       subtitle = \"Color según porcentaje de población católica\",\n       x = \"Educación superior a primaria (%)\", y = \"Índice de fertilidad\") +\n  theme_minimal(base_size = 10.5) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/80-fertilidad-educacion-suiza/index.html#gráfico",
+    "href": "entries/80-fertilidad-educacion-suiza/index.html#gráfico",
+    "title": "Fertilidad frente a educación en provincias suizas de 1888 (Dispersión)",
+    "section": "",
+    "text": "Ver código\nlibrary(dplyr); library(ggplot2); library(ggrepel)\ndf &lt;- swiss %&gt;% tibble::rownames_to_column(\"provincia\")\ndest &lt;- df %&gt;% filter(Education &gt; 25 | Fertility &lt; 50 | Fertility &gt; 90)\np &lt;- ggplot(df, aes(Education, Fertility, color = Catholic)) +\n  geom_smooth(method = \"loess\", se = FALSE, color = \"grey45\", linetype = \"dashed\") +\n  geom_point(size = 2.8, alpha = 0.85) +\n  geom_text_repel(data = dest, aes(label = provincia), size = 3, color = \"grey20\") +\n  scale_color_viridis_c(option = \"C\", name = \"% Católico\") +\n  labs(title = \"Transición demográfica en Suiza (1888): educación y fertilidad\",\n       subtitle = \"Color según porcentaje de población católica\",\n       x = \"Educación superior a primaria (%)\", y = \"Índice de fertilidad\") +\n  theme_minimal(base_size = 10.5) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/80-fertilidad-educacion-suiza/index.html#fuente",
+    "href": "entries/80-fertilidad-educacion-suiza/index.html#fuente",
+    "title": "Fertilidad frente a educación en provincias suizas de 1888 (Dispersión)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/80-fertilidad-educacion-suiza/index.html#nota-metodológica",
+    "href": "entries/80-fertilidad-educacion-suiza/index.html#nota-metodológica",
+    "title": "Fertilidad frente a educación en provincias suizas de 1888 (Dispersión)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nTransición demográfica histórica: índice de fertilidad frente a % de población con educación más allá de primaria (swiss)."
+  },
+  {
+    "objectID": "entries/78-paradoja-simpson-berkeley/index.html",
+    "href": "entries/78-paradoja-simpson-berkeley/index.html",
+    "title": "Paradoja de Simpson en admisiones de UC Berkeley 1973 (Barras agrupadas)",
+    "section": "",
+    "text": "Ver código\nlibrary(dplyr); library(ggplot2)\ndf &lt;- as.data.frame(UCBAdmissions) %&gt;%\n  group_by(Dept, Gender) %&gt;%\n  summarise(tasa = 100 * sum(Freq[Admit == \"Admitted\"]) / sum(Freq), .groups = \"drop\") %&gt;%\n  mutate(Gender = recode(as.character(Gender), \"Male\" = \"Hombres\", \"Female\" = \"Mujeres\"))\np &lt;- ggplot(df, aes(Dept, tasa, fill = Gender)) +\n  geom_col(position = \"dodge\", width = 0.68) +\n  scale_fill_manual(values = c(\"Hombres\" = \"#2B5C8F\", \"Mujeres\" = \"#D97B29\"), name = NULL) +\n  labs(title = \"Tasa de admisión en UC Berkeley por departamento (1973)\",\n       subtitle = \"Aunque la tasa global favorece a hombres, por departamento no existe sesgo sistemático\",\n       x = \"Departamento\", y = \"Tasa de admisión (%)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/78-paradoja-simpson-berkeley/index.html#gráfico",
+    "href": "entries/78-paradoja-simpson-berkeley/index.html#gráfico",
+    "title": "Paradoja de Simpson en admisiones de UC Berkeley 1973 (Barras agrupadas)",
+    "section": "",
+    "text": "Ver código\nlibrary(dplyr); library(ggplot2)\ndf &lt;- as.data.frame(UCBAdmissions) %&gt;%\n  group_by(Dept, Gender) %&gt;%\n  summarise(tasa = 100 * sum(Freq[Admit == \"Admitted\"]) / sum(Freq), .groups = \"drop\") %&gt;%\n  mutate(Gender = recode(as.character(Gender), \"Male\" = \"Hombres\", \"Female\" = \"Mujeres\"))\np &lt;- ggplot(df, aes(Dept, tasa, fill = Gender)) +\n  geom_col(position = \"dodge\", width = 0.68) +\n  scale_fill_manual(values = c(\"Hombres\" = \"#2B5C8F\", \"Mujeres\" = \"#D97B29\"), name = NULL) +\n  labs(title = \"Tasa de admisión en UC Berkeley por departamento (1973)\",\n       subtitle = \"Aunque la tasa global favorece a hombres, por departamento no existe sesgo sistemático\",\n       x = \"Departamento\", y = \"Tasa de admisión (%)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/78-paradoja-simpson-berkeley/index.html#fuente",
+    "href": "entries/78-paradoja-simpson-berkeley/index.html#fuente",
+    "title": "Paradoja de Simpson en admisiones de UC Berkeley 1973 (Barras agrupadas)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/78-paradoja-simpson-berkeley/index.html#nota-metodológica",
+    "href": "entries/78-paradoja-simpson-berkeley/index.html#nota-metodológica",
+    "title": "Paradoja de Simpson en admisiones de UC Berkeley 1973 (Barras agrupadas)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nTasa de admisión por sexo en los seis mayores departamentos de posgrado de UC Berkeley (UCBAdmissions, Bickel et al. 1975)."
+  },
+  {
+    "objectID": "entries/76-iris-violin-sepalos/index.html",
+    "href": "entries/76-iris-violin-sepalos/index.html",
+    "title": "Distribución de longitud de sépalos por especie de Iris (Violín)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2)\np &lt;- ggplot(iris, aes(Species, Sepal.Length, fill = Species)) +\n  geom_violin(alpha = 0.65, draw_quantiles = c(0.25, 0.5, 0.75), color = \"grey25\") +\n  scale_fill_brewer(palette = \"Pastel1\") +\n  labs(title = \"Distribución de la longitud del sépalo por especie\",\n       subtitle = \"Líneas horizontales en cuartiles (25 %, mediana y 75 %)\",\n       x = NULL, y = \"Longitud del sépalo (cm)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/76-iris-violin-sepalos/index.html#gráfico",
+    "href": "entries/76-iris-violin-sepalos/index.html#gráfico",
+    "title": "Distribución de longitud de sépalos por especie de Iris (Violín)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2)\np &lt;- ggplot(iris, aes(Species, Sepal.Length, fill = Species)) +\n  geom_violin(alpha = 0.65, draw_quantiles = c(0.25, 0.5, 0.75), color = \"grey25\") +\n  scale_fill_brewer(palette = \"Pastel1\") +\n  labs(title = \"Distribución de la longitud del sépalo por especie\",\n       subtitle = \"Líneas horizontales en cuartiles (25 %, mediana y 75 %)\",\n       x = NULL, y = \"Longitud del sépalo (cm)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/76-iris-violin-sepalos/index.html#fuente",
+    "href": "entries/76-iris-violin-sepalos/index.html#fuente",
+    "title": "Distribución de longitud de sépalos por especie de Iris (Violín)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/76-iris-violin-sepalos/index.html#nota-metodológica",
+    "href": "entries/76-iris-violin-sepalos/index.html#nota-metodológica",
+    "title": "Distribución de longitud de sépalos por especie de Iris (Violín)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nDistribución completa de longitud de sépalos (cm) con cuantiles 25 %, 50 % y 75 %."
+  },
+  {
+    "objectID": "entries/74-crecimiento-naranjos/index.html",
+    "href": "entries/74-crecimiento-naranjos/index.html",
+    "title": "Curvas de crecimiento individual en naranjos (Líneas longitudinales)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2)\np &lt;- ggplot(Orange, aes(age, circumference, color = Tree, group = Tree)) +\n  geom_line(linewidth = 1) + geom_point(size = 2.4) +\n  scale_color_brewer(palette = \"Dark2\", name = \"Árbol\") +\n  labs(title = \"Crecimiento longitudinal del tronco en cinco naranjos\",\n       subtitle = \"Seguimiento repetido desde el día 118 hasta el 1.582\",\n       x = \"Edad (días)\", y = \"Circunferencia (mm)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/74-crecimiento-naranjos/index.html#gráfico",
+    "href": "entries/74-crecimiento-naranjos/index.html#gráfico",
+    "title": "Curvas de crecimiento individual en naranjos (Líneas longitudinales)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2)\np &lt;- ggplot(Orange, aes(age, circumference, color = Tree, group = Tree)) +\n  geom_line(linewidth = 1) + geom_point(size = 2.4) +\n  scale_color_brewer(palette = \"Dark2\", name = \"Árbol\") +\n  labs(title = \"Crecimiento longitudinal del tronco en cinco naranjos\",\n       subtitle = \"Seguimiento repetido desde el día 118 hasta el 1.582\",\n       x = \"Edad (días)\", y = \"Circunferencia (mm)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/74-crecimiento-naranjos/index.html#fuente",
+    "href": "entries/74-crecimiento-naranjos/index.html#fuente",
+    "title": "Curvas de crecimiento individual en naranjos (Líneas longitudinales)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/74-crecimiento-naranjos/index.html#nota-metodológica",
+    "href": "entries/74-crecimiento-naranjos/index.html#nota-metodológica",
+    "title": "Curvas de crecimiento individual en naranjos (Líneas longitudinales)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nCircunferencia del tronco (mm) medida repetidamente en cinco árboles durante 1.582 días (Orange)."
+  },
+  {
+    "objectID": "entries/72-iris-densidad-bivariada/index.html",
+    "href": "entries/72-iris-densidad-bivariada/index.html",
+    "title": "Contornos de densidad 2D en medidas florales de Iris (Contornos)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2)\np &lt;- ggplot(iris, aes(Petal.Length, Petal.Width, color = Species)) +\n  geom_density_2d(linewidth = 0.75) +\n  geom_point(alpha = 0.65, size = 1.8) +\n  scale_color_brewer(palette = \"Dark2\", name = \"Especie\") +\n  labs(title = \"Densidad bidimensional de pétalos en tres especies de Iris\",\n       subtitle = \"Curvas de isodensidad sobre 150 ejemplares\",\n       x = \"Longitud del pétalo (cm)\", y = \"Anchura del pétalo (cm)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/72-iris-densidad-bivariada/index.html#gráfico",
+    "href": "entries/72-iris-densidad-bivariada/index.html#gráfico",
+    "title": "Contornos de densidad 2D en medidas florales de Iris (Contornos)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2)\np &lt;- ggplot(iris, aes(Petal.Length, Petal.Width, color = Species)) +\n  geom_density_2d(linewidth = 0.75) +\n  geom_point(alpha = 0.65, size = 1.8) +\n  scale_color_brewer(palette = \"Dark2\", name = \"Especie\") +\n  labs(title = \"Densidad bidimensional de pétalos en tres especies de Iris\",\n       subtitle = \"Curvas de isodensidad sobre 150 ejemplares\",\n       x = \"Longitud del pétalo (cm)\", y = \"Anchura del pétalo (cm)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/72-iris-densidad-bivariada/index.html#fuente",
+    "href": "entries/72-iris-densidad-bivariada/index.html#fuente",
+    "title": "Contornos de densidad 2D en medidas florales de Iris (Contornos)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/72-iris-densidad-bivariada/index.html#nota-metodológica",
+    "href": "entries/72-iris-densidad-bivariada/index.html#nota-metodológica",
+    "title": "Contornos de densidad 2D en medidas florales de Iris (Contornos)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nDensidad bidimensional de longitud y anchura de pétalos en las tres especies del clásico dataset iris (Anderson/Fisher)."
+  },
+  {
+    "objectID": "entries/70-pinguinos-masa-sexo-boxplot/index.html",
+    "href": "entries/70-pinguinos-masa-sexo-boxplot/index.html",
+    "title": "Dimorfismo sexual en masa corporal de pingüinos (Boxplot agrupado)",
+    "section": "",
+    "text": "Ver código\nlibrary(palmerpenguins); library(dplyr); library(ggplot2)\ndf &lt;- penguins %&gt;% filter(!is.na(sex), !is.na(body_mass_g)) %&gt;%\n  mutate(sexo = recode(as.character(sex), \"female\" = \"Hembra\", \"male\" = \"Macho\"))\np &lt;- ggplot(df, aes(species, body_mass_g, fill = sexo)) +\n  geom_boxplot(alpha = 0.75, width = 0.58, position = position_dodge(0.68), outlier.size = 1.5) +\n  scale_fill_manual(values = c(\"Hembra\" = \"#E59866\", \"Macho\" = \"#2E86C1\"), name = NULL) +\n  labs(title = \"Masa corporal de pingüinos por especie y sexo\",\n       subtitle = \"Gramos · Archipiélago Palmer (Antártida)\", x = NULL, y = \"Masa corporal (g)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/70-pinguinos-masa-sexo-boxplot/index.html#gráfico",
+    "href": "entries/70-pinguinos-masa-sexo-boxplot/index.html#gráfico",
+    "title": "Dimorfismo sexual en masa corporal de pingüinos (Boxplot agrupado)",
+    "section": "",
+    "text": "Ver código\nlibrary(palmerpenguins); library(dplyr); library(ggplot2)\ndf &lt;- penguins %&gt;% filter(!is.na(sex), !is.na(body_mass_g)) %&gt;%\n  mutate(sexo = recode(as.character(sex), \"female\" = \"Hembra\", \"male\" = \"Macho\"))\np &lt;- ggplot(df, aes(species, body_mass_g, fill = sexo)) +\n  geom_boxplot(alpha = 0.75, width = 0.58, position = position_dodge(0.68), outlier.size = 1.5) +\n  scale_fill_manual(values = c(\"Hembra\" = \"#E59866\", \"Macho\" = \"#2E86C1\"), name = NULL) +\n  labs(title = \"Masa corporal de pingüinos por especie y sexo\",\n       subtitle = \"Gramos · Archipiélago Palmer (Antártida)\", x = NULL, y = \"Masa corporal (g)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/70-pinguinos-masa-sexo-boxplot/index.html#fuente",
+    "href": "entries/70-pinguinos-masa-sexo-boxplot/index.html#fuente",
+    "title": "Dimorfismo sexual en masa corporal de pingüinos (Boxplot agrupado)",
+    "section": "Fuente",
+    "text": "Fuente\nPalmer Station Antarctica LTER / Gorman et al. (paquete palmerpenguins en R)."
+  },
+  {
+    "objectID": "entries/70-pinguinos-masa-sexo-boxplot/index.html#nota-metodológica",
+    "href": "entries/70-pinguinos-masa-sexo-boxplot/index.html#nota-metodológica",
+    "title": "Dimorfismo sexual en masa corporal de pingüinos (Boxplot agrupado)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nDistribución del peso corporal en gramos por especie y sexo en el archipiélago Palmer."
+  },
+  {
+    "objectID": "entries/68-caudal-nilo-cambio-regimen/index.html",
+    "href": "entries/68-caudal-nilo-cambio-regimen/index.html",
+    "title": "Caudal anual del río Nilo en Asuán 1871–1970 (Cambio de régimen)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- tibble(year = as.numeric(time(Nile)), flujo = as.numeric(Nile),\n             regimen = ifelse(year &lt;= 1898, \"1871–1898\", \"1899–1970\"))\nmed &lt;- df %&gt;% group_by(regimen) %&gt;% summarise(m = mean(flujo), x1 = min(year), x2 = max(year))\np &lt;- ggplot(df, aes(year, flujo)) +\n  geom_line(color = \"#2C3E50\", linewidth = 0.75) +\n  geom_vline(xintercept = 1898.5, linetype = \"dashed\", color = \"#B53838\") +\n  geom_segment(data = med, aes(x = x1, xend = x2, y = m, yend = m), color = \"#B53838\", linewidth = 1.1) +\n  labs(title = \"Caudal anual del río Nilo en Asuán (1871–1970)\",\n       subtitle = \"Líneas rojas: media de cada régimen hidrológico antes y después de 1898\",\n       x = NULL, y = \"Caudal (10⁸ m³)\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/68-caudal-nilo-cambio-regimen/index.html#gráfico",
+    "href": "entries/68-caudal-nilo-cambio-regimen/index.html#gráfico",
+    "title": "Caudal anual del río Nilo en Asuán 1871–1970 (Cambio de régimen)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- tibble(year = as.numeric(time(Nile)), flujo = as.numeric(Nile),\n             regimen = ifelse(year &lt;= 1898, \"1871–1898\", \"1899–1970\"))\nmed &lt;- df %&gt;% group_by(regimen) %&gt;% summarise(m = mean(flujo), x1 = min(year), x2 = max(year))\np &lt;- ggplot(df, aes(year, flujo)) +\n  geom_line(color = \"#2C3E50\", linewidth = 0.75) +\n  geom_vline(xintercept = 1898.5, linetype = \"dashed\", color = \"#B53838\") +\n  geom_segment(data = med, aes(x = x1, xend = x2, y = m, yend = m), color = \"#B53838\", linewidth = 1.1) +\n  labs(title = \"Caudal anual del río Nilo en Asuán (1871–1970)\",\n       subtitle = \"Líneas rojas: media de cada régimen hidrológico antes y después de 1898\",\n       x = NULL, y = \"Caudal (10⁸ m³)\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/68-caudal-nilo-cambio-regimen/index.html#fuente",
+    "href": "entries/68-caudal-nilo-cambio-regimen/index.html#fuente",
+    "title": "Caudal anual del río Nilo en Asuán 1871–1970 (Cambio de régimen)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/68-caudal-nilo-cambio-regimen/index.html#nota-metodológica",
+    "href": "entries/68-caudal-nilo-cambio-regimen/index.html#nota-metodológica",
+    "title": "Caudal anual del río Nilo en Asuán 1871–1970 (Cambio de régimen)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nCaudal anual del río Nilo (10⁸ m³) en Asuán; medias diferenciadas antes y después de la ruptura hidrológica de 1898 (Nile)."
+  },
+  {
+    "objectID": "entries/66-calidad-aire-ozono-temperatura/index.html",
+    "href": "entries/66-calidad-aire-ozono-temperatura/index.html",
+    "title": "Ozono en Nueva York frente a temperatura y viento (Burbujas)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- airquality %&gt;% filter(!is.na(Ozone), !is.na(Solar.R)) %&gt;%\n  mutate(temp_c = (Temp - 32) * 5 / 9)\np &lt;- ggplot(df, aes(temp_c, Ozone, color = Wind, size = Solar.R)) +\n  geom_point(alpha = 0.78) +\n  scale_color_viridis_c(option = \"D\", direction = -1, name = \"Viento (mph)\") +\n  scale_size_continuous(range = c(1.5, 6), name = \"Radiación\") +\n  labs(title = \"Ozono superficial frente a temperatura en Nueva York (1973)\",\n       subtitle = \"Los días más cálidos y con menos viento disparan el ozono\",\n       x = \"Temperatura máxima (°C)\", y = \"Ozono (ppb)\") +\n  theme_minimal(base_size = 10.5) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/66-calidad-aire-ozono-temperatura/index.html#gráfico",
+    "href": "entries/66-calidad-aire-ozono-temperatura/index.html#gráfico",
+    "title": "Ozono en Nueva York frente a temperatura y viento (Burbujas)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- airquality %&gt;% filter(!is.na(Ozone), !is.na(Solar.R)) %&gt;%\n  mutate(temp_c = (Temp - 32) * 5 / 9)\np &lt;- ggplot(df, aes(temp_c, Ozone, color = Wind, size = Solar.R)) +\n  geom_point(alpha = 0.78) +\n  scale_color_viridis_c(option = \"D\", direction = -1, name = \"Viento (mph)\") +\n  scale_size_continuous(range = c(1.5, 6), name = \"Radiación\") +\n  labs(title = \"Ozono superficial frente a temperatura en Nueva York (1973)\",\n       subtitle = \"Los días más cálidos y con menos viento disparan el ozono\",\n       x = \"Temperatura máxima (°C)\", y = \"Ozono (ppb)\") +\n  theme_minimal(base_size = 10.5) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/66-calidad-aire-ozono-temperatura/index.html#fuente",
+    "href": "entries/66-calidad-aire-ozono-temperatura/index.html#fuente",
+    "title": "Ozono en Nueva York frente a temperatura y viento (Burbujas)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/66-calidad-aire-ozono-temperatura/index.html#nota-metodológica",
+    "href": "entries/66-calidad-aire-ozono-temperatura/index.html#nota-metodológica",
+    "title": "Ozono en Nueva York frente a temperatura y viento (Burbujas)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nMediciones diarias en Nueva York entre mayo y septiembre de 1973 (airquality). Temperatura convertida a °C."
+  },
+  {
+    "objectID": "entries/64-sismos-fiyi-mapa/index.html",
+    "href": "entries/64-sismos-fiyi-mapa/index.html",
+    "title": "Distribución geográfica de 1.000 sismos cerca de Fiyi (Mapa de puntos)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2)\np &lt;- ggplot(quakes, aes(long, lat, color = depth, size = mag)) +\n  geom_point(alpha = 0.55) +\n  scale_color_viridis_c(option = \"B\", direction = -1, name = \"Prof. (km)\") +\n  scale_size_continuous(range = c(0.8, 4.2), name = \"Magnitud\") +\n  coord_quickmap() +\n  labs(title = \"Sismicidad en la fosa de Tonga-Fiyi (1.000 eventos)\",\n       subtitle = \"Color según profundidad del hipocentro y tamaño según magnitud Richter\",\n       x = \"Longitud\", y = \"Latitud\") +\n  theme_minimal(base_size = 10.5) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/64-sismos-fiyi-mapa/index.html#gráfico",
+    "href": "entries/64-sismos-fiyi-mapa/index.html#gráfico",
+    "title": "Distribución geográfica de 1.000 sismos cerca de Fiyi (Mapa de puntos)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2)\np &lt;- ggplot(quakes, aes(long, lat, color = depth, size = mag)) +\n  geom_point(alpha = 0.55) +\n  scale_color_viridis_c(option = \"B\", direction = -1, name = \"Prof. (km)\") +\n  scale_size_continuous(range = c(0.8, 4.2), name = \"Magnitud\") +\n  coord_quickmap() +\n  labs(title = \"Sismicidad en la fosa de Tonga-Fiyi (1.000 eventos)\",\n       subtitle = \"Color según profundidad del hipocentro y tamaño según magnitud Richter\",\n       x = \"Longitud\", y = \"Latitud\") +\n  theme_minimal(base_size = 10.5) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/64-sismos-fiyi-mapa/index.html#fuente",
+    "href": "entries/64-sismos-fiyi-mapa/index.html#fuente",
+    "title": "Distribución geográfica de 1.000 sismos cerca de Fiyi (Mapa de puntos)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/64-sismos-fiyi-mapa/index.html#nota-metodológica",
+    "href": "entries/64-sismos-fiyi-mapa/index.html#nota-metodológica",
+    "title": "Distribución geográfica de 1.000 sismos cerca de Fiyi (Mapa de puntos)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nLocalización de 1.000 eventos sísmicos (magnitud &gt; 4.0) cerca de Fiyi desde 1964 (quakes), coloreados por profundidad en km."
+  },
+  {
+    "objectID": "entries/62-ciclos-solares-manchas/index.html",
+    "href": "entries/62-ciclos-solares-manchas/index.html",
+    "title": "Ciclos solares de 11 años: manchas solares 1749–1983 (Área temporal)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- tibble(year = floor(as.numeric(time(sunspots))), n = as.numeric(sunspots)) %&gt;%\n  group_by(year) %&gt;% summarise(media = mean(n), .groups = \"drop\")\np &lt;- ggplot(df, aes(year, media)) +\n  geom_area(fill = \"#D68910\", alpha = 0.32) +\n  geom_line(color = \"#9A5B0B\", linewidth = 0.75) +\n  labs(title = \"Actividad solar histórica: ciclos de 11 años (1749–1983)\",\n       subtitle = \"Número medio anual de manchas solares\", x = NULL, y = \"Manchas solares\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/62-ciclos-solares-manchas/index.html#gráfico",
+    "href": "entries/62-ciclos-solares-manchas/index.html#gráfico",
+    "title": "Ciclos solares de 11 años: manchas solares 1749–1983 (Área temporal)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- tibble(year = floor(as.numeric(time(sunspots))), n = as.numeric(sunspots)) %&gt;%\n  group_by(year) %&gt;% summarise(media = mean(n), .groups = \"drop\")\np &lt;- ggplot(df, aes(year, media)) +\n  geom_area(fill = \"#D68910\", alpha = 0.32) +\n  geom_line(color = \"#9A5B0B\", linewidth = 0.75) +\n  labs(title = \"Actividad solar histórica: ciclos de 11 años (1749–1983)\",\n       subtitle = \"Número medio anual de manchas solares\", x = NULL, y = \"Manchas solares\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/62-ciclos-solares-manchas/index.html#fuente",
+    "href": "entries/62-ciclos-solares-manchas/index.html#fuente",
+    "title": "Ciclos solares de 11 años: manchas solares 1749–1983 (Área temporal)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/62-ciclos-solares-manchas/index.html#nota-metodológica",
+    "href": "entries/62-ciclos-solares-manchas/index.html#nota-metodológica",
+    "title": "Ciclos solares de 11 años: manchas solares 1749–1983 (Área temporal)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nMedia anual de manchas solares mensuales registradas entre 1749 y 1983 (sunspots)."
+  },
+  {
+    "objectID": "entries/60-estacionalidad-co2-polar/index.html",
+    "href": "entries/60-estacionalidad-co2-polar/index.html",
+    "title": "Espiral estacional del CO₂ atmosférico 1959–1997 (Gráfico polar)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- tibble(year = floor(as.numeric(time(co2))), mes = cycle(co2), ppm = as.numeric(co2))\np &lt;- ggplot(df, aes(factor(mes), ppm, group = year, color = year)) +\n  geom_line(linewidth = 0.65, alpha = 0.85) +\n  coord_polar() +\n  scale_color_viridis_c(option = \"C\", name = \"Año\") +\n  labs(title = \"Espiral climática del CO₂ en Mauna Loa (1959–1997)\",\n       subtitle = \"Concentración mensual (ppm) en coordenadas polares\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 10.5) +\n  theme(plot.title = element_text(face = \"bold\", hjust = 0.5), plot.subtitle = element_text(hjust = 0.5))\np"
+  },
+  {
+    "objectID": "entries/60-estacionalidad-co2-polar/index.html#gráfico",
+    "href": "entries/60-estacionalidad-co2-polar/index.html#gráfico",
+    "title": "Espiral estacional del CO₂ atmosférico 1959–1997 (Gráfico polar)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- tibble(year = floor(as.numeric(time(co2))), mes = cycle(co2), ppm = as.numeric(co2))\np &lt;- ggplot(df, aes(factor(mes), ppm, group = year, color = year)) +\n  geom_line(linewidth = 0.65, alpha = 0.85) +\n  coord_polar() +\n  scale_color_viridis_c(option = \"C\", name = \"Año\") +\n  labs(title = \"Espiral climática del CO₂ en Mauna Loa (1959–1997)\",\n       subtitle = \"Concentración mensual (ppm) en coordenadas polares\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 10.5) +\n  theme(plot.title = element_text(face = \"bold\", hjust = 0.5), plot.subtitle = element_text(hjust = 0.5))\np"
+  },
+  {
+    "objectID": "entries/60-estacionalidad-co2-polar/index.html#fuente",
+    "href": "entries/60-estacionalidad-co2-polar/index.html#fuente",
+    "title": "Espiral estacional del CO₂ atmosférico 1959–1997 (Gráfico polar)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/60-estacionalidad-co2-polar/index.html#nota-metodológica",
+    "href": "entries/60-estacionalidad-co2-polar/index.html#nota-metodológica",
+    "title": "Espiral estacional del CO₂ atmosférico 1959–1997 (Gráfico polar)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nCada vuelta completa representa un año (meses de enero a diciembre); la espiral hacia afuera muestra el aumento acumulado de CO₂."
+  },
+  {
+    "objectID": "entries/58-telefonos-mundiales-1951-1961/index.html",
+    "href": "entries/58-telefonos-mundiales-1951-1961/index.html",
+    "title": "Expansión telefónica mundial por región 1951–1961 (Barras agrupadas)",
+    "section": "",
+    "text": "Ver código\nlibrary(dplyr); library(tidyr); library(ggplot2)\ndf &lt;- as.data.frame(WorldPhones) %&gt;% tibble::rownames_to_column(\"year\") %&gt;%\n  pivot_longer(-year, names_to = \"region\", values_to = \"miles\") %&gt;%\n  filter(year %in% c(\"1951\",\"1956\",\"1961\"), region %in% c(\"N.Amer\",\"Europe\",\"Asia\",\"S.Amer\")) %&gt;%\n  mutate(millones = miles / 1000)\np &lt;- ggplot(df, aes(region, millones, fill = year)) +\n  geom_col(position = \"dodge\", width = 0.7) +\n  scale_fill_manual(values = c(\"1951\"=\"#A9CCE3\", \"1956\"=\"#2E86C1\", \"1961\"=\"#1B4F72\"), name = \"Año\") +\n  labs(title = \"Crecimiento del parque telefónico mundial (1951–1961)\",\n       subtitle = \"Millones de líneas por gran región\", x = NULL, y = \"Millones de teléfonos\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/58-telefonos-mundiales-1951-1961/index.html#gráfico",
+    "href": "entries/58-telefonos-mundiales-1951-1961/index.html#gráfico",
+    "title": "Expansión telefónica mundial por región 1951–1961 (Barras agrupadas)",
+    "section": "",
+    "text": "Ver código\nlibrary(dplyr); library(tidyr); library(ggplot2)\ndf &lt;- as.data.frame(WorldPhones) %&gt;% tibble::rownames_to_column(\"year\") %&gt;%\n  pivot_longer(-year, names_to = \"region\", values_to = \"miles\") %&gt;%\n  filter(year %in% c(\"1951\",\"1956\",\"1961\"), region %in% c(\"N.Amer\",\"Europe\",\"Asia\",\"S.Amer\")) %&gt;%\n  mutate(millones = miles / 1000)\np &lt;- ggplot(df, aes(region, millones, fill = year)) +\n  geom_col(position = \"dodge\", width = 0.7) +\n  scale_fill_manual(values = c(\"1951\"=\"#A9CCE3\", \"1956\"=\"#2E86C1\", \"1961\"=\"#1B4F72\"), name = \"Año\") +\n  labs(title = \"Crecimiento del parque telefónico mundial (1951–1961)\",\n       subtitle = \"Millones de líneas por gran región\", x = NULL, y = \"Millones de teléfonos\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/58-telefonos-mundiales-1951-1961/index.html#fuente",
+    "href": "entries/58-telefonos-mundiales-1951-1961/index.html#fuente",
+    "title": "Expansión telefónica mundial por región 1951–1961 (Barras agrupadas)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/58-telefonos-mundiales-1951-1961/index.html#nota-metodológica",
+    "href": "entries/58-telefonos-mundiales-1951-1961/index.html#nota-metodológica",
+    "title": "Expansión telefónica mundial por región 1951–1961 (Barras agrupadas)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nNúmero de teléfonos (en millones) por región del mundo entre 1951 y 1961 (WorldPhones)."
+  },
+  {
+    "objectID": "entries/56-ahorro-nacional-demografia/index.html",
+    "href": "entries/56-ahorro-nacional-demografia/index.html",
+    "title": "Tasa de ahorro nacional frente a renta disponible en 50 países (Dispersión)",
+    "section": "",
+    "text": "Ver código\nlibrary(dplyr); library(ggplot2); library(ggrepel)\ndf &lt;- LifeCycleSavings %&gt;% tibble::rownames_to_column(\"pais\")\ndest &lt;- df %&gt;% filter(pais %in% c(\"Japan\",\"Spain\",\"United States\",\"Sweden\",\"France\",\"Italy\",\"India\",\"Chile\",\"Germany\",\"United Kingdom\"))\np &lt;- ggplot(df, aes(dpi, sr, size = pop75)) +\n  geom_smooth(method = \"lm\", se = FALSE, color = \"#B53838\", linetype = \"dashed\", linewidth = 0.7) +\n  geom_point(color = \"#1F618D\", alpha = 0.7) +\n  geom_text_repel(data = dest, aes(label = pais), size = 3, show.legend = FALSE) +\n  scale_size_continuous(name = \"% &gt;75 años\", range = c(1.8, 6.5)) +\n  labs(title = \"Ahorro agregado y renta disponible en 50 países (1960–1970)\",\n       subtitle = \"Tamaño proporcional al peso de población mayor de 75 años\",\n       x = \"Renta disponible per cápita (USD)\", y = \"Tasa de ahorro (%)\") +\n  theme_minimal(base_size = 10.5) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/56-ahorro-nacional-demografia/index.html#gráfico",
+    "href": "entries/56-ahorro-nacional-demografia/index.html#gráfico",
+    "title": "Tasa de ahorro nacional frente a renta disponible en 50 países (Dispersión)",
+    "section": "",
+    "text": "Ver código\nlibrary(dplyr); library(ggplot2); library(ggrepel)\ndf &lt;- LifeCycleSavings %&gt;% tibble::rownames_to_column(\"pais\")\ndest &lt;- df %&gt;% filter(pais %in% c(\"Japan\",\"Spain\",\"United States\",\"Sweden\",\"France\",\"Italy\",\"India\",\"Chile\",\"Germany\",\"United Kingdom\"))\np &lt;- ggplot(df, aes(dpi, sr, size = pop75)) +\n  geom_smooth(method = \"lm\", se = FALSE, color = \"#B53838\", linetype = \"dashed\", linewidth = 0.7) +\n  geom_point(color = \"#1F618D\", alpha = 0.7) +\n  geom_text_repel(data = dest, aes(label = pais), size = 3, show.legend = FALSE) +\n  scale_size_continuous(name = \"% &gt;75 años\", range = c(1.8, 6.5)) +\n  labs(title = \"Ahorro agregado y renta disponible en 50 países (1960–1970)\",\n       subtitle = \"Tamaño proporcional al peso de población mayor de 75 años\",\n       x = \"Renta disponible per cápita (USD)\", y = \"Tasa de ahorro (%)\") +\n  theme_minimal(base_size = 10.5) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/56-ahorro-nacional-demografia/index.html#fuente",
+    "href": "entries/56-ahorro-nacional-demografia/index.html#fuente",
+    "title": "Tasa de ahorro nacional frente a renta disponible en 50 países (Dispersión)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/56-ahorro-nacional-demografia/index.html#nota-metodológica",
+    "href": "entries/56-ahorro-nacional-demografia/index.html#nota-metodológica",
+    "title": "Tasa de ahorro nacional frente a renta disponible en 50 países (Dispersión)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nHipótesis del ciclo vital (Modigliani): ahorro personal agregado (% renta disponible) frente a renta real per cápita en 50 países (LifeCycleSavings, 1960–1970)."
+  },
+  {
+    "objectID": "entries/54-precios-vivienda-ciudades-texas/index.html",
+    "href": "entries/54-precios-vivienda-ciudades-texas/index.html",
+    "title": "Precio mediano de la vivienda en 6 ciudades de Texas (Pequeños múltiplos)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr); library(scales)\nsel &lt;- c(\"Austin\",\"Dallas\",\"Houston\",\"San Antonio\",\"Fort Worth\",\"El Paso\")\ndf &lt;- txhousing %&gt;% filter(city %in% sel, !is.na(median))\np &lt;- ggplot(df, aes(date, median)) +\n  geom_area(fill = \"#2E86C1\", alpha = 0.2) +\n  geom_line(color = \"#1B4F72\", linewidth = 0.8) +\n  facet_wrap(~city, ncol = 3) +\n  scale_y_continuous(labels = label_dollar(scale = 1e-3, suffix = \"k\")) +\n  labs(title = \"Precio mediano de la vivienda en Texas (2000–2015)\",\n       subtitle = \"Miles de dólares por operación\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 10) +\n  theme(strip.text = element_text(face = \"bold\"), panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\", size = 12))\np"
+  },
+  {
+    "objectID": "entries/54-precios-vivienda-ciudades-texas/index.html#gráfico",
+    "href": "entries/54-precios-vivienda-ciudades-texas/index.html#gráfico",
+    "title": "Precio mediano de la vivienda en 6 ciudades de Texas (Pequeños múltiplos)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr); library(scales)\nsel &lt;- c(\"Austin\",\"Dallas\",\"Houston\",\"San Antonio\",\"Fort Worth\",\"El Paso\")\ndf &lt;- txhousing %&gt;% filter(city %in% sel, !is.na(median))\np &lt;- ggplot(df, aes(date, median)) +\n  geom_area(fill = \"#2E86C1\", alpha = 0.2) +\n  geom_line(color = \"#1B4F72\", linewidth = 0.8) +\n  facet_wrap(~city, ncol = 3) +\n  scale_y_continuous(labels = label_dollar(scale = 1e-3, suffix = \"k\")) +\n  labs(title = \"Precio mediano de la vivienda en Texas (2000–2015)\",\n       subtitle = \"Miles de dólares por operación\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 10) +\n  theme(strip.text = element_text(face = \"bold\"), panel.grid.minor = element_blank(),\n        plot.title = element_text(face = \"bold\", size = 12))\np"
+  },
+  {
+    "objectID": "entries/54-precios-vivienda-ciudades-texas/index.html#fuente",
+    "href": "entries/54-precios-vivienda-ciudades-texas/index.html#fuente",
+    "title": "Precio mediano de la vivienda en 6 ciudades de Texas (Pequeños múltiplos)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete ggplot2 de R."
+  },
+  {
+    "objectID": "entries/54-precios-vivienda-ciudades-texas/index.html#nota-metodológica",
+    "href": "entries/54-precios-vivienda-ciudades-texas/index.html#nota-metodológica",
+    "title": "Precio mediano de la vivienda en 6 ciudades de Texas (Pequeños múltiplos)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nEvolución mensual del precio mediano de compraventa en USD (2000–2015) en seis áreas metropolitanas de Texas."
+  },
+  {
+    "objectID": "entries/52-rentabilidades-diarias-bolsas/index.html",
+    "href": "entries/52-rentabilidades-diarias-bolsas/index.html",
+    "title": "Distribución de rentabilidades diarias bursátiles en Europa (Histograma)",
+    "section": "",
+    "text": "Ver código\nlibrary(dplyr); library(tidyr); library(ggplot2)\nm &lt;- as.data.frame(EuStockMarkets) %&gt;%\n  mutate(across(everything(), ~ 100 * (.x / lag(.x) - 1))) %&gt;%\n  slice(-1) %&gt;% pivot_longer(everything(), names_to = \"indice\", values_to = \"ret\") %&gt;%\n  filter(abs(ret) &lt;= 5)\np &lt;- ggplot(m, aes(ret, fill = indice)) +\n  geom_histogram(aes(y = after_stat(density)), bins = 45, alpha = 0.5, color = \"white\") +\n  geom_density(color = \"grey20\", linewidth = 0.6) +\n  facet_wrap(~indice, ncol = 2) +\n  scale_fill_brewer(palette = \"Set2\") +\n  labs(title = \"Rentabilidades diarias de las bolsas europeas (1991–1998)\",\n       subtitle = \"Histograma y densidad (acotado a ±5 %)\", x = \"Variación diaria (%)\", y = \"Densidad\") +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"none\", strip.text = element_text(face = \"bold\"),\n        panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/52-rentabilidades-diarias-bolsas/index.html#gráfico",
+    "href": "entries/52-rentabilidades-diarias-bolsas/index.html#gráfico",
+    "title": "Distribución de rentabilidades diarias bursátiles en Europa (Histograma)",
+    "section": "",
+    "text": "Ver código\nlibrary(dplyr); library(tidyr); library(ggplot2)\nm &lt;- as.data.frame(EuStockMarkets) %&gt;%\n  mutate(across(everything(), ~ 100 * (.x / lag(.x) - 1))) %&gt;%\n  slice(-1) %&gt;% pivot_longer(everything(), names_to = \"indice\", values_to = \"ret\") %&gt;%\n  filter(abs(ret) &lt;= 5)\np &lt;- ggplot(m, aes(ret, fill = indice)) +\n  geom_histogram(aes(y = after_stat(density)), bins = 45, alpha = 0.5, color = \"white\") +\n  geom_density(color = \"grey20\", linewidth = 0.6) +\n  facet_wrap(~indice, ncol = 2) +\n  scale_fill_brewer(palette = \"Set2\") +\n  labs(title = \"Rentabilidades diarias de las bolsas europeas (1991–1998)\",\n       subtitle = \"Histograma y densidad (acotado a ±5 %)\", x = \"Variación diaria (%)\", y = \"Densidad\") +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"none\", strip.text = element_text(face = \"bold\"),\n        panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/52-rentabilidades-diarias-bolsas/index.html#fuente",
+    "href": "entries/52-rentabilidades-diarias-bolsas/index.html#fuente",
+    "title": "Distribución de rentabilidades diarias bursátiles en Europa (Histograma)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/52-rentabilidades-diarias-bolsas/index.html#nota-metodológica",
+    "href": "entries/52-rentabilidades-diarias-bolsas/index.html#nota-metodológica",
+    "title": "Distribución de rentabilidades diarias bursátiles en Europa (Histograma)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nVariación porcentual diaria de cierre a cierre en DAX, SMI, CAC y FTSE (1991–1998), mostrando colas pesadas."
+  },
+  {
+    "objectID": "entries/50-ahorro-vs-duracion-desempleo/index.html",
+    "href": "entries/50-ahorro-vs-duracion-desempleo/index.html",
+    "title": "Tasa de ahorro personal y duración del desempleo en EE. UU. (Facetas)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr); library(tidyr)\ndf &lt;- economics %&gt;% select(date, `Tasa de ahorro personal (%)` = psavert, `Duración mediana del desempleo (semanas)` = uempmed) %&gt;%\n  pivot_longer(-date, names_to = \"ind\", values_to = \"val\")\np &lt;- ggplot(df, aes(date, val, fill = ind)) +\n  geom_area(alpha = 0.3, color = \"#1F4E79\", linewidth = 0.7) +\n  facet_wrap(~ind, ncol = 1, scales = \"free_y\") +\n  scale_fill_manual(values = c(\"#2E86C1\", \"#C0392B\")) +\n  labs(title = \"Ahorro de los hogares y duración del desempleo (1967–2015)\",\n       subtitle = \"Series mensuales de Estados Unidos\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"none\", strip.text = element_text(face = \"bold\"),\n        panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/50-ahorro-vs-duracion-desempleo/index.html#gráfico",
+    "href": "entries/50-ahorro-vs-duracion-desempleo/index.html#gráfico",
+    "title": "Tasa de ahorro personal y duración del desempleo en EE. UU. (Facetas)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr); library(tidyr)\ndf &lt;- economics %&gt;% select(date, `Tasa de ahorro personal (%)` = psavert, `Duración mediana del desempleo (semanas)` = uempmed) %&gt;%\n  pivot_longer(-date, names_to = \"ind\", values_to = \"val\")\np &lt;- ggplot(df, aes(date, val, fill = ind)) +\n  geom_area(alpha = 0.3, color = \"#1F4E79\", linewidth = 0.7) +\n  facet_wrap(~ind, ncol = 1, scales = \"free_y\") +\n  scale_fill_manual(values = c(\"#2E86C1\", \"#C0392B\")) +\n  labs(title = \"Ahorro de los hogares y duración del desempleo (1967–2015)\",\n       subtitle = \"Series mensuales de Estados Unidos\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 10.5) +\n  theme(legend.position = \"none\", strip.text = element_text(face = \"bold\"),\n        panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/50-ahorro-vs-duracion-desempleo/index.html#fuente",
+    "href": "entries/50-ahorro-vs-duracion-desempleo/index.html#fuente",
+    "title": "Tasa de ahorro personal y duración del desempleo en EE. UU. (Facetas)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete ggplot2 de R."
+  },
+  {
+    "objectID": "entries/50-ahorro-vs-duracion-desempleo/index.html#nota-metodológica",
+    "href": "entries/50-ahorro-vs-duracion-desempleo/index.html#nota-metodológica",
+    "title": "Tasa de ahorro personal y duración del desempleo en EE. UU. (Facetas)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nDos indicadores macroeconómicos mensuales de ggplot2::economics presentados en paneles alineados temporalmente."
+  },
+  {
+    "objectID": "entries/48-bump-pib-europa/index.html",
+    "href": "entries/48-bump-pib-europa/index.html",
+    "title": "Ranking de PIB per cápita en 8 países europeos 1952–2007 (Bump Chart)",
+    "section": "",
+    "text": "Ver código\nlibrary(gapminder); library(dplyr); library(ggplot2)\nsel &lt;- c(\"Norway\",\"Switzerland\",\"Ireland\",\"Netherlands\",\"Germany\",\"France\",\"United Kingdom\",\"Spain\")\ndf &lt;- gapminder %&gt;% filter(country %in% sel, year %in% c(1952, 1967, 1982, 1997, 2007)) %&gt;%\n  group_by(year) %&gt;% mutate(rk = min_rank(desc(gdpPercap))) %&gt;% ungroup()\np &lt;- ggplot(df, aes(factor(year), rk, group = country, color = country == \"Spain\")) +\n  geom_line(linewidth = 1.2) + geom_point(size = 3) +\n  geom_text(data = filter(df, year == 2007), aes(label = paste0(\" \", country)), hjust = 0, size = 3.2) +\n  scale_y_reverse(breaks = 1:8) +\n  scale_x_discrete(expand = expansion(mult = c(0.05, 0.25))) +\n  scale_color_manual(values = c(\"FALSE\" = \"#5D6D7E\", \"TRUE\" = \"#C0392B\")) +\n  labs(title = \"Ranking de PIB per cápita en Europa (1952–2007)\",\n       subtitle = \"España destacada en rojo\", x = NULL, y = \"Posición\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/48-bump-pib-europa/index.html#gráfico",
+    "href": "entries/48-bump-pib-europa/index.html#gráfico",
+    "title": "Ranking de PIB per cápita en 8 países europeos 1952–2007 (Bump Chart)",
+    "section": "",
+    "text": "Ver código\nlibrary(gapminder); library(dplyr); library(ggplot2)\nsel &lt;- c(\"Norway\",\"Switzerland\",\"Ireland\",\"Netherlands\",\"Germany\",\"France\",\"United Kingdom\",\"Spain\")\ndf &lt;- gapminder %&gt;% filter(country %in% sel, year %in% c(1952, 1967, 1982, 1997, 2007)) %&gt;%\n  group_by(year) %&gt;% mutate(rk = min_rank(desc(gdpPercap))) %&gt;% ungroup()\np &lt;- ggplot(df, aes(factor(year), rk, group = country, color = country == \"Spain\")) +\n  geom_line(linewidth = 1.2) + geom_point(size = 3) +\n  geom_text(data = filter(df, year == 2007), aes(label = paste0(\" \", country)), hjust = 0, size = 3.2) +\n  scale_y_reverse(breaks = 1:8) +\n  scale_x_discrete(expand = expansion(mult = c(0.05, 0.25))) +\n  scale_color_manual(values = c(\"FALSE\" = \"#5D6D7E\", \"TRUE\" = \"#C0392B\")) +\n  labs(title = \"Ranking de PIB per cápita en Europa (1952–2007)\",\n       subtitle = \"España destacada en rojo\", x = NULL, y = \"Posición\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/48-bump-pib-europa/index.html#fuente",
+    "href": "entries/48-bump-pib-europa/index.html#fuente",
+    "title": "Ranking de PIB per cápita en 8 países europeos 1952–2007 (Bump Chart)",
+    "section": "Fuente",
+    "text": "Fuente\nGapminder Foundation (paquete gapminder en R, 1952–2007)."
+  },
+  {
+    "objectID": "entries/48-bump-pib-europa/index.html#nota-metodológica",
+    "href": "entries/48-bump-pib-europa/index.html#nota-metodológica",
+    "title": "Ranking de PIB per cápita en 8 países europeos 1952–2007 (Bump Chart)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nEvolución de la posición relativa en PIB per cápita entre ocho economías europeas seleccionadas."
+  },
+  {
+    "objectID": "entries/46-mapa-esperanza-vida-2007/index.html",
+    "href": "entries/46-mapa-esperanza-vida-2007/index.html",
+    "title": "Mapa mundial de la esperanza de vida en 2007 (Coropletas)",
+    "section": "",
+    "text": "Ver código\nlibrary(gapminder); library(dplyr); library(ggplot2); library(maps)\ndf &lt;- gapminder %&gt;% filter(year == 2007) %&gt;%\n  mutate(region = recode(as.character(country),\n    \"United States\"=\"USA\", \"United Kingdom\"=\"UK\", \"Korea, Rep.\"=\"South Korea\",\n    \"Congo, Dem. Rep.\"=\"Democratic Republic of the Congo\", \"Congo, Rep.\"=\"Republic of Congo\",\n    \"Cote d'Ivoire\"=\"Ivory Coast\", \"Slovak Republic\"=\"Slovakia\", \"Czech Republic\"=\"Czech Republic\"))\nmundo &lt;- map_data(\"world\") %&gt;% filter(region != \"Antarctica\") %&gt;%\n  left_join(df %&gt;% select(region, lifeExp), by = \"region\")\np &lt;- ggplot(mundo, aes(long, lat, group = group, fill = lifeExp)) +\n  geom_polygon(color = \"white\", linewidth = 0.12) +\n  coord_quickmap(ylim = c(-55, 80)) +\n  scale_fill_viridis_c(option = \"C\", na.value = \"grey90\", name = \"Años\") +\n  labs(title = \"Esperanza de vida al nacer por país (2007)\", subtitle = \"Fuente: Gapminder · Gris: sin dato\") +\n  theme_void(base_size = 10.5) +\n  theme(legend.position = \"bottom\", legend.key.width = unit(1.6, \"cm\"),\n        plot.title = element_text(face = \"bold\", margin = margin(b = 4)),\n        plot.subtitle = element_text(margin = margin(b = 8)))\np"
+  },
+  {
+    "objectID": "entries/46-mapa-esperanza-vida-2007/index.html#gráfico",
+    "href": "entries/46-mapa-esperanza-vida-2007/index.html#gráfico",
+    "title": "Mapa mundial de la esperanza de vida en 2007 (Coropletas)",
+    "section": "",
+    "text": "Ver código\nlibrary(gapminder); library(dplyr); library(ggplot2); library(maps)\ndf &lt;- gapminder %&gt;% filter(year == 2007) %&gt;%\n  mutate(region = recode(as.character(country),\n    \"United States\"=\"USA\", \"United Kingdom\"=\"UK\", \"Korea, Rep.\"=\"South Korea\",\n    \"Congo, Dem. Rep.\"=\"Democratic Republic of the Congo\", \"Congo, Rep.\"=\"Republic of Congo\",\n    \"Cote d'Ivoire\"=\"Ivory Coast\", \"Slovak Republic\"=\"Slovakia\", \"Czech Republic\"=\"Czech Republic\"))\nmundo &lt;- map_data(\"world\") %&gt;% filter(region != \"Antarctica\") %&gt;%\n  left_join(df %&gt;% select(region, lifeExp), by = \"region\")\np &lt;- ggplot(mundo, aes(long, lat, group = group, fill = lifeExp)) +\n  geom_polygon(color = \"white\", linewidth = 0.12) +\n  coord_quickmap(ylim = c(-55, 80)) +\n  scale_fill_viridis_c(option = \"C\", na.value = \"grey90\", name = \"Años\") +\n  labs(title = \"Esperanza de vida al nacer por país (2007)\", subtitle = \"Fuente: Gapminder · Gris: sin dato\") +\n  theme_void(base_size = 10.5) +\n  theme(legend.position = \"bottom\", legend.key.width = unit(1.6, \"cm\"),\n        plot.title = element_text(face = \"bold\", margin = margin(b = 4)),\n        plot.subtitle = element_text(margin = margin(b = 8)))\np"
+  },
+  {
+    "objectID": "entries/46-mapa-esperanza-vida-2007/index.html#fuente",
+    "href": "entries/46-mapa-esperanza-vida-2007/index.html#fuente",
+    "title": "Mapa mundial de la esperanza de vida en 2007 (Coropletas)",
+    "section": "Fuente",
+    "text": "Fuente\nGapminder Foundation (paquete gapminder en R, 1952–2007)."
+  },
+  {
+    "objectID": "entries/46-mapa-esperanza-vida-2007/index.html#nota-metodológica",
+    "href": "entries/46-mapa-esperanza-vida-2007/index.html#nota-metodológica",
+    "title": "Mapa mundial de la esperanza de vida en 2007 (Coropletas)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nCartografía mundial cruzada con los datos de esperanza de vida de Gapminder para el año 2007."
+  },
+  {
+    "objectID": "entries/44-mayores-avances-longevidad-lollipop/index.html",
+    "href": "entries/44-mayores-avances-longevidad-lollipop/index.html",
+    "title": "Países que más ganaron en esperanza de vida 1952–2007 (Lollipop)",
+    "section": "",
+    "text": "Ver código\nlibrary(gapminder); library(dplyr); library(tidyr); library(ggplot2); library(forcats)\ndf &lt;- gapminder %&gt;% filter(year %in% c(1952, 2007)) %&gt;% select(country, year, lifeExp) %&gt;%\n  pivot_wider(names_from = year, values_from = lifeExp, names_prefix = \"y\") %&gt;%\n  mutate(gan = y2007 - y1952) %&gt;% slice_max(gan, n = 15) %&gt;%\n  mutate(country = fct_reorder(country, gan))\np &lt;- ggplot(df, aes(gan, country)) +\n  geom_segment(aes(x = 0, xend = gan, yend = country), color = \"grey75\", linewidth = 0.9) +\n  geom_point(color = \"#1E8449\", size = 3.4) +\n  geom_text(aes(label = sprintf(\"+%.1f años\", gan)), hjust = -0.18, size = 3) +\n  scale_x_continuous(expand = expansion(mult = c(0, 0.2))) +\n  labs(title = \"Mayores ganancias en esperanza de vida (1952–2007)\",\n       subtitle = \"Incremento absoluto en años de vida al nacer\", x = \"Años ganados\", y = NULL) +\n  theme_minimal(base_size = 10.5) +\n  theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/44-mayores-avances-longevidad-lollipop/index.html#gráfico",
+    "href": "entries/44-mayores-avances-longevidad-lollipop/index.html#gráfico",
+    "title": "Países que más ganaron en esperanza de vida 1952–2007 (Lollipop)",
+    "section": "",
+    "text": "Ver código\nlibrary(gapminder); library(dplyr); library(tidyr); library(ggplot2); library(forcats)\ndf &lt;- gapminder %&gt;% filter(year %in% c(1952, 2007)) %&gt;% select(country, year, lifeExp) %&gt;%\n  pivot_wider(names_from = year, values_from = lifeExp, names_prefix = \"y\") %&gt;%\n  mutate(gan = y2007 - y1952) %&gt;% slice_max(gan, n = 15) %&gt;%\n  mutate(country = fct_reorder(country, gan))\np &lt;- ggplot(df, aes(gan, country)) +\n  geom_segment(aes(x = 0, xend = gan, yend = country), color = \"grey75\", linewidth = 0.9) +\n  geom_point(color = \"#1E8449\", size = 3.4) +\n  geom_text(aes(label = sprintf(\"+%.1f años\", gan)), hjust = -0.18, size = 3) +\n  scale_x_continuous(expand = expansion(mult = c(0, 0.2))) +\n  labs(title = \"Mayores ganancias en esperanza de vida (1952–2007)\",\n       subtitle = \"Incremento absoluto en años de vida al nacer\", x = \"Años ganados\", y = NULL) +\n  theme_minimal(base_size = 10.5) +\n  theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/44-mayores-avances-longevidad-lollipop/index.html#fuente",
+    "href": "entries/44-mayores-avances-longevidad-lollipop/index.html#fuente",
+    "title": "Países que más ganaron en esperanza de vida 1952–2007 (Lollipop)",
+    "section": "Fuente",
+    "text": "Fuente\nGapminder Foundation (paquete gapminder en R, 1952–2007)."
+  },
+  {
+    "objectID": "entries/44-mayores-avances-longevidad-lollipop/index.html#nota-metodológica",
+    "href": "entries/44-mayores-avances-longevidad-lollipop/index.html#nota-metodológica",
+    "title": "Países que más ganaron en esperanza de vida 1952–2007 (Lollipop)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nTop 15 países con mayor incremento absoluto en años de esperanza de vida al nacer entre 1952 y 2007."
+  },
+  {
+    "objectID": "entries/42-distribucion-longevidad-ridgeline/index.html",
+    "href": "entries/42-distribucion-longevidad-ridgeline/index.html",
+    "title": "Convergencia mundial en esperanza de vida 1952–2007 (Ridgeline)",
+    "section": "",
+    "text": "Ver código\nlibrary(gapminder); library(dplyr); library(ggplot2); library(ggridges)\ndf &lt;- gapminder %&gt;% filter(year %in% c(1952, 1962, 1972, 1982, 1992, 2002, 2007))\np &lt;- ggplot(df, aes(lifeExp, factor(year), fill = after_stat(x))) +\n  geom_density_ridges_gradient(scale = 2, color = \"white\", linewidth = 0.4) +\n  scale_fill_viridis_c(option = \"D\") +\n  labs(title = \"Distribución mundial de la esperanza de vida (1952–2007)\",\n       subtitle = \"Desplazamiento progresivo hacia edades más altas\", x = \"Esperanza de vida (años)\", y = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/42-distribucion-longevidad-ridgeline/index.html#gráfico",
+    "href": "entries/42-distribucion-longevidad-ridgeline/index.html#gráfico",
+    "title": "Convergencia mundial en esperanza de vida 1952–2007 (Ridgeline)",
+    "section": "",
+    "text": "Ver código\nlibrary(gapminder); library(dplyr); library(ggplot2); library(ggridges)\ndf &lt;- gapminder %&gt;% filter(year %in% c(1952, 1962, 1972, 1982, 1992, 2002, 2007))\np &lt;- ggplot(df, aes(lifeExp, factor(year), fill = after_stat(x))) +\n  geom_density_ridges_gradient(scale = 2, color = \"white\", linewidth = 0.4) +\n  scale_fill_viridis_c(option = \"D\") +\n  labs(title = \"Distribución mundial de la esperanza de vida (1952–2007)\",\n       subtitle = \"Desplazamiento progresivo hacia edades más altas\", x = \"Esperanza de vida (años)\", y = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/42-distribucion-longevidad-ridgeline/index.html#fuente",
+    "href": "entries/42-distribucion-longevidad-ridgeline/index.html#fuente",
+    "title": "Convergencia mundial en esperanza de vida 1952–2007 (Ridgeline)",
+    "section": "Fuente",
+    "text": "Fuente\nGapminder Foundation (paquete gapminder en R, 1952–2007)."
+  },
+  {
+    "objectID": "entries/42-distribucion-longevidad-ridgeline/index.html#nota-metodológica",
+    "href": "entries/42-distribucion-longevidad-ridgeline/index.html#nota-metodológica",
+    "title": "Convergencia mundial en esperanza de vida 1952–2007 (Ridgeline)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nDistribución entre los 142 países de Gapminder cada década entre 1952 y 2007."
+  },
+  {
+    "objectID": "entries/40-salto-esperanza-vida-continentes/index.html",
+    "href": "entries/40-salto-esperanza-vida-continentes/index.html",
+    "title": "Ganancia en esperanza de vida por continente: 1952 vs. 2007 (Mancuernas)",
+    "section": "",
+    "text": "Ver código\nlibrary(gapminder); library(dplyr); library(tidyr); library(ggplot2); library(forcats)\ndf &lt;- gapminder %&gt;% filter(year %in% c(1952, 2007)) %&gt;%\n  group_by(continent, year) %&gt;% summarise(le = weighted.mean(lifeExp, pop), .groups = \"drop\") %&gt;%\n  pivot_wider(names_from = year, values_from = le, names_prefix = \"y\") %&gt;%\n  mutate(continent = fct_reorder(continent, y2007))\np &lt;- ggplot(df) +\n  geom_segment(aes(x = y1952, xend = y2007, y = continent, yend = continent), color = \"grey70\", linewidth = 2) +\n  geom_point(aes(y1952, continent, color = \"1952\"), size = 4) +\n  geom_point(aes(y2007, continent, color = \"2007\"), size = 4.4) +\n  geom_text(aes(x = y2007 + 1.4, y = continent, label = sprintf(\"+%.1f años\", y2007 - y1952)), hjust = 0, size = 3.2) +\n  scale_color_manual(values = c(\"1952\" = \"#95A5A6\", \"2007\" = \"#1F618D\"), name = NULL) +\n  scale_x_continuous(limits = c(35, 90)) +\n  labs(title = \"Salto en esperanza de vida por continente (1952–2007)\",\n       subtitle = \"Media ponderada por población\", x = \"Años de esperanza de vida\", y = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/40-salto-esperanza-vida-continentes/index.html#gráfico",
+    "href": "entries/40-salto-esperanza-vida-continentes/index.html#gráfico",
+    "title": "Ganancia en esperanza de vida por continente: 1952 vs. 2007 (Mancuernas)",
+    "section": "",
+    "text": "Ver código\nlibrary(gapminder); library(dplyr); library(tidyr); library(ggplot2); library(forcats)\ndf &lt;- gapminder %&gt;% filter(year %in% c(1952, 2007)) %&gt;%\n  group_by(continent, year) %&gt;% summarise(le = weighted.mean(lifeExp, pop), .groups = \"drop\") %&gt;%\n  pivot_wider(names_from = year, values_from = le, names_prefix = \"y\") %&gt;%\n  mutate(continent = fct_reorder(continent, y2007))\np &lt;- ggplot(df) +\n  geom_segment(aes(x = y1952, xend = y2007, y = continent, yend = continent), color = \"grey70\", linewidth = 2) +\n  geom_point(aes(y1952, continent, color = \"1952\"), size = 4) +\n  geom_point(aes(y2007, continent, color = \"2007\"), size = 4.4) +\n  geom_text(aes(x = y2007 + 1.4, y = continent, label = sprintf(\"+%.1f años\", y2007 - y1952)), hjust = 0, size = 3.2) +\n  scale_color_manual(values = c(\"1952\" = \"#95A5A6\", \"2007\" = \"#1F618D\"), name = NULL) +\n  scale_x_continuous(limits = c(35, 90)) +\n  labs(title = \"Salto en esperanza de vida por continente (1952–2007)\",\n       subtitle = \"Media ponderada por población\", x = \"Años de esperanza de vida\", y = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/40-salto-esperanza-vida-continentes/index.html#fuente",
+    "href": "entries/40-salto-esperanza-vida-continentes/index.html#fuente",
+    "title": "Ganancia en esperanza de vida por continente: 1952 vs. 2007 (Mancuernas)",
+    "section": "Fuente",
+    "text": "Fuente\nGapminder Foundation (paquete gapminder en R, 1952–2007)."
+  },
+  {
+    "objectID": "entries/40-salto-esperanza-vida-continentes/index.html#nota-metodológica",
+    "href": "entries/40-salto-esperanza-vida-continentes/index.html#nota-metodológica",
+    "title": "Ganancia en esperanza de vida por continente: 1952 vs. 2007 (Mancuernas)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nMedia ponderada por población de la esperanza de vida al nacer en cada continente en 1952 y 2007."
+  },
+  {
     "objectID": "entries/38-correlacion-indicadores-29n/index.html",
     "href": "entries/38-correlacion-indicadores-29n/index.html",
     "title": "Correlación provincial entre participación y voto a partidos (Matriz · 29-N)",
@@ -532,11 +1232,18 @@
     "text": "Nota metodológica\nLos flujos representan transferencias de armas mayores expresadas en millones de TIV (Trend Indicator Values), unidad propia de SIPRI que mide el valor de transferencia según capacidad militar del sistema, no precio de mercado. Se incluyen únicamente los flujos que superan el 20% de las importaciones totales de cada receptor en el periodo 2014-2025."
   },
   {
+    "objectID": "fuentes.html",
+    "href": "fuentes.html",
+    "title": "Fuentes de datos",
+    "section": "",
+    "text": "Todas las visualizaciones de esta galería son reproducibles y emplean conjuntos de datos públicos o integrados en paquetes estándar de R:\n\n\n\nConjunto de datos\nCobertura y variables\nOrigen\n\n\n\n\nSIPRI Military Expenditure\nGasto militar (1949–2025): % PIB, USD constantes, per cápita, % gasto público y totales regionales\nsipri.org/databases/milex\n\n\nSIPRI Arms Transfers\nFlujos bilaterales de transferencias de armas mayores (2014–2025, millones TIV)\nsipri.org/databases/armstransfers\n\n\nElecciones Generales 29-N 2026\nVotos, escaños, participación, blanco y nulo por provincia y CC. AA. (Congreso)\nMinisterio del Interior (vía generales29n.com)\n\n\nGapminder\nEsperanza de vida, PIB per cápita y población en 142 países (1952–2007)\nPaquete gapminder (Gapminder Foundation)\n\n\nPalmer Penguins\nBiometría de 344 pingüinos de tres especies en el archipiélago Palmer (Antártida)\nPaquete palmerpenguins (Gorman et al.)\n\n\nMauna Loa CO₂ / Clima y Ciencia\nConcentración atmosférica de CO₂ (1959–1997), manchas solares, sismos de Fiyi, topografía volcánica, calidad del aire en Nueva York y caudal del Nilo\nPaquete base datasets (NOAA, USGS, etc.)\n\n\nEconomía y Finanzas\nMacroeconomía EE. UU. (economics), mercado inmobiliario de Texas (txhousing), índices bursátiles europeos (EuStockMarkets), ahorro por país (LifeCycleSavings) y mercado de diamantes (diamonds)\nggplot2 y datasets\n\n\nSociedad, Demografía y Salud\nIndicadores demográficos suizos (swiss), criminalidad por estado (USArrests), seguridad vial en Reino Unido (Seatbelts), supervivencia en cáncer (survival::lung), admisiones Berkeley (UCBAdmissions), Titanic y medio oeste EE. UU. (midwest)\ndatasets, ggplot2, MASS y survival"
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Galería de visualización de datos",
     "section": "",
-    "text": "Colección de 38 visualizaciones distintas en R (ggplot2, circlize, ggridges, treemapify, ggalluvial, maps, hexbin) sobre gasto militar internacional (SIPRI), flujos de armamento y elecciones generales en España (29-N 2026). Cada entrada incluye su código reproducible y nota metodológica.\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nGasto en defensa de los países de la OTAN\n\n\n\nDefensa\n\nOTAN\n\nHeatmap\n\n\n\n\n\n\n\n\n\n\n\n\n\nFlujos globales de exportación de armas\n\n\n\nArmas\n\nFlujos\n\nChord Diagram\n\n\n\n\n\n\n\n\n\n\n\n\n\nEvolución del gasto militar mundial por regiones (Área apilada)\n\n\n\nDefensa\n\nSeries temporales\n\nÁrea apilada\n\n\n\n\n\n\n\n\n\n\n\n\n\nLas 15 potencias con mayor gasto militar en 2024 (Barras horizontales)\n\n\n\nDefensa\n\nRanking\n\nBarras\n\n\n\n\n\n\n\n\n\n\n\n\n\nSalto del esfuerzo de defensa en la OTAN: 2014 vs. 2024 (Mancuernas)\n\n\n\nDefensa\n\nOTAN\n\nMancuernas\n\n\n\n\n\n\n\n\n\n\n\n\n\nTop 20 en gasto militar per cápita en 2024 (Lollipop)\n\n\n\nDefensa\n\nRanking\n\nLollipop\n\n\n\n\n\n\n\n\n\n\n\n\n\nTrayectoria del gasto militar de las grandes potencias (Líneas)\n\n\n\nDefensa\n\nSeries temporales\n\nLíneas\n\n\n\n\n\n\n\n\n\n\n\n\n\nDistribución global del gasto en defensa por década (Ridgeline)\n\n\n\nDefensa\n\nDistribución\n\nRidgeline\n\n\n\n\n\n\n\n\n\n\n\n\n\nEsfuerzo militar sobre PIB vs. gasto público en 2024 (Dispersión)\n\n\n\nDefensa\n\nRelaciones\n\nDispersión\n\n\n\n\n\n\n\n\n\n\n\n\n\nTres dimensiones del gasto militar: PIB, per cápita y volumen (Burbujas)\n\n\n\nDefensa\n\nRelaciones\n\nBurbujas\n\n\n\n\n\n\n\n\n\n\n\n\n\nMapa mundial del gasto en defensa sobre el PIB (Mapa coroplético)\n\n\n\nDefensa\n\nMapas\n\nCoropletas\n\n\n\n\n\n\n\n\n\n\n\n\n\nCuota de cada potencia en el gasto militar global (Treemap)\n\n\n\nDefensa\n\nComposición\n\nTreemap\n\n\n\n\n\n\n\n\n\n\n\n\n\nCambio de esfuerzo militar en aliados europeos (Slopegraph)\n\n\n\nDefensa\n\nOTAN\n\nSlopegraph\n\n\n\n\n\n\n\n\n\n\n\n\n\nVariación real del gasto militar en Europa 2014–2024 (Barras divergentes)\n\n\n\nDefensa\n\nEuropa\n\nBarras divergentes\n\n\n\n\n\n\n\n\n\n\n\n\n\nDispersión del esfuerzo militar por bloque geográfico (Violín + Boxplot)\n\n\n\nDefensa\n\nDistribución\n\nViolín\n\n\n\n\n\n\n\n\n\n\n\n\n\nPrincipales exportadores de armas mayores 2014–2025 (Cleveland Dot Plot)\n\n\n\nArmas\n\nRanking\n\nDot Plot\n\n\n\n\n\n\n\n\n\n\n\n\n\nCorredores de exportación e importación de armas (Aluvial / Sankey)\n\n\n\nArmas\n\nFlujos\n\nAluvial\n\n\n\n\n\n\n\n\n\n\n\n\n\nDependencia armamentística por proveedor y receptor (Matriz de puntos)\n\n\n\nArmas\n\nMatrices\n\nDependencia\n\n\n\n\n\n\n\n\n\n\n\n\n\nDiversificación vs. monopolio de proveedores de armas (Apiladas 100 %)\n\n\n\nArmas\n\nComposición\n\nBarras apiladas\n\n\n\n\n\n\n\n\n\n\n\n\n\nEvolución del gasto en defensa en 12 países europeos (Pequeños múltiplos)\n\n\n\nDefensa\n\nEuropa\n\nPequeños múltiplos\n\n\n\n\n\n\n\n\n\n\n\n\n\nGasto militar de EE. UU. desde 1949: Guerra Fría y ciclos (Escalonado)\n\n\n\nDefensa\n\nHistoria\n\nEscalonado\n\n\n\n\n\n\n\n\n\n\n\n\n\nPeso relativo de cada región en el gasto militar global (Área 100 %)\n\n\n\nDefensa\n\nSeries temporales\n\nComposición\n\n\n\n\n\n\n\n\n\n\n\n\n\nDesplazamiento de la distribución OTAN: 2014 vs. 2024 (Densidad)\n\n\n\nDefensa\n\nOTAN\n\nDensidad\n\n\n\n\n\n\n\n\n\n\n\n\n\nGasto militar per cápita en la OTAN (Barras circulares)\n\n\n\nDefensa\n\nOTAN\n\nCircular\n\n\n\n\n\n\n\n\n\n\n\n\n\nCuota de mercado de los grandes exportadores de armas (Anillo)\n\n\n\nArmas\n\nComposición\n\nAnillo\n\n\n\n\n\n\n\n\n\n\n\n\n\nLos 350 escaños del Congreso en cuadrícula (Waffle Chart · 29-N)\n\n\n\nElecciones\n\nEspaña 29-N\n\nWaffle\n\n\n\n\n\n\n\n\n\n\n\n\n\nHemiciclo parlamentario de España (29-N 2026)\n\n\n\nElecciones\n\nEspaña 29-N\n\nHemiciclo\n\n\n\n\n\n\n\n\n\n\n\n\n\nPrima y castigo de la Ley D’Hondt en el 29-N (% votos vs. % escaños)\n\n\n\nElecciones\n\nEspaña 29-N\n\nMancuernas\n\n\n\n\n\n\n\n\n\n\n\n\n\nParticipación electoral por comunidad autónoma (29-N 2026)\n\n\n\nElecciones\n\nEspaña 29-N\n\nBarras\n\n\n\n\n\n\n\n\n\n\n\n\n\nPeso electoral de bloques por comunidad autónoma (Pirámide · 29-N)\n\n\n\nElecciones\n\nEspaña 29-N\n\nPirámide\n\n\n\n\n\n\n\n\n\n\n\n\n\nCoste en votos de cada escaño según tamaño provincial (Escala log)\n\n\n\nElecciones\n\nEspaña 29-N\n\nDispersión\n\n\n\n\n\n\n\n\n\n\n\n\n\nVariabilidad provincial del voto a los grandes partidos (Boxplot + Jitter)\n\n\n\nElecciones\n\nEspaña 29-N\n\nBoxplot\n\n\n\n\n\n\n\n\n\n\n\n\n\nDensidad histórica PIB vs. gasto público militar (Hexbin · 1988–2024)\n\n\n\nDefensa\n\nHistoria\n\nHexbin\n\n\n\n\n\n\n\n\n\n\n\n\n\nDistribución acumulada del gasto en defensa: 2014 vs. 2024 (ECDF)\n\n\n\nDefensa\n\nDistribución\n\nECDF\n\n\n\n\n\n\n\n\n\n\n\n\n\nCambios en el Top 10 mundial de gasto militar (Bump Chart)\n\n\n\nDefensa\n\nRanking\n\nBump Chart\n\n\n\n\n\n\n\n\n\n\n\n\n\nContribución al aumento del gasto OTAN 2014–2024 (Cascada)\n\n\n\nDefensa\n\nOTAN\n\nCascada\n\n\n\n\n\n\n\n\n\n\n\n\n\nPerfil comparado de 5 aliados en 4 indicadores militares (Radar)\n\n\n\nDefensa\n\nOTAN\n\nRadar\n\n\n\n\n\n\n\n\n\n\n\n\n\nCorrelación provincial entre participación y voto a partidos (Matriz · 29-N)\n\n\n\nElecciones\n\nEspaña 29-N\n\nCorrelación\n\n\n\n\n\n\nNo hay resultados"
+    "text": "Colección de 88 visualizaciones en R (ggplot2, circlize, ggridges, treemapify, ggalluvial, maps, hexbin) sobre desarrollo global, economía, clima y ciencia, sociedad, ecología, defensa y elecciones. Usa el buscador o las categorías para filtrar; cada ficha incluye código reproducible y nota metodológica.\n\n\n\n\n\n\n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nGasto en defensa de los países de la OTAN\n\n\n\nDefensa\n\nOTAN\n\nHeatmap\n\n\n\n\n\n\n\n\n\n\n\n\n\nFlujos globales de exportación de armas\n\n\n\nArmas\n\nFlujos\n\nChord Diagram\n\n\n\n\n\n\n\n\n\n\n\n\n\nEvolución del gasto militar mundial por regiones (Área apilada)\n\n\n\nDefensa\n\nSeries temporales\n\nÁrea apilada\n\n\n\n\n\n\n\n\n\n\n\n\n\nLas 15 potencias con mayor gasto militar en 2024 (Barras horizontales)\n\n\n\nDefensa\n\nRanking\n\nBarras\n\n\n\n\n\n\n\n\n\n\n\n\n\nSalto del esfuerzo de defensa en la OTAN: 2014 vs. 2024 (Mancuernas)\n\n\n\nDefensa\n\nOTAN\n\nMancuernas\n\n\n\n\n\n\n\n\n\n\n\n\n\nTop 20 en gasto militar per cápita en 2024 (Lollipop)\n\n\n\nDefensa\n\nRanking\n\nLollipop\n\n\n\n\n\n\n\n\n\n\n\n\n\nTrayectoria del gasto militar de las grandes potencias (Líneas)\n\n\n\nDefensa\n\nSeries temporales\n\nLíneas\n\n\n\n\n\n\n\n\n\n\n\n\n\nDistribución global del gasto en defensa por década (Ridgeline)\n\n\n\nDefensa\n\nDistribución\n\nRidgeline\n\n\n\n\n\n\n\n\n\n\n\n\n\nEsfuerzo militar sobre PIB vs. gasto público en 2024 (Dispersión)\n\n\n\nDefensa\n\nRelaciones\n\nDispersión\n\n\n\n\n\n\n\n\n\n\n\n\n\nTres dimensiones del gasto militar: PIB, per cápita y volumen (Burbujas)\n\n\n\nDefensa\n\nRelaciones\n\nBurbujas\n\n\n\n\n\n\n\n\n\n\n\n\n\nMapa mundial del gasto en defensa sobre el PIB (Mapa coroplético)\n\n\n\nDefensa\n\nMapas\n\nCoropletas\n\n\n\n\n\n\n\n\n\n\n\n\n\nCuota de cada potencia en el gasto militar global (Treemap)\n\n\n\nDefensa\n\nComposición\n\nTreemap\n\n\n\n\n\n\n\n\n\n\n\n\n\nCambio de esfuerzo militar en aliados europeos (Slopegraph)\n\n\n\nDefensa\n\nOTAN\n\nSlopegraph\n\n\n\n\n\n\n\n\n\n\n\n\n\nVariación real del gasto militar en Europa 2014–2024 (Barras divergentes)\n\n\n\nDefensa\n\nEuropa\n\nBarras divergentes\n\n\n\n\n\n\n\n\n\n\n\n\n\nDispersión del esfuerzo militar por bloque geográfico (Violín + Boxplot)\n\n\n\nDefensa\n\nDistribución\n\nViolín\n\n\n\n\n\n\n\n\n\n\n\n\n\nPrincipales exportadores de armas mayores 2014–2025 (Cleveland Dot Plot)\n\n\n\nArmas\n\nRanking\n\nDot Plot\n\n\n\n\n\n\n\n\n\n\n\n\n\nCorredores de exportación e importación de armas (Aluvial / Sankey)\n\n\n\nArmas\n\nFlujos\n\nAluvial\n\n\n\n\n\n\n\n\n\n\n\n\n\nDependencia armamentística por proveedor y receptor (Matriz de puntos)\n\n\n\nArmas\n\nMatrices\n\nDependencia\n\n\n\n\n\n\n\n\n\n\n\n\n\nDiversificación vs. monopolio de proveedores de armas (Apiladas 100 %)\n\n\n\nArmas\n\nComposición\n\nBarras apiladas\n\n\n\n\n\n\n\n\n\n\n\n\n\nEvolución del gasto en defensa en 12 países europeos (Pequeños múltiplos)\n\n\n\nDefensa\n\nEuropa\n\nPequeños múltiplos\n\n\n\n\n\n\n\n\n\n\n\n\n\nGasto militar de EE. UU. desde 1949: Guerra Fría y ciclos (Escalonado)\n\n\n\nDefensa\n\nHistoria\n\nEscalonado\n\n\n\n\n\n\n\n\n\n\n\n\n\nPeso relativo de cada región en el gasto militar global (Área 100 %)\n\n\n\nDefensa\n\nSeries temporales\n\nComposición\n\n\n\n\n\n\n\n\n\n\n\n\n\nDesplazamiento de la distribución OTAN: 2014 vs. 2024 (Densidad)\n\n\n\nDefensa\n\nOTAN\n\nDensidad\n\n\n\n\n\n\n\n\n\n\n\n\n\nGasto militar per cápita en la OTAN (Barras circulares)\n\n\n\nDefensa\n\nOTAN\n\nCircular\n\n\n\n\n\n\n\n\n\n\n\n\n\nCuota de mercado de los grandes exportadores de armas (Anillo)\n\n\n\nArmas\n\nComposición\n\nAnillo\n\n\n\n\n\n\n\n\n\n\n\n\n\nLos 350 escaños del Congreso en cuadrícula (Waffle Chart · 29-N)\n\n\n\nElecciones\n\nEspaña 29-N\n\nWaffle\n\n\n\n\n\n\n\n\n\n\n\n\n\nHemiciclo parlamentario de España (29-N 2026)\n\n\n\nElecciones\n\nEspaña 29-N\n\nHemiciclo\n\n\n\n\n\n\n\n\n\n\n\n\n\nPrima y castigo de la Ley D’Hondt en el 29-N (% votos vs. % escaños)\n\n\n\nElecciones\n\nEspaña 29-N\n\nMancuernas\n\n\n\n\n\n\n\n\n\n\n\n\n\nParticipación electoral por comunidad autónoma (29-N 2026)\n\n\n\nElecciones\n\nEspaña 29-N\n\nBarras\n\n\n\n\n\n\n\n\n\n\n\n\n\nPeso electoral de bloques por comunidad autónoma (Pirámide · 29-N)\n\n\n\nElecciones\n\nEspaña 29-N\n\nPirámide\n\n\n\n\n\n\n\n\n\n\n\n\n\nCoste en votos de cada escaño según tamaño provincial (Escala log)\n\n\n\nElecciones\n\nEspaña 29-N\n\nDispersión\n\n\n\n\n\n\n\n\n\n\n\n\n\nVariabilidad provincial del voto a los grandes partidos (Boxplot + Jitter)\n\n\n\nElecciones\n\nEspaña 29-N\n\nBoxplot\n\n\n\n\n\n\n\n\n\n\n\n\n\nDensidad histórica PIB vs. gasto público militar (Hexbin · 1988–2024)\n\n\n\nDefensa\n\nHistoria\n\nHexbin\n\n\n\n\n\n\n\n\n\n\n\n\n\nDistribución acumulada del gasto en defensa: 2014 vs. 2024 (ECDF)\n\n\n\nDefensa\n\nDistribución\n\nECDF\n\n\n\n\n\n\n\n\n\n\n\n\n\nCambios en el Top 10 mundial de gasto militar (Bump Chart)\n\n\n\nDefensa\n\nRanking\n\nBump Chart\n\n\n\n\n\n\n\n\n\n\n\n\n\nContribución al aumento del gasto OTAN 2014–2024 (Cascada)\n\n\n\nDefensa\n\nOTAN\n\nCascada\n\n\n\n\n\n\n\n\n\n\n\n\n\nPerfil comparado de 5 aliados en 4 indicadores militares (Radar)\n\n\n\nDefensa\n\nOTAN\n\nRadar\n\n\n\n\n\n\n\n\n\n\n\n\n\nCorrelación provincial entre participación y voto a partidos (Matriz · 29-N)\n\n\n\nElecciones\n\nEspaña 29-N\n\nCorrelación\n\n\n\n\n\n\n\n\n\n\n\n\n\nCurva de Preston: renta per cápita y esperanza de vida en 2007 (Burbujas)\n\n\n\nDesarrollo global\n\nDemografía\n\nBurbujas\n\n\n\n\n\n\n\n\n\n\n\n\n\nGanancia en esperanza de vida por continente: 1952 vs. 2007 (Mancuernas)\n\n\n\nDesarrollo global\n\nDemografía\n\nMancuernas\n\n\n\n\n\n\n\n\n\n\n\n\n\nTrayectorias de desarrollo: PIB y longevidad 1952–2007 (Dispersión conectada)\n\n\n\nDesarrollo global\n\nEconomía\n\nDispersión\n\n\n\n\n\n\n\n\n\n\n\n\n\nConvergencia mundial en esperanza de vida 1952–2007 (Ridgeline)\n\n\n\nDesarrollo global\n\nDistribución\n\nRidgeline\n\n\n\n\n\n\n\n\n\n\n\n\n\nCrecimiento de la población mundial por continente 1952–2007 (Área apilada)\n\n\n\nDesarrollo global\n\nDemografía\n\nÁrea apilada\n\n\n\n\n\n\n\n\n\n\n\n\n\nPaíses que más ganaron en esperanza de vida 1952–2007 (Lollipop)\n\n\n\nDesarrollo global\n\nRanking\n\nLollipop\n\n\n\n\n\n\n\n\n\n\n\n\n\nDispersión de PIB per cápita dentro de cada continente (Violín + Jitter)\n\n\n\nDesarrollo global\n\nEconomía\n\nViolín\n\n\n\n\n\n\n\n\n\n\n\n\n\nMapa mundial de la esperanza de vida en 2007 (Coropletas)\n\n\n\nDesarrollo global\n\nMapas\n\nCoropletas\n\n\n\n\n\n\n\n\n\n\n\n\n\nDistribución de la población mundial por país en 2007 (Treemap)\n\n\n\nDesarrollo global\n\nDemografía\n\nTreemap\n\n\n\n\n\n\n\n\n\n\n\n\n\nRanking de PIB per cápita en 8 países europeos 1952–2007 (Bump Chart)\n\n\n\nDesarrollo global\n\nEuropa\n\nBump Chart\n\n\n\n\n\n\n\n\n\n\n\n\n\nDesempleo en EE. UU. (1967–2015) con periodos de recesión (Serie + bandas)\n\n\n\nEconomía\n\nSeries temporales\n\nLíneas\n\n\n\n\n\n\n\n\n\n\n\n\n\nTasa de ahorro personal y duración del desempleo en EE. UU. (Facetas)\n\n\n\nEconomía\n\nSeries temporales\n\nPequeños múltiplos\n\n\n\n\n\n\n\n\n\n\n\n\n\nBolsas europeas 1991–1998: DAX, SMI, CAC y FTSE (Base 100)\n\n\n\nEconomía\n\nFinanzas\n\nLíneas\n\n\n\n\n\n\n\n\n\n\n\n\n\nDistribución de rentabilidades diarias bursátiles en Europa (Histograma)\n\n\n\nEconomía\n\nFinanzas\n\nDistribución\n\n\n\n\n\n\n\n\n\n\n\n\n\nEstacionalidad de ventas de vivienda en Houston (Heatmap año × mes)\n\n\n\nEconomía\n\nVivienda\n\nHeatmap\n\n\n\n\n\n\n\n\n\n\n\n\n\nPrecio mediano de la vivienda en 6 ciudades de Texas (Pequeños múltiplos)\n\n\n\nEconomía\n\nVivienda\n\nPequeños múltiplos\n\n\n\n\n\n\n\n\n\n\n\n\n\nPrecio frente a quilates en 53.940 diamantes (Hexbin log-log)\n\n\n\nEconomía\n\nMercados\n\nHexbin\n\n\n\n\n\n\n\n\n\n\n\n\n\nTasa de ahorro nacional frente a renta disponible en 50 países (Dispersión)\n\n\n\nEconomía\n\nDemografía\n\nDispersión\n\n\n\n\n\n\n\n\n\n\n\n\n\nEstructura del consumo de los hogares en EE. UU. 1940–1960 (Apiladas 100 %)\n\n\n\nEconomía\n\nHistoria\n\nBarras apiladas\n\n\n\n\n\n\n\n\n\n\n\n\n\nExpansión telefónica mundial por región 1951–1961 (Barras agrupadas)\n\n\n\nEconomía\n\nHistoria\n\nBarras\n\n\n\n\n\n\n\n\n\n\n\n\n\nCurva de Keeling: CO₂ atmosférico en Mauna Loa 1959–1997 (Serie + tendencia)\n\n\n\nClima y ciencia\n\nSeries temporales\n\nLíneas\n\n\n\n\n\n\n\n\n\n\n\n\n\nEspiral estacional del CO₂ atmosférico 1959–1997 (Gráfico polar)\n\n\n\nClima y ciencia\n\nCircular\n\nSeries temporales\n\n\n\n\n\n\n\n\n\n\n\n\n\nAnomalías de temperatura anual en New Haven 1912–1971 (Barras divergentes)\n\n\n\nClima y ciencia\n\nBarras divergentes\n\n\n\n\n\n\n\n\n\n\n\n\n\nCiclos solares de 11 años: manchas solares 1749–1983 (Área temporal)\n\n\n\nClima y ciencia\n\nSeries temporales\n\nÁrea apilada\n\n\n\n\n\n\n\n\n\n\n\n\n\nTopografía del volcán Maunga Whau (Mapa de curvas de nivel)\n\n\n\nClima y ciencia\n\nMapas\n\nContornos\n\n\n\n\n\n\n\n\n\n\n\n\n\nDistribución geográfica de 1.000 sismos cerca de Fiyi (Mapa de puntos)\n\n\n\nClima y ciencia\n\nMapas\n\nDispersión\n\n\n\n\n\n\n\n\n\n\n\n\n\nMagnitud sísmica frente a estaciones detectoras (Densidad 2D + puntos)\n\n\n\nClima y ciencia\n\nRelaciones\n\nContornos\n\n\n\n\n\n\n\n\n\n\n\n\n\nOzono en Nueva York frente a temperatura y viento (Burbujas)\n\n\n\nClima y ciencia\n\nRelaciones\n\nBurbujas\n\n\n\n\n\n\n\n\n\n\n\n\n\nCalendario diario de ozono en Nueva York mayo–septiembre (Heatmap)\n\n\n\nClima y ciencia\n\nHeatmap\n\n\n\n\n\n\n\n\n\n\n\n\n\nCaudal anual del río Nilo en Asuán 1871–1970 (Cambio de régimen)\n\n\n\nClima y ciencia\n\nHistoria\n\nLíneas\n\n\n\n\n\n\n\n\n\n\n\n\n\nMorfología de pingüinos antárticos: pico vs. aleta (Elipses de confianza)\n\n\n\nEcología\n\nRelaciones\n\nDispersión\n\n\n\n\n\n\n\n\n\n\n\n\n\nDimorfismo sexual en masa corporal de pingüinos (Boxplot agrupado)\n\n\n\nEcología\n\nDistribución\n\nBoxplot\n\n\n\n\n\n\n\n\n\n\n\n\n\nDistribución de especies de pingüinos por isla y sexo (Aluvial)\n\n\n\nEcología\n\nFlujos\n\nAluvial\n\n\n\n\n\n\n\n\n\n\n\n\n\nContornos de densidad 2D en medidas florales de Iris (Contornos)\n\n\n\nEcología\n\nContornos\n\nDistribución\n\n\n\n\n\n\n\n\n\n\n\n\n\nCiclos depredador-presa del lince canadiense 1821–1934 (Serie cíclica)\n\n\n\nEcología\n\nSeries temporales\n\nLíneas\n\n\n\n\n\n\n\n\n\n\n\n\n\nCurvas de crecimiento individual en naranjos (Líneas longitudinales)\n\n\n\nEcología\n\nSeries temporales\n\nLíneas\n\n\n\n\n\n\n\n\n\n\n\n\n\nMorfología de cangrejos Leptograpsus por especie y sexo (Facetas)\n\n\n\nEcología\n\nRelaciones\n\nPequeños múltiplos\n\n\n\n\n\n\n\n\n\n\n\n\n\nDistribución de longitud de sépalos por especie de Iris (Violín)\n\n\n\nEcología\n\nDistribución\n\nViolín\n\n\n\n\n\n\n\n\n\n\n\n\n\nSupervivencia en el Titanic por clase y sexo (Aluvial)\n\n\n\nSociedad\n\nHistoria\n\nAluvial\n\n\n\n\n\n\n\n\n\n\n\n\n\nParadoja de Simpson en admisiones de UC Berkeley 1973 (Barras agrupadas)\n\n\n\nSociedad\n\nBarras\n\n\n\n\n\n\n\n\n\n\n\n\n\nCorrelación de indicadores socioeconómicos en Suiza 1888 (Matriz)\n\n\n\nSociedad\n\nDemografía\n\nCorrelación\n\n\n\n\n\n\n\n\n\n\n\n\n\nFertilidad frente a educación en provincias suizas de 1888 (Dispersión)\n\n\n\nSociedad\n\nDemografía\n\nDispersión\n\n\n\n\n\n\n\n\n\n\n\n\n\nEfecto de la ley del cinturón de seguridad en Reino Unido 1969–1984 (Intervención)\n\n\n\nSociedad\n\nSalud\n\nLíneas\n\n\n\n\n\n\n\n\n\n\n\n\n\nEstacionalidad de pasajeros aéreos internacionales 1949–1960 (Años superpuestos)\n\n\n\nTransporte\n\nSeries temporales\n\nLíneas\n\n\n\n\n\n\n\n\n\n\n\n\n\nEficiencia de combustible por clase de vehículo (Boxplot ordenado)\n\n\n\nTransporte\n\nDistribución\n\nBoxplot\n\n\n\n\n\n\n\n\n\n\n\n\n\nCilindrada frente a consumo en autopista según tracción (Dispersión)\n\n\n\nTransporte\n\nRelaciones\n\nDispersión\n\n\n\n\n\n\n\n\n\n\n\n\n\nTasa de agresiones por estado en EE. UU. en 1973 (Mapa estatal)\n\n\n\nSociedad\n\nMapas\n\nCoropletas\n\n\n\n\n\n\n\n\n\n\n\n\n\nPobreza frente a titulación universitaria en 437 condados (Dispersión)\n\n\n\nSociedad\n\nEconomía\n\nDispersión\n\n\n\n\n\n\n\n\n\n\n\n\n\nCurva de supervivencia de Kaplan-Meier por sexo (Escalonado clínico)\n\n\n\nSalud\n\nEscalonado\n\n\n\n\n\n\n\n\n\n\n\n\n\nUn siglo de voto republicano por estado en EE. UU. 1856–1976 (Heatmap)\n\n\n\nElecciones\n\nHistoria\n\nHeatmap\n\n\n\n\n\n\nNo hay resultados"
   },
   {
     "objectID": "entries/01-nato-defense-spending/index.html",
@@ -1069,5 +1776,705 @@
     "title": "Perfil comparado de 5 aliados en 4 indicadores militares (Radar)",
     "section": "Nota metodológica",
     "text": "Nota metodológica\nCuatro dimensiones normalizadas de 0 a 100 entre los cinco países comparados (2024): % PIB, % gasto público, gasto per cápita y volumen total."
+  },
+  {
+    "objectID": "entries/39-curva-preston-gapminder/index.html",
+    "href": "entries/39-curva-preston-gapminder/index.html",
+    "title": "Curva de Preston: renta per cápita y esperanza de vida en 2007 (Burbujas)",
+    "section": "",
+    "text": "Ver código\nlibrary(gapminder); library(dplyr); library(ggplot2); library(ggrepel); library(scales)\ndf &lt;- gapminder %&gt;% filter(year == 2007)\ndest &lt;- df %&gt;% filter(country %in% c(\"Spain\",\"United States\",\"China\",\"India\",\"Japan\",\"Brazil\",\"Nigeria\",\"South Africa\",\"Norway\",\"Afghanistan\"))\np &lt;- ggplot(df, aes(gdpPercap, lifeExp, size = pop, color = continent)) +\n  geom_point(alpha = 0.72) +\n  geom_text_repel(data = dest, aes(label = country), size = 3, color = \"grey15\", show.legend = FALSE) +\n  scale_x_log10(labels = label_dollar()) +\n  scale_size_area(max_size = 16, guide = \"none\") +\n  scale_color_brewer(palette = \"Set1\", name = NULL) +\n  labs(title = \"Renta per cápita y esperanza de vida (2007)\",\n       subtitle = \"142 países · Tamaño de burbuja proporcional a la población\",\n       x = \"PIB per cápita (USD, escala log)\", y = \"Esperanza de vida (años)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/39-curva-preston-gapminder/index.html#gráfico",
+    "href": "entries/39-curva-preston-gapminder/index.html#gráfico",
+    "title": "Curva de Preston: renta per cápita y esperanza de vida en 2007 (Burbujas)",
+    "section": "",
+    "text": "Ver código\nlibrary(gapminder); library(dplyr); library(ggplot2); library(ggrepel); library(scales)\ndf &lt;- gapminder %&gt;% filter(year == 2007)\ndest &lt;- df %&gt;% filter(country %in% c(\"Spain\",\"United States\",\"China\",\"India\",\"Japan\",\"Brazil\",\"Nigeria\",\"South Africa\",\"Norway\",\"Afghanistan\"))\np &lt;- ggplot(df, aes(gdpPercap, lifeExp, size = pop, color = continent)) +\n  geom_point(alpha = 0.72) +\n  geom_text_repel(data = dest, aes(label = country), size = 3, color = \"grey15\", show.legend = FALSE) +\n  scale_x_log10(labels = label_dollar()) +\n  scale_size_area(max_size = 16, guide = \"none\") +\n  scale_color_brewer(palette = \"Set1\", name = NULL) +\n  labs(title = \"Renta per cápita y esperanza de vida (2007)\",\n       subtitle = \"142 países · Tamaño de burbuja proporcional a la población\",\n       x = \"PIB per cápita (USD, escala log)\", y = \"Esperanza de vida (años)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/39-curva-preston-gapminder/index.html#fuente",
+    "href": "entries/39-curva-preston-gapminder/index.html#fuente",
+    "title": "Curva de Preston: renta per cápita y esperanza de vida en 2007 (Burbujas)",
+    "section": "Fuente",
+    "text": "Fuente\nGapminder Foundation (paquete gapminder en R, 1952–2007)."
+  },
+  {
+    "objectID": "entries/39-curva-preston-gapminder/index.html#nota-metodológica",
+    "href": "entries/39-curva-preston-gapminder/index.html#nota-metodológica",
+    "title": "Curva de Preston: renta per cápita y esperanza de vida en 2007 (Burbujas)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nRelación logarítmica entre PIB per cápita y esperanza de vida al nacer en 142 países (2007). Tamaño proporcional a la población."
+  },
+  {
+    "objectID": "entries/41-trayectorias-desarrollo-conectado/index.html",
+    "href": "entries/41-trayectorias-desarrollo-conectado/index.html",
+    "title": "Trayectorias de desarrollo: PIB y longevidad 1952–2007 (Dispersión conectada)",
+    "section": "",
+    "text": "Ver código\nlibrary(gapminder); library(dplyr); library(ggplot2); library(scales)\nsel &lt;- c(\"Spain\",\"China\",\"Korea, Rep.\",\"Brazil\",\"Nigeria\")\ndf &lt;- gapminder %&gt;% filter(country %in% sel) %&gt;% arrange(country, year)\nfin &lt;- df %&gt;% group_by(country) %&gt;% slice_max(year, n = 1)\np &lt;- ggplot(df, aes(gdpPercap, lifeExp, color = country)) +\n  geom_path(linewidth = 1, arrow = arrow(length = unit(0.18, \"cm\"), type = \"closed\")) +\n  geom_point(size = 1.6) +\n  geom_text(data = fin, aes(label = paste0(\" \", country)), hjust = 0, size = 3.2) +\n  scale_x_log10(labels = label_dollar(), expand = expansion(mult = c(0.05, 0.22))) +\n  scale_color_brewer(palette = \"Dark2\") +\n  labs(title = \"Cinco trayectorias de desarrollo (1952–2007)\",\n       subtitle = \"Cada segmento une observaciones cada 5 años\",\n       x = \"PIB per cápita (USD, escala log)\", y = \"Esperanza de vida (años)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/41-trayectorias-desarrollo-conectado/index.html#gráfico",
+    "href": "entries/41-trayectorias-desarrollo-conectado/index.html#gráfico",
+    "title": "Trayectorias de desarrollo: PIB y longevidad 1952–2007 (Dispersión conectada)",
+    "section": "",
+    "text": "Ver código\nlibrary(gapminder); library(dplyr); library(ggplot2); library(scales)\nsel &lt;- c(\"Spain\",\"China\",\"Korea, Rep.\",\"Brazil\",\"Nigeria\")\ndf &lt;- gapminder %&gt;% filter(country %in% sel) %&gt;% arrange(country, year)\nfin &lt;- df %&gt;% group_by(country) %&gt;% slice_max(year, n = 1)\np &lt;- ggplot(df, aes(gdpPercap, lifeExp, color = country)) +\n  geom_path(linewidth = 1, arrow = arrow(length = unit(0.18, \"cm\"), type = \"closed\")) +\n  geom_point(size = 1.6) +\n  geom_text(data = fin, aes(label = paste0(\" \", country)), hjust = 0, size = 3.2) +\n  scale_x_log10(labels = label_dollar(), expand = expansion(mult = c(0.05, 0.22))) +\n  scale_color_brewer(palette = \"Dark2\") +\n  labs(title = \"Cinco trayectorias de desarrollo (1952–2007)\",\n       subtitle = \"Cada segmento une observaciones cada 5 años\",\n       x = \"PIB per cápita (USD, escala log)\", y = \"Esperanza de vida (años)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/41-trayectorias-desarrollo-conectado/index.html#fuente",
+    "href": "entries/41-trayectorias-desarrollo-conectado/index.html#fuente",
+    "title": "Trayectorias de desarrollo: PIB y longevidad 1952–2007 (Dispersión conectada)",
+    "section": "Fuente",
+    "text": "Fuente\nGapminder Foundation (paquete gapminder en R, 1952–2007)."
+  },
+  {
+    "objectID": "entries/41-trayectorias-desarrollo-conectado/index.html#nota-metodológica",
+    "href": "entries/41-trayectorias-desarrollo-conectado/index.html#nota-metodológica",
+    "title": "Trayectorias de desarrollo: PIB y longevidad 1952–2007 (Dispersión conectada)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nEvolución conjunta quinquenal de PIB per cápita y esperanza de vida en cinco países con trayectorias contrastadas."
+  },
+  {
+    "objectID": "entries/43-poblacion-mundial-area-apilada/index.html",
+    "href": "entries/43-poblacion-mundial-area-apilada/index.html",
+    "title": "Crecimiento de la población mundial por continente 1952–2007 (Área apilada)",
+    "section": "",
+    "text": "Ver código\nlibrary(gapminder); library(dplyr); library(ggplot2)\ndf &lt;- gapminder %&gt;% group_by(year, continent) %&gt;% summarise(pop_bn = sum(as.numeric(pop)) / 1e9, .groups = \"drop\")\np &lt;- ggplot(df, aes(year, pop_bn, fill = continent)) +\n  geom_area(alpha = 0.9, color = \"white\", linewidth = 0.25) +\n  scale_fill_brewer(palette = \"Set2\", name = NULL) +\n  labs(title = \"Población mundial por continente (1952–2007)\",\n       subtitle = \"Miles de millones de habitantes\", x = NULL, y = \"Miles de millones\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"bottom\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/43-poblacion-mundial-area-apilada/index.html#gráfico",
+    "href": "entries/43-poblacion-mundial-area-apilada/index.html#gráfico",
+    "title": "Crecimiento de la población mundial por continente 1952–2007 (Área apilada)",
+    "section": "",
+    "text": "Ver código\nlibrary(gapminder); library(dplyr); library(ggplot2)\ndf &lt;- gapminder %&gt;% group_by(year, continent) %&gt;% summarise(pop_bn = sum(as.numeric(pop)) / 1e9, .groups = \"drop\")\np &lt;- ggplot(df, aes(year, pop_bn, fill = continent)) +\n  geom_area(alpha = 0.9, color = \"white\", linewidth = 0.25) +\n  scale_fill_brewer(palette = \"Set2\", name = NULL) +\n  labs(title = \"Población mundial por continente (1952–2007)\",\n       subtitle = \"Miles de millones de habitantes\", x = NULL, y = \"Miles de millones\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"bottom\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/43-poblacion-mundial-area-apilada/index.html#fuente",
+    "href": "entries/43-poblacion-mundial-area-apilada/index.html#fuente",
+    "title": "Crecimiento de la población mundial por continente 1952–2007 (Área apilada)",
+    "section": "Fuente",
+    "text": "Fuente\nGapminder Foundation (paquete gapminder en R, 1952–2007)."
+  },
+  {
+    "objectID": "entries/43-poblacion-mundial-area-apilada/index.html#nota-metodológica",
+    "href": "entries/43-poblacion-mundial-area-apilada/index.html#nota-metodológica",
+    "title": "Crecimiento de la población mundial por continente 1952–2007 (Área apilada)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nPoblación agregada (en miles de millones de habitantes) de los 142 países incluidos en Gapminder."
+  },
+  {
+    "objectID": "entries/45-desigualdad-renta-continentes-violin/index.html",
+    "href": "entries/45-desigualdad-renta-continentes-violin/index.html",
+    "title": "Dispersión de PIB per cápita dentro de cada continente (Violín + Jitter)",
+    "section": "",
+    "text": "Ver código\nlibrary(gapminder); library(dplyr); library(ggplot2); library(scales)\ndf &lt;- gapminder %&gt;% filter(year == 2007)\nset.seed(7)\np &lt;- ggplot(df, aes(continent, gdpPercap, fill = continent)) +\n  geom_violin(alpha = 0.4, color = NA) +\n  geom_jitter(width = 0.14, size = 1.8, alpha = 0.7, color = \"grey25\") +\n  scale_y_log10(labels = label_dollar()) +\n  scale_fill_brewer(palette = \"Set2\") +\n  labs(title = \"Desigualdad de renta entre países por continente (2007)\",\n       subtitle = \"PIB per cápita en escala logarítmica\", x = NULL, y = \"PIB per cápita (USD)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/45-desigualdad-renta-continentes-violin/index.html#gráfico",
+    "href": "entries/45-desigualdad-renta-continentes-violin/index.html#gráfico",
+    "title": "Dispersión de PIB per cápita dentro de cada continente (Violín + Jitter)",
+    "section": "",
+    "text": "Ver código\nlibrary(gapminder); library(dplyr); library(ggplot2); library(scales)\ndf &lt;- gapminder %&gt;% filter(year == 2007)\nset.seed(7)\np &lt;- ggplot(df, aes(continent, gdpPercap, fill = continent)) +\n  geom_violin(alpha = 0.4, color = NA) +\n  geom_jitter(width = 0.14, size = 1.8, alpha = 0.7, color = \"grey25\") +\n  scale_y_log10(labels = label_dollar()) +\n  scale_fill_brewer(palette = \"Set2\") +\n  labs(title = \"Desigualdad de renta entre países por continente (2007)\",\n       subtitle = \"PIB per cápita en escala logarítmica\", x = NULL, y = \"PIB per cápita (USD)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/45-desigualdad-renta-continentes-violin/index.html#fuente",
+    "href": "entries/45-desigualdad-renta-continentes-violin/index.html#fuente",
+    "title": "Dispersión de PIB per cápita dentro de cada continente (Violín + Jitter)",
+    "section": "Fuente",
+    "text": "Fuente\nGapminder Foundation (paquete gapminder en R, 1952–2007)."
+  },
+  {
+    "objectID": "entries/45-desigualdad-renta-continentes-violin/index.html#nota-metodológica",
+    "href": "entries/45-desigualdad-renta-continentes-violin/index.html#nota-metodológica",
+    "title": "Dispersión de PIB per cápita dentro de cada continente (Violín + Jitter)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nDistribución del PIB per cápita (escala logarítmica) en 2007 entre países de cada continente."
+  },
+  {
+    "objectID": "entries/47-treemap-poblacion-mundial/index.html",
+    "href": "entries/47-treemap-poblacion-mundial/index.html",
+    "title": "Distribución de la población mundial por país en 2007 (Treemap)",
+    "section": "",
+    "text": "Ver código\nlibrary(gapminder); library(dplyr); library(ggplot2); library(treemapify)\ndf &lt;- gapminder %&gt;% filter(year == 2007) %&gt;% slice_max(pop, n = 25) %&gt;%\n  mutate(lbl = sprintf(\"%s\\n%.0f M\", country, pop / 1e6))\np &lt;- ggplot(df, aes(area = pop, fill = continent, label = lbl)) +\n  geom_treemap(color = \"white\", linewidth = 1) +\n  geom_treemap_text(color = \"white\", place = \"centre\", reflow = TRUE, min.size = 6) +\n  scale_fill_brewer(palette = \"Set2\", name = NULL) +\n  labs(title = \"Los 25 países más poblados del mundo (2007)\",\n       subtitle = \"Población en millones de habitantes\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"bottom\", plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/47-treemap-poblacion-mundial/index.html#gráfico",
+    "href": "entries/47-treemap-poblacion-mundial/index.html#gráfico",
+    "title": "Distribución de la población mundial por país en 2007 (Treemap)",
+    "section": "",
+    "text": "Ver código\nlibrary(gapminder); library(dplyr); library(ggplot2); library(treemapify)\ndf &lt;- gapminder %&gt;% filter(year == 2007) %&gt;% slice_max(pop, n = 25) %&gt;%\n  mutate(lbl = sprintf(\"%s\\n%.0f M\", country, pop / 1e6))\np &lt;- ggplot(df, aes(area = pop, fill = continent, label = lbl)) +\n  geom_treemap(color = \"white\", linewidth = 1) +\n  geom_treemap_text(color = \"white\", place = \"centre\", reflow = TRUE, min.size = 6) +\n  scale_fill_brewer(palette = \"Set2\", name = NULL) +\n  labs(title = \"Los 25 países más poblados del mundo (2007)\",\n       subtitle = \"Población en millones de habitantes\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"bottom\", plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/47-treemap-poblacion-mundial/index.html#fuente",
+    "href": "entries/47-treemap-poblacion-mundial/index.html#fuente",
+    "title": "Distribución de la población mundial por país en 2007 (Treemap)",
+    "section": "Fuente",
+    "text": "Fuente\nGapminder Foundation (paquete gapminder en R, 1952–2007)."
+  },
+  {
+    "objectID": "entries/47-treemap-poblacion-mundial/index.html#nota-metodológica",
+    "href": "entries/47-treemap-poblacion-mundial/index.html#nota-metodológica",
+    "title": "Distribución de la población mundial por país en 2007 (Treemap)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nSuperficie proporcional a la población total de los 25 países más poblados (2007), coloreados por continente."
+  },
+  {
+    "objectID": "entries/49-desempleo-eeuu-recesiones/index.html",
+    "href": "entries/49-desempleo-eeuu-recesiones/index.html",
+    "title": "Desempleo en EE. UU. (1967–2015) con periodos de recesión (Serie + bandas)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- economics %&gt;% mutate(tasa = 100 * unemploy / pop)\nrec &lt;- tibble(\n  ini = as.Date(c(\"1973-11-01\",\"1981-07-01\",\"1990-07-01\",\"2001-03-01\",\"2007-12-01\")),\n  fin = as.Date(c(\"1975-03-01\",\"1982-11-01\",\"1991-03-01\",\"2001-11-01\",\"2009-06-01\"))\n)\np &lt;- ggplot() +\n  geom_rect(data = rec, aes(xmin = ini, xmax = fin, ymin = -Inf, ymax = Inf), fill = \"#E6B0AA\", alpha = 0.4) +\n  geom_line(data = df, aes(date, tasa), color = \"#1F4E79\", linewidth = 0.85) +\n  labs(title = \"Desempleo en Estados Unidos y ciclos recesivos (1967–2015)\",\n       subtitle = \"Desempleados sobre población total (%) · Bandas rojas: recesiones NBER\", x = NULL, y = \"%\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/49-desempleo-eeuu-recesiones/index.html#gráfico",
+    "href": "entries/49-desempleo-eeuu-recesiones/index.html#gráfico",
+    "title": "Desempleo en EE. UU. (1967–2015) con periodos de recesión (Serie + bandas)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- economics %&gt;% mutate(tasa = 100 * unemploy / pop)\nrec &lt;- tibble(\n  ini = as.Date(c(\"1973-11-01\",\"1981-07-01\",\"1990-07-01\",\"2001-03-01\",\"2007-12-01\")),\n  fin = as.Date(c(\"1975-03-01\",\"1982-11-01\",\"1991-03-01\",\"2001-11-01\",\"2009-06-01\"))\n)\np &lt;- ggplot() +\n  geom_rect(data = rec, aes(xmin = ini, xmax = fin, ymin = -Inf, ymax = Inf), fill = \"#E6B0AA\", alpha = 0.4) +\n  geom_line(data = df, aes(date, tasa), color = \"#1F4E79\", linewidth = 0.85) +\n  labs(title = \"Desempleo en Estados Unidos y ciclos recesivos (1967–2015)\",\n       subtitle = \"Desempleados sobre población total (%) · Bandas rojas: recesiones NBER\", x = NULL, y = \"%\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/49-desempleo-eeuu-recesiones/index.html#fuente",
+    "href": "entries/49-desempleo-eeuu-recesiones/index.html#fuente",
+    "title": "Desempleo en EE. UU. (1967–2015) con periodos de recesión (Serie + bandas)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete ggplot2 de R."
+  },
+  {
+    "objectID": "entries/49-desempleo-eeuu-recesiones/index.html#nota-metodológica",
+    "href": "entries/49-desempleo-eeuu-recesiones/index.html#nota-metodológica",
+    "title": "Desempleo en EE. UU. (1967–2015) con periodos de recesión (Serie + bandas)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nTasa mensual aproximada (desempleados / población total × 100) con sombreado de las principales recesiones históricas."
+  },
+  {
+    "objectID": "entries/51-bolsas-europeas-base100/index.html",
+    "href": "entries/51-bolsas-europeas-base100/index.html",
+    "title": "Bolsas europeas 1991–1998: DAX, SMI, CAC y FTSE (Base 100)",
+    "section": "",
+    "text": "Ver código\nlibrary(dplyr); library(tidyr); library(ggplot2)\nm &lt;- as.data.frame(EuStockMarkets) %&gt;% mutate(t = as.numeric(time(EuStockMarkets))) %&gt;%\n  mutate(across(DAX:FTSE, ~ 100 * .x / first(.x))) %&gt;%\n  pivot_longer(DAX:FTSE, names_to = \"indice\", values_to = \"base100\")\np &lt;- ggplot(m, aes(t, base100, color = indice)) +\n  geom_hline(yintercept = 100, linetype = \"dashed\", color = \"grey60\") +\n  geom_line(linewidth = 0.85) +\n  scale_color_brewer(palette = \"Dark2\", name = \"Índice\") +\n  labs(title = \"Evolución comparada de cuatro bolsas europeas (1991–1998)\",\n       subtitle = \"Índices normalizados a base 100 al inicio del periodo\", x = NULL, y = \"Base 100\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/51-bolsas-europeas-base100/index.html#gráfico",
+    "href": "entries/51-bolsas-europeas-base100/index.html#gráfico",
+    "title": "Bolsas europeas 1991–1998: DAX, SMI, CAC y FTSE (Base 100)",
+    "section": "",
+    "text": "Ver código\nlibrary(dplyr); library(tidyr); library(ggplot2)\nm &lt;- as.data.frame(EuStockMarkets) %&gt;% mutate(t = as.numeric(time(EuStockMarkets))) %&gt;%\n  mutate(across(DAX:FTSE, ~ 100 * .x / first(.x))) %&gt;%\n  pivot_longer(DAX:FTSE, names_to = \"indice\", values_to = \"base100\")\np &lt;- ggplot(m, aes(t, base100, color = indice)) +\n  geom_hline(yintercept = 100, linetype = \"dashed\", color = \"grey60\") +\n  geom_line(linewidth = 0.85) +\n  scale_color_brewer(palette = \"Dark2\", name = \"Índice\") +\n  labs(title = \"Evolución comparada de cuatro bolsas europeas (1991–1998)\",\n       subtitle = \"Índices normalizados a base 100 al inicio del periodo\", x = NULL, y = \"Base 100\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/51-bolsas-europeas-base100/index.html#fuente",
+    "href": "entries/51-bolsas-europeas-base100/index.html#fuente",
+    "title": "Bolsas europeas 1991–1998: DAX, SMI, CAC y FTSE (Base 100)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/51-bolsas-europeas-base100/index.html#nota-metodológica",
+    "href": "entries/51-bolsas-europeas-base100/index.html#nota-metodológica",
+    "title": "Bolsas europeas 1991–1998: DAX, SMI, CAC y FTSE (Base 100)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nPrecios de cierre diarios de los cuatro índices bursátiles europeos normalizados a base 100 en el primer día de la serie (EuStockMarkets)."
+  },
+  {
+    "objectID": "entries/53-estacionalidad-vivienda-texas/index.html",
+    "href": "entries/53-estacionalidad-vivienda-texas/index.html",
+    "title": "Estacionalidad de ventas de vivienda en Houston (Heatmap año × mes)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- txhousing %&gt;% filter(city == \"Houston\", !is.na(sales))\np &lt;- ggplot(df, aes(factor(month), factor(year), fill = sales)) +\n  geom_tile(color = \"white\", linewidth = 0.35) +\n  scale_fill_viridis_c(option = \"G\", direction = -1, name = \"Ventas\") +\n  labs(title = \"Ciclo estacional de ventas de vivienda en Houston (2000–2015)\",\n       subtitle = \"Picos recurrentes en primavera-verano y caída tras 2008\", x = \"Mes\", y = \"Año\") +\n  theme_minimal(base_size = 10.5) +\n  theme(panel.grid = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/53-estacionalidad-vivienda-texas/index.html#gráfico",
+    "href": "entries/53-estacionalidad-vivienda-texas/index.html#gráfico",
+    "title": "Estacionalidad de ventas de vivienda en Houston (Heatmap año × mes)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- txhousing %&gt;% filter(city == \"Houston\", !is.na(sales))\np &lt;- ggplot(df, aes(factor(month), factor(year), fill = sales)) +\n  geom_tile(color = \"white\", linewidth = 0.35) +\n  scale_fill_viridis_c(option = \"G\", direction = -1, name = \"Ventas\") +\n  labs(title = \"Ciclo estacional de ventas de vivienda en Houston (2000–2015)\",\n       subtitle = \"Picos recurrentes en primavera-verano y caída tras 2008\", x = \"Mes\", y = \"Año\") +\n  theme_minimal(base_size = 10.5) +\n  theme(panel.grid = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/53-estacionalidad-vivienda-texas/index.html#fuente",
+    "href": "entries/53-estacionalidad-vivienda-texas/index.html#fuente",
+    "title": "Estacionalidad de ventas de vivienda en Houston (Heatmap año × mes)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete ggplot2 de R."
+  },
+  {
+    "objectID": "entries/53-estacionalidad-vivienda-texas/index.html#nota-metodológica",
+    "href": "entries/53-estacionalidad-vivienda-texas/index.html#nota-metodológica",
+    "title": "Estacionalidad de ventas de vivienda en Houston (Heatmap año × mes)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nNúmero mensual de viviendas vendidas en el área metropolitana de Houston entre 2000 y 2015 (ggplot2::txhousing)."
+  },
+  {
+    "objectID": "entries/55-diamantes-quilates-precio-hexbin/index.html",
+    "href": "entries/55-diamantes-quilates-precio-hexbin/index.html",
+    "title": "Precio frente a quilates en 53.940 diamantes (Hexbin log-log)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(scales)\np &lt;- ggplot(diamonds, aes(carat, price)) +\n  geom_hex(bins = 36) +\n  scale_x_log10() + scale_y_log10(labels = label_dollar()) +\n  scale_fill_viridis_c(option = \"C\", direction = -1, name = \"N\") +\n  labs(title = \"Relación potencia entre peso y precio de diamantes\",\n       subtitle = \"53.940 diamantes en celdas hexagonales (escala log-log)\",\n       x = \"Quilates (log)\", y = \"Precio en USD (log)\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/55-diamantes-quilates-precio-hexbin/index.html#gráfico",
+    "href": "entries/55-diamantes-quilates-precio-hexbin/index.html#gráfico",
+    "title": "Precio frente a quilates en 53.940 diamantes (Hexbin log-log)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(scales)\np &lt;- ggplot(diamonds, aes(carat, price)) +\n  geom_hex(bins = 36) +\n  scale_x_log10() + scale_y_log10(labels = label_dollar()) +\n  scale_fill_viridis_c(option = \"C\", direction = -1, name = \"N\") +\n  labs(title = \"Relación potencia entre peso y precio de diamantes\",\n       subtitle = \"53.940 diamantes en celdas hexagonales (escala log-log)\",\n       x = \"Quilates (log)\", y = \"Precio en USD (log)\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/55-diamantes-quilates-precio-hexbin/index.html#fuente",
+    "href": "entries/55-diamantes-quilates-precio-hexbin/index.html#fuente",
+    "title": "Precio frente a quilates en 53.940 diamantes (Hexbin log-log)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete ggplot2 de R."
+  },
+  {
+    "objectID": "entries/55-diamantes-quilates-precio-hexbin/index.html#nota-metodológica",
+    "href": "entries/55-diamantes-quilates-precio-hexbin/index.html#nota-metodológica",
+    "title": "Precio frente a quilates en 53.940 diamantes (Hexbin log-log)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nDensidad hexagonal sobre los 53.940 registros de ggplot2::diamonds en doble escala logarítmica."
+  },
+  {
+    "objectID": "entries/57-gasto-personal-eeuu-1940-1960/index.html",
+    "href": "entries/57-gasto-personal-eeuu-1940-1960/index.html",
+    "title": "Estructura del consumo de los hogares en EE. UU. 1940–1960 (Apiladas 100 %)",
+    "section": "",
+    "text": "Ver código\nlibrary(dplyr); library(tidyr); library(ggplot2); library(scales)\ndf &lt;- as.data.frame(USPersonalExpenditure) %&gt;% tibble::rownames_to_column(\"categoria\") %&gt;%\n  pivot_longer(-categoria, names_to = \"year\", values_to = \"gasto\")\np &lt;- ggplot(df, aes(year, gasto, fill = categoria)) +\n  geom_col(position = \"fill\", width = 0.62, color = \"white\") +\n  scale_y_continuous(labels = percent) +\n  scale_fill_brewer(palette = \"Set2\", name = NULL) +\n  labs(title = \"Composición del consumo de los hogares en EE. UU. (1940–1960)\",\n       subtitle = \"Proporción de cada partida sobre el gasto total\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"bottom\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/57-gasto-personal-eeuu-1940-1960/index.html#gráfico",
+    "href": "entries/57-gasto-personal-eeuu-1940-1960/index.html#gráfico",
+    "title": "Estructura del consumo de los hogares en EE. UU. 1940–1960 (Apiladas 100 %)",
+    "section": "",
+    "text": "Ver código\nlibrary(dplyr); library(tidyr); library(ggplot2); library(scales)\ndf &lt;- as.data.frame(USPersonalExpenditure) %&gt;% tibble::rownames_to_column(\"categoria\") %&gt;%\n  pivot_longer(-categoria, names_to = \"year\", values_to = \"gasto\")\np &lt;- ggplot(df, aes(year, gasto, fill = categoria)) +\n  geom_col(position = \"fill\", width = 0.62, color = \"white\") +\n  scale_y_continuous(labels = percent) +\n  scale_fill_brewer(palette = \"Set2\", name = NULL) +\n  labs(title = \"Composición del consumo de los hogares en EE. UU. (1940–1960)\",\n       subtitle = \"Proporción de cada partida sobre el gasto total\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"bottom\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/57-gasto-personal-eeuu-1940-1960/index.html#fuente",
+    "href": "entries/57-gasto-personal-eeuu-1940-1960/index.html#fuente",
+    "title": "Estructura del consumo de los hogares en EE. UU. 1940–1960 (Apiladas 100 %)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/57-gasto-personal-eeuu-1940-1960/index.html#nota-metodológica",
+    "href": "entries/57-gasto-personal-eeuu-1940-1960/index.html#nota-metodológica",
+    "title": "Estructura del consumo de los hogares en EE. UU. 1940–1960 (Apiladas 100 %)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nDistribución porcentual del gasto personal en cinco grandes partidas entre 1940 y 1960 (USPersonalExpenditure)."
+  },
+  {
+    "objectID": "entries/59-curva-keeling-co2/index.html",
+    "href": "entries/59-curva-keeling-co2/index.html",
+    "title": "Curva de Keeling: CO₂ atmosférico en Mauna Loa 1959–1997 (Serie + tendencia)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- tibble(t = as.numeric(time(co2)), ppm = as.numeric(co2))\np &lt;- ggplot(df, aes(t, ppm)) +\n  geom_line(color = \"#2E86C1\", linewidth = 0.7) +\n  geom_smooth(method = \"loess\", se = FALSE, color = \"#B53838\", linewidth = 1) +\n  labs(title = \"Concentración atmosférica de CO₂ en Mauna Loa (1959–1997)\",\n       subtitle = \"Oscilación estacional mensual y tendencia secular (Curva de Keeling)\",\n       x = NULL, y = \"CO₂ (ppm)\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/59-curva-keeling-co2/index.html#gráfico",
+    "href": "entries/59-curva-keeling-co2/index.html#gráfico",
+    "title": "Curva de Keeling: CO₂ atmosférico en Mauna Loa 1959–1997 (Serie + tendencia)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- tibble(t = as.numeric(time(co2)), ppm = as.numeric(co2))\np &lt;- ggplot(df, aes(t, ppm)) +\n  geom_line(color = \"#2E86C1\", linewidth = 0.7) +\n  geom_smooth(method = \"loess\", se = FALSE, color = \"#B53838\", linewidth = 1) +\n  labs(title = \"Concentración atmosférica de CO₂ en Mauna Loa (1959–1997)\",\n       subtitle = \"Oscilación estacional mensual y tendencia secular (Curva de Keeling)\",\n       x = NULL, y = \"CO₂ (ppm)\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/59-curva-keeling-co2/index.html#fuente",
+    "href": "entries/59-curva-keeling-co2/index.html#fuente",
+    "title": "Curva de Keeling: CO₂ atmosférico en Mauna Loa 1959–1997 (Serie + tendencia)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/59-curva-keeling-co2/index.html#nota-metodológica",
+    "href": "entries/59-curva-keeling-co2/index.html#nota-metodológica",
+    "title": "Curva de Keeling: CO₂ atmosférico en Mauna Loa 1959–1997 (Serie + tendencia)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nConcentración mensual de CO₂ en partes por millón (ppm) medida en el observatorio de Mauna Loa, Hawái (co2)."
+  },
+  {
+    "objectID": "entries/61-anomalias-temperatura-newhaven/index.html",
+    "href": "entries/61-anomalias-temperatura-newhaven/index.html",
+    "title": "Anomalías de temperatura anual en New Haven 1912–1971 (Barras divergentes)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- tibble(year = as.numeric(time(nhtemp)), c = (as.numeric(nhtemp) - 32) * 5 / 9) %&gt;%\n  mutate(anom = c - mean(c))\np &lt;- ggplot(df, aes(year, anom, fill = anom &gt; 0)) +\n  geom_hline(yintercept = 0, color = \"grey30\") +\n  geom_col(width = 0.8) +\n  scale_fill_manual(values = c(\"FALSE\" = \"#2E86C1\", \"TRUE\" = \"#C0392B\"), labels = c(\"Más frío\", \"Más cálido\"), name = NULL) +\n  labs(title = \"Anomalías térmicas anuales en New Haven (1912–1971)\",\n       subtitle = \"Desviación en °C respecto a la media histórica del periodo\", x = NULL, y = \"Anomalía (°C)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/61-anomalias-temperatura-newhaven/index.html#gráfico",
+    "href": "entries/61-anomalias-temperatura-newhaven/index.html#gráfico",
+    "title": "Anomalías de temperatura anual en New Haven 1912–1971 (Barras divergentes)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- tibble(year = as.numeric(time(nhtemp)), c = (as.numeric(nhtemp) - 32) * 5 / 9) %&gt;%\n  mutate(anom = c - mean(c))\np &lt;- ggplot(df, aes(year, anom, fill = anom &gt; 0)) +\n  geom_hline(yintercept = 0, color = \"grey30\") +\n  geom_col(width = 0.8) +\n  scale_fill_manual(values = c(\"FALSE\" = \"#2E86C1\", \"TRUE\" = \"#C0392B\"), labels = c(\"Más frío\", \"Más cálido\"), name = NULL) +\n  labs(title = \"Anomalías térmicas anuales en New Haven (1912–1971)\",\n       subtitle = \"Desviación en °C respecto a la media histórica del periodo\", x = NULL, y = \"Anomalía (°C)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/61-anomalias-temperatura-newhaven/index.html#fuente",
+    "href": "entries/61-anomalias-temperatura-newhaven/index.html#fuente",
+    "title": "Anomalías de temperatura anual en New Haven 1912–1971 (Barras divergentes)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/61-anomalias-temperatura-newhaven/index.html#nota-metodológica",
+    "href": "entries/61-anomalias-temperatura-newhaven/index.html#nota-metodológica",
+    "title": "Anomalías de temperatura anual en New Haven 1912–1971 (Barras divergentes)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nDesviación de la temperatura media anual respecto al promedio histórico del periodo 1912–1971 (convertida a °C desde nhtemp)."
+  },
+  {
+    "objectID": "entries/63-topografia-volcan-contornos/index.html",
+    "href": "entries/63-topografia-volcan-contornos/index.html",
+    "title": "Topografía del volcán Maunga Whau (Mapa de curvas de nivel)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\nv &lt;- expand.grid(x = seq_len(nrow(volcano)), y = seq_len(ncol(volcano)))\nv$z &lt;- as.vector(volcano)\np &lt;- ggplot(v, aes(x, y, z = z)) +\n  geom_contour_filled(bins = 12) +\n  geom_contour(color = \"white\", alpha = 0.35, linewidth = 0.25, bins = 12) +\n  coord_equal() +\n  scale_fill_viridis_d(option = \"E\", name = \"Altitud (m)\") +\n  labs(title = \"Curvas de nivel del volcán Maunga Whau (Auckland)\",\n       subtitle = \"Elevación topográfica sobre malla de 10 m\", x = NULL, y = NULL) +\n  theme_void(base_size = 10.5) +\n  theme(plot.title = element_text(face = \"bold\", margin = margin(b = 4)),\n        plot.subtitle = element_text(margin = margin(b = 8)))\np"
+  },
+  {
+    "objectID": "entries/63-topografia-volcan-contornos/index.html#gráfico",
+    "href": "entries/63-topografia-volcan-contornos/index.html#gráfico",
+    "title": "Topografía del volcán Maunga Whau (Mapa de curvas de nivel)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\nv &lt;- expand.grid(x = seq_len(nrow(volcano)), y = seq_len(ncol(volcano)))\nv$z &lt;- as.vector(volcano)\np &lt;- ggplot(v, aes(x, y, z = z)) +\n  geom_contour_filled(bins = 12) +\n  geom_contour(color = \"white\", alpha = 0.35, linewidth = 0.25, bins = 12) +\n  coord_equal() +\n  scale_fill_viridis_d(option = \"E\", name = \"Altitud (m)\") +\n  labs(title = \"Curvas de nivel del volcán Maunga Whau (Auckland)\",\n       subtitle = \"Elevación topográfica sobre malla de 10 m\", x = NULL, y = NULL) +\n  theme_void(base_size = 10.5) +\n  theme(plot.title = element_text(face = \"bold\", margin = margin(b = 4)),\n        plot.subtitle = element_text(margin = margin(b = 8)))\np"
+  },
+  {
+    "objectID": "entries/63-topografia-volcan-contornos/index.html#fuente",
+    "href": "entries/63-topografia-volcan-contornos/index.html#fuente",
+    "title": "Topografía del volcán Maunga Whau (Mapa de curvas de nivel)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/63-topografia-volcan-contornos/index.html#nota-metodológica",
+    "href": "entries/63-topografia-volcan-contornos/index.html#nota-metodológica",
+    "title": "Topografía del volcán Maunga Whau (Mapa de curvas de nivel)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nAltitud topográfica en metros sobre una cuadrícula de 10 × 10 metros del volcán Maunga Whau, Auckland (volcano)."
+  },
+  {
+    "objectID": "entries/65-sismos-profundidad-estaciones/index.html",
+    "href": "entries/65-sismos-profundidad-estaciones/index.html",
+    "title": "Magnitud sísmica frente a estaciones detectoras (Densidad 2D + puntos)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2)\np &lt;- ggplot(quakes, aes(mag, stations)) +\n  geom_point(alpha = 0.25, color = \"#2C3E50\", size = 1.5) +\n  geom_density_2d(color = \"#C0392B\", linewidth = 0.7) +\n  labs(title = \"Magnitud del sismo y red de estaciones detectoras\",\n       subtitle = \"Contornos de densidad bidimensional sobre 1.000 eventos\",\n       x = \"Magnitud (Richter)\", y = \"Estaciones que reportan\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/65-sismos-profundidad-estaciones/index.html#gráfico",
+    "href": "entries/65-sismos-profundidad-estaciones/index.html#gráfico",
+    "title": "Magnitud sísmica frente a estaciones detectoras (Densidad 2D + puntos)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2)\np &lt;- ggplot(quakes, aes(mag, stations)) +\n  geom_point(alpha = 0.25, color = \"#2C3E50\", size = 1.5) +\n  geom_density_2d(color = \"#C0392B\", linewidth = 0.7) +\n  labs(title = \"Magnitud del sismo y red de estaciones detectoras\",\n       subtitle = \"Contornos de densidad bidimensional sobre 1.000 eventos\",\n       x = \"Magnitud (Richter)\", y = \"Estaciones que reportan\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/65-sismos-profundidad-estaciones/index.html#fuente",
+    "href": "entries/65-sismos-profundidad-estaciones/index.html#fuente",
+    "title": "Magnitud sísmica frente a estaciones detectoras (Densidad 2D + puntos)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/65-sismos-profundidad-estaciones/index.html#nota-metodológica",
+    "href": "entries/65-sismos-profundidad-estaciones/index.html#nota-metodológica",
+    "title": "Magnitud sísmica frente a estaciones detectoras (Densidad 2D + puntos)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nRelación entre la magnitud Richter de cada sismo y el número de estaciones sismológicas que lo registraron (quakes)."
+  },
+  {
+    "objectID": "entries/67-calendario-ozono-ny/index.html",
+    "href": "entries/67-calendario-ozono-ny/index.html",
+    "title": "Calendario diario de ozono en Nueva York mayo–septiembre (Heatmap)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- airquality %&gt;% mutate(mes = factor(Month, levels = 5:9, labels = c(\"May\",\"Jun\",\"Jul\",\"Ago\",\"Sep\")))\np &lt;- ggplot(df, aes(Day, mes, fill = Ozone)) +\n  geom_tile(color = \"white\", linewidth = 0.4) +\n  scale_fill_viridis_c(option = \"B\", direction = -1, na.value = \"grey92\", name = \"Ozono (ppb)\") +\n  scale_x_continuous(breaks = seq(1, 31, 3)) +\n  labs(title = \"Calendario de ozono en Nueva York (mayo–septiembre 1973)\",\n       subtitle = \"Gris: días sin medición\", x = \"Día del mes\", y = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/67-calendario-ozono-ny/index.html#gráfico",
+    "href": "entries/67-calendario-ozono-ny/index.html#gráfico",
+    "title": "Calendario diario de ozono en Nueva York mayo–septiembre (Heatmap)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- airquality %&gt;% mutate(mes = factor(Month, levels = 5:9, labels = c(\"May\",\"Jun\",\"Jul\",\"Ago\",\"Sep\")))\np &lt;- ggplot(df, aes(Day, mes, fill = Ozone)) +\n  geom_tile(color = \"white\", linewidth = 0.4) +\n  scale_fill_viridis_c(option = \"B\", direction = -1, na.value = \"grey92\", name = \"Ozono (ppb)\") +\n  scale_x_continuous(breaks = seq(1, 31, 3)) +\n  labs(title = \"Calendario de ozono en Nueva York (mayo–septiembre 1973)\",\n       subtitle = \"Gris: días sin medición\", x = \"Día del mes\", y = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/67-calendario-ozono-ny/index.html#fuente",
+    "href": "entries/67-calendario-ozono-ny/index.html#fuente",
+    "title": "Calendario diario de ozono en Nueva York mayo–septiembre (Heatmap)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/67-calendario-ozono-ny/index.html#nota-metodológica",
+    "href": "entries/67-calendario-ozono-ny/index.html#nota-metodológica",
+    "title": "Calendario diario de ozono en Nueva York mayo–septiembre (Heatmap)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nConcentración diaria de ozono (ppb) por día del mes y mes en el verano de 1973 (airquality)."
+  },
+  {
+    "objectID": "entries/69-pinguinos-elipses-especies/index.html",
+    "href": "entries/69-pinguinos-elipses-especies/index.html",
+    "title": "Morfología de pingüinos antárticos: pico vs. aleta (Elipses de confianza)",
+    "section": "",
+    "text": "Ver código\nlibrary(palmerpenguins); library(dplyr); library(ggplot2)\ndf &lt;- penguins %&gt;% filter(!is.na(bill_length_mm), !is.na(flipper_length_mm))\npal &lt;- c(\"Adelie\"=\"#D97B29\", \"Chinstrap\"=\"#7D3C98\", \"Gentoo\"=\"#168075\")\np &lt;- ggplot(df, aes(flipper_length_mm, bill_length_mm, color = species, fill = species)) +\n  stat_ellipse(geom = \"polygon\", alpha = 0.14, level = 0.95) +\n  geom_point(alpha = 0.78, size = 2.1) +\n  scale_color_manual(values = pal, name = \"Especie\") +\n  scale_fill_manual(values = pal, name = \"Especie\") +\n  labs(title = \"Separación morfológica de pingüinos en la Antártida\",\n       subtitle = \"Elipses de confianza al 95 % por especie\",\n       x = \"Longitud de aleta (mm)\", y = \"Longitud de pico (mm)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/69-pinguinos-elipses-especies/index.html#gráfico",
+    "href": "entries/69-pinguinos-elipses-especies/index.html#gráfico",
+    "title": "Morfología de pingüinos antárticos: pico vs. aleta (Elipses de confianza)",
+    "section": "",
+    "text": "Ver código\nlibrary(palmerpenguins); library(dplyr); library(ggplot2)\ndf &lt;- penguins %&gt;% filter(!is.na(bill_length_mm), !is.na(flipper_length_mm))\npal &lt;- c(\"Adelie\"=\"#D97B29\", \"Chinstrap\"=\"#7D3C98\", \"Gentoo\"=\"#168075\")\np &lt;- ggplot(df, aes(flipper_length_mm, bill_length_mm, color = species, fill = species)) +\n  stat_ellipse(geom = \"polygon\", alpha = 0.14, level = 0.95) +\n  geom_point(alpha = 0.78, size = 2.1) +\n  scale_color_manual(values = pal, name = \"Especie\") +\n  scale_fill_manual(values = pal, name = \"Especie\") +\n  labs(title = \"Separación morfológica de pingüinos en la Antártida\",\n       subtitle = \"Elipses de confianza al 95 % por especie\",\n       x = \"Longitud de aleta (mm)\", y = \"Longitud de pico (mm)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/69-pinguinos-elipses-especies/index.html#fuente",
+    "href": "entries/69-pinguinos-elipses-especies/index.html#fuente",
+    "title": "Morfología de pingüinos antárticos: pico vs. aleta (Elipses de confianza)",
+    "section": "Fuente",
+    "text": "Fuente\nPalmer Station Antarctica LTER / Gorman et al. (paquete palmerpenguins en R)."
+  },
+  {
+    "objectID": "entries/69-pinguinos-elipses-especies/index.html#nota-metodológica",
+    "href": "entries/69-pinguinos-elipses-especies/index.html#nota-metodológica",
+    "title": "Morfología de pingüinos antárticos: pico vs. aleta (Elipses de confianza)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nLongitud del pico frente a longitud de la aleta en 342 pingüinos de tres especies con elipses normales al 95 %."
+  },
+  {
+    "objectID": "entries/71-pinguinos-islas-aluvial/index.html",
+    "href": "entries/71-pinguinos-islas-aluvial/index.html",
+    "title": "Distribución de especies de pingüinos por isla y sexo (Aluvial)",
+    "section": "",
+    "text": "Ver código\nlibrary(palmerpenguins); library(dplyr); library(ggplot2); library(ggalluvial)\ndf &lt;- penguins %&gt;% filter(!is.na(sex)) %&gt;% count(island, species, sex)\np &lt;- ggplot(df, aes(axis1 = island, axis2 = species, axis3 = sex, y = n)) +\n  geom_alluvium(aes(fill = species), width = 0.22, alpha = 0.75) +\n  geom_stratum(width = 0.24, fill = \"grey96\", color = \"grey45\") +\n  geom_text(stat = \"stratum\", aes(label = after_stat(stratum)), size = 3.1) +\n  scale_x_discrete(limits = c(\"Isla\", \"Especie\", \"Sexo\"), expand = c(0.1, 0.05)) +\n  scale_fill_manual(values = c(\"Adelie\"=\"#D97B29\", \"Chinstrap\"=\"#7D3C98\", \"Gentoo\"=\"#168075\")) +\n  labs(title = \"Pingüinos muestreados por isla, especie y sexo\",\n       subtitle = \"Diagrama aluvial (n = 333)\", y = \"Ejemplares\", x = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/71-pinguinos-islas-aluvial/index.html#gráfico",
+    "href": "entries/71-pinguinos-islas-aluvial/index.html#gráfico",
+    "title": "Distribución de especies de pingüinos por isla y sexo (Aluvial)",
+    "section": "",
+    "text": "Ver código\nlibrary(palmerpenguins); library(dplyr); library(ggplot2); library(ggalluvial)\ndf &lt;- penguins %&gt;% filter(!is.na(sex)) %&gt;% count(island, species, sex)\np &lt;- ggplot(df, aes(axis1 = island, axis2 = species, axis3 = sex, y = n)) +\n  geom_alluvium(aes(fill = species), width = 0.22, alpha = 0.75) +\n  geom_stratum(width = 0.24, fill = \"grey96\", color = \"grey45\") +\n  geom_text(stat = \"stratum\", aes(label = after_stat(stratum)), size = 3.1) +\n  scale_x_discrete(limits = c(\"Isla\", \"Especie\", \"Sexo\"), expand = c(0.1, 0.05)) +\n  scale_fill_manual(values = c(\"Adelie\"=\"#D97B29\", \"Chinstrap\"=\"#7D3C98\", \"Gentoo\"=\"#168075\")) +\n  labs(title = \"Pingüinos muestreados por isla, especie y sexo\",\n       subtitle = \"Diagrama aluvial (n = 333)\", y = \"Ejemplares\", x = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/71-pinguinos-islas-aluvial/index.html#fuente",
+    "href": "entries/71-pinguinos-islas-aluvial/index.html#fuente",
+    "title": "Distribución de especies de pingüinos por isla y sexo (Aluvial)",
+    "section": "Fuente",
+    "text": "Fuente\nPalmer Station Antarctica LTER / Gorman et al. (paquete palmerpenguins en R)."
+  },
+  {
+    "objectID": "entries/71-pinguinos-islas-aluvial/index.html#nota-metodológica",
+    "href": "entries/71-pinguinos-islas-aluvial/index.html#nota-metodológica",
+    "title": "Distribución de especies de pingüinos por isla y sexo (Aluvial)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nCruce de isla de muestreo, especie y sexo sobre los 333 ejemplares con registro completo."
+  },
+  {
+    "objectID": "entries/73-ciclo-lince-canadiense/index.html",
+    "href": "entries/73-ciclo-lince-canadiense/index.html",
+    "title": "Ciclos depredador-presa del lince canadiense 1821–1934 (Serie cíclica)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- tibble(year = as.numeric(time(lynx)), n = as.numeric(lynx))\npicos &lt;- df %&gt;% filter(n &gt; 3500)\np &lt;- ggplot(df, aes(year, n)) +\n  geom_line(color = \"#1E8449\", linewidth = 0.85) +\n  geom_point(data = picos, color = \"#B53838\", size = 2.4) +\n  labs(title = \"Ciclos poblacionales del lince canadiense (1821–1934)\",\n       subtitle = \"Oscilación regular ~10 años · Puntos rojos: máximos &gt; 3.500\",\n       x = NULL, y = \"Capturas anuales\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/73-ciclo-lince-canadiense/index.html#gráfico",
+    "href": "entries/73-ciclo-lince-canadiense/index.html#gráfico",
+    "title": "Ciclos depredador-presa del lince canadiense 1821–1934 (Serie cíclica)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- tibble(year = as.numeric(time(lynx)), n = as.numeric(lynx))\npicos &lt;- df %&gt;% filter(n &gt; 3500)\np &lt;- ggplot(df, aes(year, n)) +\n  geom_line(color = \"#1E8449\", linewidth = 0.85) +\n  geom_point(data = picos, color = \"#B53838\", size = 2.4) +\n  labs(title = \"Ciclos poblacionales del lince canadiense (1821–1934)\",\n       subtitle = \"Oscilación regular ~10 años · Puntos rojos: máximos &gt; 3.500\",\n       x = NULL, y = \"Capturas anuales\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/73-ciclo-lince-canadiense/index.html#fuente",
+    "href": "entries/73-ciclo-lince-canadiense/index.html#fuente",
+    "title": "Ciclos depredador-presa del lince canadiense 1821–1934 (Serie cíclica)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/73-ciclo-lince-canadiense/index.html#nota-metodológica",
+    "href": "entries/73-ciclo-lince-canadiense/index.html#nota-metodológica",
+    "title": "Ciclos depredador-presa del lince canadiense 1821–1934 (Serie cíclica)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nCapturas anuales de lince en el río Mackenzie (Canadá) entre 1821 y 1934 (lynx), ejemplo clásico de ciclo ecológico decenal."
+  },
+  {
+    "objectID": "entries/75-cangrejos-morfologia-facetada/index.html",
+    "href": "entries/75-cangrejos-morfologia-facetada/index.html",
+    "title": "Morfología de cangrejos Leptograpsus por especie y sexo (Facetas)",
+    "section": "",
+    "text": "Ver código\nlibrary(MASS); library(ggplot2); library(dplyr)\ndf &lt;- crabs %&gt;% mutate(especie = recode(sp, \"B\" = \"Variedad azul\", \"O\" = \"Variedad naranja\"),\n                       sexo = recode(sex, \"F\" = \"Hembra\", \"M\" = \"Macho\"))\np &lt;- ggplot(df, aes(CL, CW, color = sexo)) +\n  geom_point(alpha = 0.72, size = 2) +\n  geom_smooth(method = \"lm\", se = FALSE, linewidth = 0.8) +\n  facet_wrap(~especie) +\n  scale_color_manual(values = c(\"Hembra\" = \"#C0392B\", \"Macho\" = \"#1F618D\"), name = NULL) +\n  labs(title = \"Alometría del caparazón en cangrejos Leptograpsus\",\n       subtitle = \"Longitud frente a anchura (mm) por variedad y sexo\",\n       x = \"Longitud del caparazón (mm)\", y = \"Anchura del caparazón (mm)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", strip.text = element_text(face = \"bold\"),\n        panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/75-cangrejos-morfologia-facetada/index.html#gráfico",
+    "href": "entries/75-cangrejos-morfologia-facetada/index.html#gráfico",
+    "title": "Morfología de cangrejos Leptograpsus por especie y sexo (Facetas)",
+    "section": "",
+    "text": "Ver código\nlibrary(MASS); library(ggplot2); library(dplyr)\ndf &lt;- crabs %&gt;% mutate(especie = recode(sp, \"B\" = \"Variedad azul\", \"O\" = \"Variedad naranja\"),\n                       sexo = recode(sex, \"F\" = \"Hembra\", \"M\" = \"Macho\"))\np &lt;- ggplot(df, aes(CL, CW, color = sexo)) +\n  geom_point(alpha = 0.72, size = 2) +\n  geom_smooth(method = \"lm\", se = FALSE, linewidth = 0.8) +\n  facet_wrap(~especie) +\n  scale_color_manual(values = c(\"Hembra\" = \"#C0392B\", \"Macho\" = \"#1F618D\"), name = NULL) +\n  labs(title = \"Alometría del caparazón en cangrejos Leptograpsus\",\n       subtitle = \"Longitud frente a anchura (mm) por variedad y sexo\",\n       x = \"Longitud del caparazón (mm)\", y = \"Anchura del caparazón (mm)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", strip.text = element_text(face = \"bold\"),\n        panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/75-cangrejos-morfologia-facetada/index.html#fuente",
+    "href": "entries/75-cangrejos-morfologia-facetada/index.html#fuente",
+    "title": "Morfología de cangrejos Leptograpsus por especie y sexo (Facetas)",
+    "section": "Fuente",
+    "text": "Fuente\nPaquete MASS en R (MASS::crabs, Campbell & Mahon 1974)."
+  },
+  {
+    "objectID": "entries/75-cangrejos-morfologia-facetada/index.html#nota-metodológica",
+    "href": "entries/75-cangrejos-morfologia-facetada/index.html#nota-metodológica",
+    "title": "Morfología de cangrejos Leptograpsus por especie y sexo (Facetas)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nLongitud frente a anchura del caparazón (mm) en 200 cangrejos distinguiendo variedad cromática (azul/naranja) y sexo."
+  },
+  {
+    "objectID": "entries/77-titanic-supervivencia-aluvial/index.html",
+    "href": "entries/77-titanic-supervivencia-aluvial/index.html",
+    "title": "Supervivencia en el Titanic por clase y sexo (Aluvial)",
+    "section": "",
+    "text": "Ver código\nlibrary(dplyr); library(ggplot2); library(ggalluvial)\ndf &lt;- as.data.frame(Titanic) %&gt;% filter(Freq &gt; 0) %&gt;%\n  mutate(Survived = recode(as.character(Survived), \"No\" = \"Fallecido\", \"Yes\" = \"Superviviente\"))\np &lt;- ggplot(df, aes(axis1 = Class, axis2 = Sex, axis3 = Survived, y = Freq)) +\n  geom_alluvium(aes(fill = Survived), width = 0.22, alpha = 0.75) +\n  geom_stratum(width = 0.24, fill = \"grey96\", color = \"grey45\") +\n  geom_text(stat = \"stratum\", aes(label = after_stat(stratum)), size = 3) +\n  scale_x_discrete(limits = c(\"Clase\", \"Sexo\", \"Resultado\"), expand = c(0.1, 0.05)) +\n  scale_fill_manual(values = c(\"Fallecido\" = \"#B53838\", \"Superviviente\" = \"#1E8449\")) +\n  labs(title = \"Supervivencia en el RMS Titanic por clase y sexo\",\n       subtitle = \"Total: 2.201 personas a bordo\", y = \"Personas\", x = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/77-titanic-supervivencia-aluvial/index.html#gráfico",
+    "href": "entries/77-titanic-supervivencia-aluvial/index.html#gráfico",
+    "title": "Supervivencia en el Titanic por clase y sexo (Aluvial)",
+    "section": "",
+    "text": "Ver código\nlibrary(dplyr); library(ggplot2); library(ggalluvial)\ndf &lt;- as.data.frame(Titanic) %&gt;% filter(Freq &gt; 0) %&gt;%\n  mutate(Survived = recode(as.character(Survived), \"No\" = \"Fallecido\", \"Yes\" = \"Superviviente\"))\np &lt;- ggplot(df, aes(axis1 = Class, axis2 = Sex, axis3 = Survived, y = Freq)) +\n  geom_alluvium(aes(fill = Survived), width = 0.22, alpha = 0.75) +\n  geom_stratum(width = 0.24, fill = \"grey96\", color = \"grey45\") +\n  geom_text(stat = \"stratum\", aes(label = after_stat(stratum)), size = 3) +\n  scale_x_discrete(limits = c(\"Clase\", \"Sexo\", \"Resultado\"), expand = c(0.1, 0.05)) +\n  scale_fill_manual(values = c(\"Fallecido\" = \"#B53838\", \"Superviviente\" = \"#1E8449\")) +\n  labs(title = \"Supervivencia en el RMS Titanic por clase y sexo\",\n       subtitle = \"Total: 2.201 personas a bordo\", y = \"Personas\", x = NULL) +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/77-titanic-supervivencia-aluvial/index.html#fuente",
+    "href": "entries/77-titanic-supervivencia-aluvial/index.html#fuente",
+    "title": "Supervivencia en el Titanic por clase y sexo (Aluvial)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/77-titanic-supervivencia-aluvial/index.html#nota-metodológica",
+    "href": "entries/77-titanic-supervivencia-aluvial/index.html#nota-metodológica",
+    "title": "Supervivencia en el Titanic por clase y sexo (Aluvial)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nDesglose de los 2.201 pasajeros y tripulantes del RMS Titanic según clase, sexo y supervivencia (Titanic)."
+  },
+  {
+    "objectID": "entries/79-correlacion-cantones-suizos/index.html",
+    "href": "entries/79-correlacion-cantones-suizos/index.html",
+    "title": "Correlación de indicadores socioeconómicos en Suiza 1888 (Matriz)",
+    "section": "",
+    "text": "Ver código\nlibrary(dplyr); library(ggplot2)\nmat &lt;- cor(swiss)\ncor_df &lt;- as.data.frame(as.table(mat)) %&gt;% rename(x = Var1, y = Var2, r = Freq)\np &lt;- ggplot(cor_df, aes(x, y, fill = r)) +\n  geom_tile(color = \"white\", linewidth = 0.6) +\n  geom_text(aes(label = sprintf(\"%.2f\", r)), size = 3, color = ifelse(abs(cor_df$r) &gt; 0.55, \"white\", \"grey20\")) +\n  scale_fill_gradient2(low = \"#B53838\", mid = \"#F7F7F7\", high = \"#1F4E79\", midpoint = 0, limits = c(-1, 1), name = \"r\") +\n  coord_equal() +\n  labs(title = \"Correlación socioeconómica en cantones suizos (1888)\",\n       subtitle = \"47 provincias francófonas (dataset swiss)\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 10) +\n  theme(axis.text.x = element_text(angle = 35, hjust = 1), panel.grid = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/79-correlacion-cantones-suizos/index.html#gráfico",
+    "href": "entries/79-correlacion-cantones-suizos/index.html#gráfico",
+    "title": "Correlación de indicadores socioeconómicos en Suiza 1888 (Matriz)",
+    "section": "",
+    "text": "Ver código\nlibrary(dplyr); library(ggplot2)\nmat &lt;- cor(swiss)\ncor_df &lt;- as.data.frame(as.table(mat)) %&gt;% rename(x = Var1, y = Var2, r = Freq)\np &lt;- ggplot(cor_df, aes(x, y, fill = r)) +\n  geom_tile(color = \"white\", linewidth = 0.6) +\n  geom_text(aes(label = sprintf(\"%.2f\", r)), size = 3, color = ifelse(abs(cor_df$r) &gt; 0.55, \"white\", \"grey20\")) +\n  scale_fill_gradient2(low = \"#B53838\", mid = \"#F7F7F7\", high = \"#1F4E79\", midpoint = 0, limits = c(-1, 1), name = \"r\") +\n  coord_equal() +\n  labs(title = \"Correlación socioeconómica en cantones suizos (1888)\",\n       subtitle = \"47 provincias francófonas (dataset swiss)\", x = NULL, y = NULL) +\n  theme_minimal(base_size = 10) +\n  theme(axis.text.x = element_text(angle = 35, hjust = 1), panel.grid = element_blank(),\n        plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/79-correlacion-cantones-suizos/index.html#fuente",
+    "href": "entries/79-correlacion-cantones-suizos/index.html#fuente",
+    "title": "Correlación de indicadores socioeconómicos en Suiza 1888 (Matriz)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/79-correlacion-cantones-suizos/index.html#nota-metodológica",
+    "href": "entries/79-correlacion-cantones-suizos/index.html#nota-metodológica",
+    "title": "Correlación de indicadores socioeconómicos en Suiza 1888 (Matriz)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nCorrelación de Pearson entre fertilidad, agricultura, educación, instrucción militar, religión católica y mortalidad infantil en 47 provincias francófonas suizas (swiss)."
+  },
+  {
+    "objectID": "entries/81-seguridad-vial-cinturon-uk/index.html",
+    "href": "entries/81-seguridad-vial-cinturon-uk/index.html",
+    "title": "Efecto de la ley del cinturón de seguridad en Reino Unido 1969–1984 (Intervención)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- tibble(t = as.numeric(time(Seatbelts)), victimas = as.numeric(Seatbelts[, \"DriversKilled\"]),\n             ley = as.numeric(Seatbelts[, \"law\"]))\np &lt;- ggplot(df, aes(t, victimas)) +\n  geom_line(color = \"#2C3E50\", linewidth = 0.75) +\n  geom_vline(xintercept = 1983 + 1/12, color = \"#C0392B\", linetype = \"dashed\", linewidth = 0.9) +\n  annotate(\"text\", x = 1983.2, y = 190, label = \"Ley del cinturón (1983)\", hjust = 0, color = \"#C0392B\", size = 3.2, fontface = \"bold\") +\n  labs(title = \"Conductores fallecidos al mes en Reino Unido (1969–1984)\",\n       subtitle = \"Serie mensual con línea de intervención legislativa\", x = NULL, y = \"Fallecidos / mes\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/81-seguridad-vial-cinturon-uk/index.html#gráfico",
+    "href": "entries/81-seguridad-vial-cinturon-uk/index.html#gráfico",
+    "title": "Efecto de la ley del cinturón de seguridad en Reino Unido 1969–1984 (Intervención)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr)\ndf &lt;- tibble(t = as.numeric(time(Seatbelts)), victimas = as.numeric(Seatbelts[, \"DriversKilled\"]),\n             ley = as.numeric(Seatbelts[, \"law\"]))\np &lt;- ggplot(df, aes(t, victimas)) +\n  geom_line(color = \"#2C3E50\", linewidth = 0.75) +\n  geom_vline(xintercept = 1983 + 1/12, color = \"#C0392B\", linetype = \"dashed\", linewidth = 0.9) +\n  annotate(\"text\", x = 1983.2, y = 190, label = \"Ley del cinturón (1983)\", hjust = 0, color = \"#C0392B\", size = 3.2, fontface = \"bold\") +\n  labs(title = \"Conductores fallecidos al mes en Reino Unido (1969–1984)\",\n       subtitle = \"Serie mensual con línea de intervención legislativa\", x = NULL, y = \"Fallecidos / mes\") +\n  theme_minimal(base_size = 11) +\n  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/81-seguridad-vial-cinturon-uk/index.html#fuente",
+    "href": "entries/81-seguridad-vial-cinturon-uk/index.html#fuente",
+    "title": "Efecto de la ley del cinturón de seguridad en Reino Unido 1969–1984 (Intervención)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/81-seguridad-vial-cinturon-uk/index.html#nota-metodológica",
+    "href": "entries/81-seguridad-vial-cinturon-uk/index.html#nota-metodológica",
+    "title": "Efecto de la ley del cinturón de seguridad en Reino Unido 1969–1984 (Intervención)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nConductores fallecidos o heridos graves cada mes en Reino Unido; línea vertical roja marca la obligatoriedad del cinturón el 31 de enero de 1983 (Seatbelts)."
+  },
+  {
+    "objectID": "entries/83-consumo-vehiculos-clase/index.html",
+    "href": "entries/83-consumo-vehiculos-clase/index.html",
+    "title": "Eficiencia de combustible por clase de vehículo (Boxplot ordenado)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr); library(forcats)\ndf &lt;- mpg %&gt;% mutate(class = fct_reorder(class, hwy, .fun = median))\np &lt;- ggplot(df, aes(class, hwy, fill = class)) +\n  geom_boxplot(alpha = 0.72, width = 0.6, outlier.alpha = 0.5) +\n  coord_flip() +\n  scale_fill_brewer(palette = \"Set3\") +\n  labs(title = \"Consumo en autopista según tipo de vehículo\",\n       subtitle = \"Millas por galón (mayor valor = menor consumo)\", x = NULL, y = \"Millas por galón (autopista)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/83-consumo-vehiculos-clase/index.html#gráfico",
+    "href": "entries/83-consumo-vehiculos-clase/index.html#gráfico",
+    "title": "Eficiencia de combustible por clase de vehículo (Boxplot ordenado)",
+    "section": "",
+    "text": "Ver código\nlibrary(ggplot2); library(dplyr); library(forcats)\ndf &lt;- mpg %&gt;% mutate(class = fct_reorder(class, hwy, .fun = median))\np &lt;- ggplot(df, aes(class, hwy, fill = class)) +\n  geom_boxplot(alpha = 0.72, width = 0.6, outlier.alpha = 0.5) +\n  coord_flip() +\n  scale_fill_brewer(palette = \"Set3\") +\n  labs(title = \"Consumo en autopista según tipo de vehículo\",\n       subtitle = \"Millas por galón (mayor valor = menor consumo)\", x = NULL, y = \"Millas por galón (autopista)\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"none\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/83-consumo-vehiculos-clase/index.html#fuente",
+    "href": "entries/83-consumo-vehiculos-clase/index.html#fuente",
+    "title": "Eficiencia de combustible por clase de vehículo (Boxplot ordenado)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete ggplot2 de R."
+  },
+  {
+    "objectID": "entries/83-consumo-vehiculos-clase/index.html#nota-metodológica",
+    "href": "entries/83-consumo-vehiculos-clase/index.html#nota-metodológica",
+    "title": "Eficiencia de combustible por clase de vehículo (Boxplot ordenado)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nConsumo en autopista (millas por galón) en 234 modelos de automóviles agrupados por segmento (ggplot2::mpg)."
+  },
+  {
+    "objectID": "entries/85-mapa-criminalidad-eeuu/index.html",
+    "href": "entries/85-mapa-criminalidad-eeuu/index.html",
+    "title": "Tasa de agresiones por estado en EE. UU. en 1973 (Mapa estatal)",
+    "section": "",
+    "text": "Ver código\nlibrary(dplyr); library(ggplot2); library(maps)\ndf &lt;- USArrests %&gt;% tibble::rownames_to_column(\"region\") %&gt;% mutate(region = tolower(region))\nusa &lt;- map_data(\"state\") %&gt;% left_join(df, by = \"region\")\np &lt;- ggplot(usa, aes(long, lat, group = group, fill = Assault)) +\n  geom_polygon(color = \"white\", linewidth = 0.25) +\n  coord_quickmap() +\n  scale_fill_viridis_c(option = \"A\", direction = -1, name = \"Por 100k hab.\") +\n  labs(title = \"Tasa de detenciones por agresión en Estados Unidos (1973)\",\n       subtitle = \"Por cada 100.000 habitantes (estados continentales)\") +\n  theme_void(base_size = 10.5) +\n  theme(legend.position = \"bottom\", legend.key.width = unit(1.5, \"cm\"),\n        plot.title = element_text(face = \"bold\", margin = margin(b = 4)),\n        plot.subtitle = element_text(margin = margin(b = 8)))\np"
+  },
+  {
+    "objectID": "entries/85-mapa-criminalidad-eeuu/index.html#gráfico",
+    "href": "entries/85-mapa-criminalidad-eeuu/index.html#gráfico",
+    "title": "Tasa de agresiones por estado en EE. UU. en 1973 (Mapa estatal)",
+    "section": "",
+    "text": "Ver código\nlibrary(dplyr); library(ggplot2); library(maps)\ndf &lt;- USArrests %&gt;% tibble::rownames_to_column(\"region\") %&gt;% mutate(region = tolower(region))\nusa &lt;- map_data(\"state\") %&gt;% left_join(df, by = \"region\")\np &lt;- ggplot(usa, aes(long, lat, group = group, fill = Assault)) +\n  geom_polygon(color = \"white\", linewidth = 0.25) +\n  coord_quickmap() +\n  scale_fill_viridis_c(option = \"A\", direction = -1, name = \"Por 100k hab.\") +\n  labs(title = \"Tasa de detenciones por agresión en Estados Unidos (1973)\",\n       subtitle = \"Por cada 100.000 habitantes (estados continentales)\") +\n  theme_void(base_size = 10.5) +\n  theme(legend.position = \"bottom\", legend.key.width = unit(1.5, \"cm\"),\n        plot.title = element_text(face = \"bold\", margin = margin(b = 4)),\n        plot.subtitle = element_text(margin = margin(b = 8)))\np"
+  },
+  {
+    "objectID": "entries/85-mapa-criminalidad-eeuu/index.html#fuente",
+    "href": "entries/85-mapa-criminalidad-eeuu/index.html#fuente",
+    "title": "Tasa de agresiones por estado en EE. UU. en 1973 (Mapa estatal)",
+    "section": "Fuente",
+    "text": "Fuente\nConjunto de datos público integrado en el paquete base datasets de R."
+  },
+  {
+    "objectID": "entries/85-mapa-criminalidad-eeuu/index.html#nota-metodológica",
+    "href": "entries/85-mapa-criminalidad-eeuu/index.html#nota-metodológica",
+    "title": "Tasa de agresiones por estado en EE. UU. en 1973 (Mapa estatal)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nDetenciones por agresión por cada 100.000 habitantes en los 48 estados continentales (USArrests, 1973)."
+  },
+  {
+    "objectID": "entries/87-kaplan-meier-supervivencia/index.html",
+    "href": "entries/87-kaplan-meier-supervivencia/index.html",
+    "title": "Curva de supervivencia de Kaplan-Meier por sexo (Escalonado clínico)",
+    "section": "",
+    "text": "Ver código\nlibrary(survival); library(dplyr); library(ggplot2); library(scales)\nfit &lt;- survfit(Surv(time, status == 2) ~ sex, data = lung)\nkm &lt;- tibble(time = fit$time, surv = fit$surv, lower = fit$lower, upper = fit$upper,\n             sexo = rep(c(\"Hombres\", \"Mujeres\"), fit$strata))\np &lt;- ggplot(km, aes(time, surv, color = sexo, fill = sexo)) +\n  geom_ribbon(aes(ymin = lower, ymax = upper), alpha = 0.16, color = NA) +\n  geom_step(linewidth = 1) +\n  scale_y_continuous(labels = percent, limits = c(0, 1)) +\n  scale_color_manual(values = c(\"Hombres\" = \"#1F618D\", \"Mujeres\" = \"#C0392B\"), name = NULL) +\n  scale_fill_manual(values = c(\"Hombres\" = \"#1F618D\", \"Mujeres\" = \"#C0392B\"), name = NULL) +\n  labs(title = \"Curvas de supervivencia de Kaplan-Meier por sexo\",\n       subtitle = \"Estudio clínico NCCTG (bandas de confianza al 95 %)\",\n       x = \"Tiempo de seguimiento (días)\", y = \"Probabilidad de supervivencia\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/87-kaplan-meier-supervivencia/index.html#gráfico",
+    "href": "entries/87-kaplan-meier-supervivencia/index.html#gráfico",
+    "title": "Curva de supervivencia de Kaplan-Meier por sexo (Escalonado clínico)",
+    "section": "",
+    "text": "Ver código\nlibrary(survival); library(dplyr); library(ggplot2); library(scales)\nfit &lt;- survfit(Surv(time, status == 2) ~ sex, data = lung)\nkm &lt;- tibble(time = fit$time, surv = fit$surv, lower = fit$lower, upper = fit$upper,\n             sexo = rep(c(\"Hombres\", \"Mujeres\"), fit$strata))\np &lt;- ggplot(km, aes(time, surv, color = sexo, fill = sexo)) +\n  geom_ribbon(aes(ymin = lower, ymax = upper), alpha = 0.16, color = NA) +\n  geom_step(linewidth = 1) +\n  scale_y_continuous(labels = percent, limits = c(0, 1)) +\n  scale_color_manual(values = c(\"Hombres\" = \"#1F618D\", \"Mujeres\" = \"#C0392B\"), name = NULL) +\n  scale_fill_manual(values = c(\"Hombres\" = \"#1F618D\", \"Mujeres\" = \"#C0392B\"), name = NULL) +\n  labs(title = \"Curvas de supervivencia de Kaplan-Meier por sexo\",\n       subtitle = \"Estudio clínico NCCTG (bandas de confianza al 95 %)\",\n       x = \"Tiempo de seguimiento (días)\", y = \"Probabilidad de supervivencia\") +\n  theme_minimal(base_size = 11) +\n  theme(legend.position = \"top\", panel.grid.minor = element_blank(), plot.title = element_text(face = \"bold\"))\np"
+  },
+  {
+    "objectID": "entries/87-kaplan-meier-supervivencia/index.html#fuente",
+    "href": "entries/87-kaplan-meier-supervivencia/index.html#fuente",
+    "title": "Curva de supervivencia de Kaplan-Meier por sexo (Escalonado clínico)",
+    "section": "Fuente",
+    "text": "Fuente\nNorth Central Cancer Treatment Group (paquete survival::lung en R)."
+  },
+  {
+    "objectID": "entries/87-kaplan-meier-supervivencia/index.html#nota-metodológica",
+    "href": "entries/87-kaplan-meier-supervivencia/index.html#nota-metodológica",
+    "title": "Curva de supervivencia de Kaplan-Meier por sexo (Escalonado clínico)",
+    "section": "Nota metodológica",
+    "text": "Nota metodológica\nEstimador de Kaplan-Meier de probabilidad de supervivencia a lo largo del tiempo en días (n = 228 pacientes con cáncer de pulmón avanzado)."
   }
 ]

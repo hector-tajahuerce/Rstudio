@@ -1,0 +1,45 @@
+---
+title: "Morfología de cangrejos Leptograpsus por especie y sexo (Facetas)"
+image: miniatura.png
+date: 2026-09-11
+categories: ["Ecología", "Relaciones", "Pequeños múltiplos"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5
+
+library(MASS); library(ggplot2); library(dplyr)
+df <- crabs %>% mutate(especie = recode(sp, "B" = "Variedad azul", "O" = "Variedad naranja"),
+                       sexo = recode(sex, "F" = "Hembra", "M" = "Macho"))
+p <- ggplot(df, aes(CL, CW, color = sexo)) +
+  geom_point(alpha = 0.72, size = 2) +
+  geom_smooth(method = "lm", se = FALSE, linewidth = 0.8) +
+  facet_wrap(~especie) +
+  scale_color_manual(values = c("Hembra" = "#C0392B", "Macho" = "#1F618D"), name = NULL) +
+  labs(title = "Alometría del caparazón en cangrejos Leptograpsus",
+       subtitle = "Longitud frente a anchura (mm) por variedad y sexo",
+       x = "Longitud del caparazón (mm)", y = "Anchura del caparazón (mm)") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "top", strip.text = element_text(face = "bold"),
+        panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Paquete `MASS` en R (`MASS::crabs`, Campbell & Mahon 1974).
+
+## Nota metodológica
+
+Longitud frente a anchura del caparazón (mm) en 200 cangrejos distinguiendo variedad cromática (azul/naranja) y sexo.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5, dpi = 150, bg = "white")
+```

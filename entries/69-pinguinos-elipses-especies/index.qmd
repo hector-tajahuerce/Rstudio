@@ -1,0 +1,44 @@
+---
+title: "Morfología de pingüinos antárticos: pico vs. aleta (Elipses de confianza)"
+image: miniatura.png
+date: 2026-09-05
+categories: ["Ecología", "Relaciones", "Dispersión"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5.2
+
+library(palmerpenguins); library(dplyr); library(ggplot2)
+df <- penguins %>% filter(!is.na(bill_length_mm), !is.na(flipper_length_mm))
+pal <- c("Adelie"="#D97B29", "Chinstrap"="#7D3C98", "Gentoo"="#168075")
+p <- ggplot(df, aes(flipper_length_mm, bill_length_mm, color = species, fill = species)) +
+  stat_ellipse(geom = "polygon", alpha = 0.14, level = 0.95) +
+  geom_point(alpha = 0.78, size = 2.1) +
+  scale_color_manual(values = pal, name = "Especie") +
+  scale_fill_manual(values = pal, name = "Especie") +
+  labs(title = "Separación morfológica de pingüinos en la Antártida",
+       subtitle = "Elipses de confianza al 95 % por especie",
+       x = "Longitud de aleta (mm)", y = "Longitud de pico (mm)") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "top", panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Palmer Station Antarctica LTER / Gorman et al. (paquete `palmerpenguins` en R).
+
+## Nota metodológica
+
+Longitud del pico frente a longitud de la aleta en 342 pingüinos de tres especies con elipses normales al 95 %.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5.2, dpi = 150, bg = "white")
+```

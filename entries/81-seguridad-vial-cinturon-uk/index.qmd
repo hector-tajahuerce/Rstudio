@@ -1,0 +1,42 @@
+---
+title: "Efecto de la ley del cinturón de seguridad en Reino Unido 1969–1984 (Intervención)"
+image: miniatura.png
+date: 2026-09-17
+categories: ["Sociedad", "Salud", "Líneas"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.8
+#| fig-height: 4.8
+
+library(ggplot2); library(dplyr)
+df <- tibble(t = as.numeric(time(Seatbelts)), victimas = as.numeric(Seatbelts[, "DriversKilled"]),
+             ley = as.numeric(Seatbelts[, "law"]))
+p <- ggplot(df, aes(t, victimas)) +
+  geom_line(color = "#2C3E50", linewidth = 0.75) +
+  geom_vline(xintercept = 1983 + 1/12, color = "#C0392B", linetype = "dashed", linewidth = 0.9) +
+  annotate("text", x = 1983.2, y = 190, label = "Ley del cinturón (1983)", hjust = 0, color = "#C0392B", size = 3.2, fontface = "bold") +
+  labs(title = "Conductores fallecidos al mes en Reino Unido (1969–1984)",
+       subtitle = "Serie mensual con línea de intervención legislativa", x = NULL, y = "Fallecidos / mes") +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete base `datasets` de R.
+
+## Nota metodológica
+
+Conductores fallecidos o heridos graves cada mes en Reino Unido; línea vertical roja marca la obligatoriedad del cinturón el 31 de enero de 1983 (`Seatbelts`).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.8, height = 4.8, dpi = 150, bg = "white")
+```

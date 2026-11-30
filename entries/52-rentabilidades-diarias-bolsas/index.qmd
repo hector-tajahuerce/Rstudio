@@ -1,0 +1,46 @@
+---
+title: "Distribución de rentabilidades diarias bursátiles en Europa (Histograma)"
+image: miniatura.png
+date: 2026-08-19
+categories: ["Economía", "Finanzas", "Distribución"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.8
+#| fig-height: 5.2
+
+library(dplyr); library(tidyr); library(ggplot2)
+m <- as.data.frame(EuStockMarkets) %>%
+  mutate(across(everything(), ~ 100 * (.x / lag(.x) - 1))) %>%
+  slice(-1) %>% pivot_longer(everything(), names_to = "indice", values_to = "ret") %>%
+  filter(abs(ret) <= 5)
+p <- ggplot(m, aes(ret, fill = indice)) +
+  geom_histogram(aes(y = after_stat(density)), bins = 45, alpha = 0.5, color = "white") +
+  geom_density(color = "grey20", linewidth = 0.6) +
+  facet_wrap(~indice, ncol = 2) +
+  scale_fill_brewer(palette = "Set2") +
+  labs(title = "Rentabilidades diarias de las bolsas europeas (1991–1998)",
+       subtitle = "Histograma y densidad (acotado a ±5 %)", x = "Variación diaria (%)", y = "Densidad") +
+  theme_minimal(base_size = 10.5) +
+  theme(legend.position = "none", strip.text = element_text(face = "bold"),
+        panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete base `datasets` de R.
+
+## Nota metodológica
+
+Variación porcentual diaria de cierre a cierre en DAX, SMI, CAC y FTSE (1991–1998), mostrando colas pesadas.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.8, height = 5.2, dpi = 150, bg = "white")
+```

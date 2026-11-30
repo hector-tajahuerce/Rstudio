@@ -1,0 +1,16 @@
+---
+title: "Fuentes de datos"
+---
+
+Todas las visualizaciones de esta galería son reproducibles y emplean conjuntos de datos públicos o integrados en paquetes estándar de R:
+
+| Conjunto de datos | Cobertura y variables | Origen |
+| :--- | :--- | :--- |
+| **SIPRI Military Expenditure** | Gasto militar (1949–2025): % PIB, USD constantes, per cápita, % gasto público y totales regionales | [sipri.org/databases/milex](https://www.sipri.org/databases/milex) |
+| **SIPRI Arms Transfers** | Flujos bilaterales de transferencias de armas mayores (2014–2025, millones TIV) | [sipri.org/databases/armstransfers](https://www.sipri.org/databases/armstransfers) |
+| **Elecciones Generales 29-N 2026** | Votos, escaños, participación, blanco y nulo por provincia y CC. AA. (Congreso) | Ministerio del Interior (vía [generales29n.com](https://generales29n.com)) |
+| **Gapminder** | Esperanza de vida, PIB per cápita y población en 142 países (1952–2007) | Paquete `gapminder` (Gapminder Foundation) |
+| **Palmer Penguins** | Biometría de 344 pingüinos de tres especies en el archipiélago Palmer (Antártida) | Paquete `palmerpenguins` (Gorman et al.) |
+| **Mauna Loa CO₂ / Clima y Ciencia** | Concentración atmosférica de CO₂ (1959–1997), manchas solares, sismos de Fiyi, topografía volcánica, calidad del aire en Nueva York y caudal del Nilo | Paquete base `datasets` (NOAA, USGS, etc.) |
+| **Economía y Finanzas** | Macroeconomía EE. UU. (`economics`), mercado inmobiliario de Texas (`txhousing`), índices bursátiles europeos (`EuStockMarkets`), ahorro por país (`LifeCycleSavings`) y mercado de diamantes (`diamonds`) | `ggplot2` y `datasets` |
+| **Sociedad, Demografía y Salud** | Indicadores demográficos suizos (`swiss`), criminalidad por estado (`USArrests`), seguridad vial en Reino Unido (`Seatbelts`), supervivencia en cáncer (`survival::lung`), admisiones Berkeley (`UCBAdmissions`), Titanic y medio oeste EE. UU. (`midwest`) | `datasets`, `ggplot2`, `MASS` y `survival` |

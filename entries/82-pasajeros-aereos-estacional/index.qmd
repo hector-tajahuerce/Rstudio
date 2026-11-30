@@ -1,0 +1,42 @@
+---
+title: "Estacionalidad de pasajeros aéreos internacionales 1949–1960 (Años superpuestos)"
+image: miniatura.png
+date: 2026-09-18
+categories: ["Transporte", "Series temporales", "Líneas"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5
+
+library(ggplot2); library(dplyr)
+df <- tibble(year = floor(as.numeric(time(AirPassengers))),
+             mes = factor(cycle(AirPassengers), levels = 1:12, labels = c("Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic")),
+             pax = as.numeric(AirPassengers))
+p <- ggplot(df, aes(mes, pax, group = year, color = year)) +
+  geom_line(linewidth = 0.9) +
+  scale_color_viridis_c(option = "D", direction = -1, name = "Año") +
+  labs(title = "Crecimiento y estacionalidad del tráfico aéreo (1949–1960)",
+       subtitle = "Miles de pasajeros internacionales por mes", x = NULL, y = "Miles de pasajeros") +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete base `datasets` de R.
+
+## Nota metodológica
+
+Miles de pasajeros mensuales en aerolíneas internacionales superponiendo cada año para destacar el crecimiento y el pico estival (`AirPassengers`).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5, dpi = 150, bg = "white")
+```

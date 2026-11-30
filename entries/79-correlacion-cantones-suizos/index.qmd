@@ -1,0 +1,44 @@
+---
+title: "Correlación de indicadores socioeconómicos en Suiza 1888 (Matriz)"
+image: miniatura.png
+date: 2026-09-15
+categories: ["Sociedad", "Demografía", "Correlación"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7
+#| fig-height: 5.8
+
+library(dplyr); library(ggplot2)
+mat <- cor(swiss)
+cor_df <- as.data.frame(as.table(mat)) %>% rename(x = Var1, y = Var2, r = Freq)
+p <- ggplot(cor_df, aes(x, y, fill = r)) +
+  geom_tile(color = "white", linewidth = 0.6) +
+  geom_text(aes(label = sprintf("%.2f", r)), size = 3, color = ifelse(abs(cor_df$r) > 0.55, "white", "grey20")) +
+  scale_fill_gradient2(low = "#B53838", mid = "#F7F7F7", high = "#1F4E79", midpoint = 0, limits = c(-1, 1), name = "r") +
+  coord_equal() +
+  labs(title = "Correlación socioeconómica en cantones suizos (1888)",
+       subtitle = "47 provincias francófonas (dataset swiss)", x = NULL, y = NULL) +
+  theme_minimal(base_size = 10) +
+  theme(axis.text.x = element_text(angle = 35, hjust = 1), panel.grid = element_blank(),
+        plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete base `datasets` de R.
+
+## Nota metodológica
+
+Correlación de Pearson entre fertilidad, agricultura, educación, instrucción militar, religión católica y mortalidad infantil en 47 provincias francófonas suizas (`swiss`).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7, height = 5.8, dpi = 150, bg = "white")
+```

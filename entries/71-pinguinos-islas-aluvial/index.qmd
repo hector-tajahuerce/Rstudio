@@ -1,0 +1,43 @@
+---
+title: "Distribución de especies de pingüinos por isla y sexo (Aluvial)"
+image: miniatura.png
+date: 2026-09-07
+categories: ["Ecología", "Flujos", "Aluvial"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5
+
+library(palmerpenguins); library(dplyr); library(ggplot2); library(ggalluvial)
+df <- penguins %>% filter(!is.na(sex)) %>% count(island, species, sex)
+p <- ggplot(df, aes(axis1 = island, axis2 = species, axis3 = sex, y = n)) +
+  geom_alluvium(aes(fill = species), width = 0.22, alpha = 0.75) +
+  geom_stratum(width = 0.24, fill = "grey96", color = "grey45") +
+  geom_text(stat = "stratum", aes(label = after_stat(stratum)), size = 3.1) +
+  scale_x_discrete(limits = c("Isla", "Especie", "Sexo"), expand = c(0.1, 0.05)) +
+  scale_fill_manual(values = c("Adelie"="#D97B29", "Chinstrap"="#7D3C98", "Gentoo"="#168075")) +
+  labs(title = "Pingüinos muestreados por isla, especie y sexo",
+       subtitle = "Diagrama aluvial (n = 333)", y = "Ejemplares", x = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Palmer Station Antarctica LTER / Gorman et al. (paquete `palmerpenguins` en R).
+
+## Nota metodológica
+
+Cruce de isla de muestreo, especie y sexo sobre los 333 ejemplares con registro completo.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5, dpi = 150, bg = "white")
+```

@@ -1,0 +1,42 @@
+---
+title: "Distribución geográfica de 1.000 sismos cerca de Fiyi (Mapa de puntos)"
+image: miniatura.png
+date: 2026-08-31
+categories: ["Clima y ciencia", "Mapas", "Dispersión"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.2
+#| fig-height: 5.5
+
+library(ggplot2)
+p <- ggplot(quakes, aes(long, lat, color = depth, size = mag)) +
+  geom_point(alpha = 0.55) +
+  scale_color_viridis_c(option = "B", direction = -1, name = "Prof. (km)") +
+  scale_size_continuous(range = c(0.8, 4.2), name = "Magnitud") +
+  coord_quickmap() +
+  labs(title = "Sismicidad en la fosa de Tonga-Fiyi (1.000 eventos)",
+       subtitle = "Color según profundidad del hipocentro y tamaño según magnitud Richter",
+       x = "Longitud", y = "Latitud") +
+  theme_minimal(base_size = 10.5) +
+  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete base `datasets` de R.
+
+## Nota metodológica
+
+Localización de 1.000 eventos sísmicos (magnitud > 4.0) cerca de Fiyi desde 1964 (`quakes`), coloreados por profundidad en km.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.2, height = 5.5, dpi = 150, bg = "white")
+```

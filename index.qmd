@@ -4,11 +4,11 @@ listing:
   contents: entries
   type: grid
   sort: "date asc"
-  page-size: 45
+  page-size: 96
   categories: true
   filter-ui: true
   image-height: 220px
   fields: [image, title, categories]
 ---
 
-Colección de **38 visualizaciones distintas** en R (`ggplot2`, `circlize`, `ggridges`, `treemapify`, `ggalluvial`, `maps`, `hexbin`) sobre gasto militar internacional (SIPRI), flujos de armamento y elecciones generales en España (29-N 2026). Cada entrada incluye su código reproducible y nota metodológica.
+Colección de **88 visualizaciones en R** (`ggplot2`, `circlize`, `ggridges`, `treemapify`, `ggalluvial`, `maps`, `hexbin`) sobre **desarrollo global, economía, clima y ciencia, sociedad, ecología, defensa y elecciones**. Usa el buscador o las categorías para filtrar; cada ficha incluye código reproducible y nota metodológica.

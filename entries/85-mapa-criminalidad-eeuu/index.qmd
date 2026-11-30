@@ -1,0 +1,44 @@
+---
+title: "Tasa de agresiones por estado en EE. UU. en 1973 (Mapa estatal)"
+image: miniatura.png
+date: 2026-09-21
+categories: ["Sociedad", "Mapas", "Coropletas"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.8
+#| fig-height: 5
+
+library(dplyr); library(ggplot2); library(maps)
+df <- USArrests %>% tibble::rownames_to_column("region") %>% mutate(region = tolower(region))
+usa <- map_data("state") %>% left_join(df, by = "region")
+p <- ggplot(usa, aes(long, lat, group = group, fill = Assault)) +
+  geom_polygon(color = "white", linewidth = 0.25) +
+  coord_quickmap() +
+  scale_fill_viridis_c(option = "A", direction = -1, name = "Por 100k hab.") +
+  labs(title = "Tasa de detenciones por agresión en Estados Unidos (1973)",
+       subtitle = "Por cada 100.000 habitantes (estados continentales)") +
+  theme_void(base_size = 10.5) +
+  theme(legend.position = "bottom", legend.key.width = unit(1.5, "cm"),
+        plot.title = element_text(face = "bold", margin = margin(b = 4)),
+        plot.subtitle = element_text(margin = margin(b = 8)))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete base `datasets` de R.
+
+## Nota metodológica
+
+Detenciones por agresión por cada 100.000 habitantes en los 48 estados continentales (`USArrests`, 1973).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.8, height = 5, dpi = 150, bg = "white")
+```

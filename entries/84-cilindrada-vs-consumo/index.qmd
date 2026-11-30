@@ -1,0 +1,41 @@
+---
+title: "Cilindrada frente a consumo en autopista según tracción (Dispersión)"
+image: miniatura.png
+date: 2026-09-20
+categories: ["Transporte", "Relaciones", "Dispersión"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5
+
+library(ggplot2); library(dplyr)
+df <- mpg %>% mutate(traccion = recode(drv, "f"="Delantera", "r"="Trasera", "4"="4x4"))
+p <- ggplot(df, aes(displ, hwy, color = traccion)) +
+  geom_point(alpha = 0.75, size = 2.2) +
+  geom_smooth(method = "loess", se = FALSE, linewidth = 0.9) +
+  scale_color_manual(values = c("Delantera"="#1F618D", "Trasera"="#C0392B", "4x4"="#1E8449"), name = "Tracción") +
+  labs(title = "Cilindrada del motor frente a eficiencia en autopista",
+       subtitle = "Curvas suavizadas por tipo de tracción", x = "Cilindrada (litros)", y = "Millas por galón") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "top", panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete `ggplot2` de R.
+
+## Nota metodológica
+
+Tamaño del motor en litros frente a millas por galón en autopista distinguiendo tracción delantera, trasera y 4×4 (`mpg`).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5, dpi = 150, bg = "white")
+```

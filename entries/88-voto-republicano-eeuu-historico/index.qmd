@@ -1,0 +1,46 @@
+---
+title: "Un siglo de voto republicano por estado en EE. UU. 1856–1976 (Heatmap)"
+image: miniatura.png
+date: 2026-09-24
+categories: ["Elecciones", "Historia", "Heatmap"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 8
+#| fig-height: 7.5
+
+library(cluster); library(dplyr); library(tidyr); library(ggplot2); library(forcats)
+df <- as.data.frame(votes.repub) %>% tibble::rownames_to_column("estado") %>%
+  pivot_longer(-estado, names_to = "year", values_to = "pct") %>%
+  mutate(year = as.integer(sub("^X", "", year))) %>%
+  filter(year >= 1900)
+ord <- df %>% group_by(estado) %>% summarise(m = mean(pct, na.rm = TRUE)) %>% arrange(m) %>% pull(estado)
+df <- df %>% mutate(estado = factor(estado, levels = ord))
+p <- ggplot(df, aes(factor(year), estado, fill = pct)) +
+  geom_tile(color = "white", linewidth = 0.2) +
+  scale_fill_gradient2(low = "#1F618D", mid = "#F7F7F7", high = "#B53838", midpoint = 50, na.value = "grey90", name = "% Rep.") +
+  labs(title = "Voto presidencial republicano por estado (1900–1976)",
+       subtitle = "Azul < 50 % · Rojo > 50 % · Realineamiento del Sur tras 1964", x = NULL, y = NULL) +
+  theme_minimal(base_size = 8.5) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1), panel.grid = element_blank(),
+        plot.title = element_text(face = "bold", size = 12))
+p
+```
+
+## Fuente
+
+Paquete `cluster` en R (`cluster::votes.repub`).
+
+## Nota metodológica
+
+Porcentaje de voto al candidato presidencial republicano en elecciones presidenciales estadounidenses desde 1856 hasta 1976.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 8, height = 7.5, dpi = 150, bg = "white")
+```

@@ -1,0 +1,40 @@
+---
+title: "Distribución de longitud de sépalos por especie de Iris (Violín)"
+image: miniatura.png
+date: 2026-09-12
+categories: ["Ecología", "Distribución", "Violín"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.2
+#| fig-height: 4.8
+
+library(ggplot2)
+p <- ggplot(iris, aes(Species, Sepal.Length, fill = Species)) +
+  geom_violin(alpha = 0.65, draw_quantiles = c(0.25, 0.5, 0.75), color = "grey25") +
+  scale_fill_brewer(palette = "Pastel1") +
+  labs(title = "Distribución de la longitud del sépalo por especie",
+       subtitle = "Líneas horizontales en cuartiles (25 %, mediana y 75 %)",
+       x = NULL, y = "Longitud del sépalo (cm)") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete base `datasets` de R.
+
+## Nota metodológica
+
+Distribución completa de longitud de sépalos (cm) con cuantiles 25 %, 50 % y 75 %.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.2, height = 4.8, dpi = 150, bg = "white")
+```

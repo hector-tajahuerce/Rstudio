@@ -1,0 +1,47 @@
+---
+title: "Ganancia en esperanza de vida por continente: 1952 vs. 2007 (Mancuernas)"
+image: miniatura.png
+date: 2026-08-07
+categories: ["Desarrollo global", "Demografía", "Mancuernas"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 4.8
+
+library(gapminder); library(dplyr); library(tidyr); library(ggplot2); library(forcats)
+df <- gapminder %>% filter(year %in% c(1952, 2007)) %>%
+  group_by(continent, year) %>% summarise(le = weighted.mean(lifeExp, pop), .groups = "drop") %>%
+  pivot_wider(names_from = year, values_from = le, names_prefix = "y") %>%
+  mutate(continent = fct_reorder(continent, y2007))
+p <- ggplot(df) +
+  geom_segment(aes(x = y1952, xend = y2007, y = continent, yend = continent), color = "grey70", linewidth = 2) +
+  geom_point(aes(y1952, continent, color = "1952"), size = 4) +
+  geom_point(aes(y2007, continent, color = "2007"), size = 4.4) +
+  geom_text(aes(x = y2007 + 1.4, y = continent, label = sprintf("+%.1f años", y2007 - y1952)), hjust = 0, size = 3.2) +
+  scale_color_manual(values = c("1952" = "#95A5A6", "2007" = "#1F618D"), name = NULL) +
+  scale_x_continuous(limits = c(35, 90)) +
+  labs(title = "Salto en esperanza de vida por continente (1952–2007)",
+       subtitle = "Media ponderada por población", x = "Años de esperanza de vida", y = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "top", panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Gapminder Foundation (paquete `gapminder` en R, 1952–2007).
+
+## Nota metodológica
+
+Media ponderada por población de la esperanza de vida al nacer en cada continente en 1952 y 2007.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 4.8, dpi = 150, bg = "white")
+```

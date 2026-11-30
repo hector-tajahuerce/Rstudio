@@ -1,0 +1,41 @@
+---
+title: "Ciclos solares de 11 años: manchas solares 1749–1983 (Área temporal)"
+image: miniatura.png
+date: 2026-08-29
+categories: ["Clima y ciencia", "Series temporales", "Área apilada"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 8
+#| fig-height: 4.5
+
+library(ggplot2); library(dplyr)
+df <- tibble(year = floor(as.numeric(time(sunspots))), n = as.numeric(sunspots)) %>%
+  group_by(year) %>% summarise(media = mean(n), .groups = "drop")
+p <- ggplot(df, aes(year, media)) +
+  geom_area(fill = "#D68910", alpha = 0.32) +
+  geom_line(color = "#9A5B0B", linewidth = 0.75) +
+  labs(title = "Actividad solar histórica: ciclos de 11 años (1749–1983)",
+       subtitle = "Número medio anual de manchas solares", x = NULL, y = "Manchas solares") +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete base `datasets` de R.
+
+## Nota metodológica
+
+Media anual de manchas solares mensuales registradas entre 1749 y 1983 (`sunspots`).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 8, height = 4.5, dpi = 150, bg = "white")
+```

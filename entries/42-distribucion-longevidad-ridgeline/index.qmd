@@ -1,0 +1,40 @@
+---
+title: "Convergencia mundial en esperanza de vida 1952–2007 (Ridgeline)"
+image: miniatura.png
+date: 2026-08-09
+categories: ["Desarrollo global", "Distribución", "Ridgeline"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5.5
+
+library(gapminder); library(dplyr); library(ggplot2); library(ggridges)
+df <- gapminder %>% filter(year %in% c(1952, 1962, 1972, 1982, 1992, 2002, 2007))
+p <- ggplot(df, aes(lifeExp, factor(year), fill = after_stat(x))) +
+  geom_density_ridges_gradient(scale = 2, color = "white", linewidth = 0.4) +
+  scale_fill_viridis_c(option = "D") +
+  labs(title = "Distribución mundial de la esperanza de vida (1952–2007)",
+       subtitle = "Desplazamiento progresivo hacia edades más altas", x = "Esperanza de vida (años)", y = NULL) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Gapminder Foundation (paquete `gapminder` en R, 1952–2007).
+
+## Nota metodológica
+
+Distribución entre los 142 países de Gapminder cada década entre 1952 y 2007.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5.5, dpi = 150, bg = "white")
+```

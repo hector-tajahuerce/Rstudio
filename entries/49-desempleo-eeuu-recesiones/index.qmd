@@ -1,0 +1,44 @@
+---
+title: "Desempleo en EE. UU. (1967–2015) con periodos de recesión (Serie + bandas)"
+image: miniatura.png
+date: 2026-08-16
+categories: ["Economía", "Series temporales", "Líneas"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.8
+#| fig-height: 4.8
+
+library(ggplot2); library(dplyr)
+df <- economics %>% mutate(tasa = 100 * unemploy / pop)
+rec <- tibble(
+  ini = as.Date(c("1973-11-01","1981-07-01","1990-07-01","2001-03-01","2007-12-01")),
+  fin = as.Date(c("1975-03-01","1982-11-01","1991-03-01","2001-11-01","2009-06-01"))
+)
+p <- ggplot() +
+  geom_rect(data = rec, aes(xmin = ini, xmax = fin, ymin = -Inf, ymax = Inf), fill = "#E6B0AA", alpha = 0.4) +
+  geom_line(data = df, aes(date, tasa), color = "#1F4E79", linewidth = 0.85) +
+  labs(title = "Desempleo en Estados Unidos y ciclos recesivos (1967–2015)",
+       subtitle = "Desempleados sobre población total (%) · Bandas rojas: recesiones NBER", x = NULL, y = "%") +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete `ggplot2` de R.
+
+## Nota metodológica
+
+Tasa mensual aproximada (desempleados / población total × 100) con sombreado de las principales recesiones históricas.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.8, height = 4.8, dpi = 150, bg = "white")
+```

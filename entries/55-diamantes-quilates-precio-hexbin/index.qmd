@@ -1,0 +1,41 @@
+---
+title: "Precio frente a quilates en 53.940 diamantes (Hexbin log-log)"
+image: miniatura.png
+date: 2026-08-22
+categories: ["Economía", "Mercados", "Hexbin"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5.2
+
+library(ggplot2); library(scales)
+p <- ggplot(diamonds, aes(carat, price)) +
+  geom_hex(bins = 36) +
+  scale_x_log10() + scale_y_log10(labels = label_dollar()) +
+  scale_fill_viridis_c(option = "C", direction = -1, name = "N") +
+  labs(title = "Relación potencia entre peso y precio de diamantes",
+       subtitle = "53.940 diamantes en celdas hexagonales (escala log-log)",
+       x = "Quilates (log)", y = "Precio en USD (log)") +
+  theme_minimal(base_size = 11) +
+  theme(panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete `ggplot2` de R.
+
+## Nota metodológica
+
+Densidad hexagonal sobre los 53.940 registros de `ggplot2::diamonds` en doble escala logarítmica.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5.2, dpi = 150, bg = "white")
+```

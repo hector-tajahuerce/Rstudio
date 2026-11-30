@@ -1,0 +1,41 @@
+---
+title: "Dimorfismo sexual en masa corporal de pingüinos (Boxplot agrupado)"
+image: miniatura.png
+date: 2026-09-06
+categories: ["Ecología", "Distribución", "Boxplot"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5
+
+library(palmerpenguins); library(dplyr); library(ggplot2)
+df <- penguins %>% filter(!is.na(sex), !is.na(body_mass_g)) %>%
+  mutate(sexo = recode(as.character(sex), "female" = "Hembra", "male" = "Macho"))
+p <- ggplot(df, aes(species, body_mass_g, fill = sexo)) +
+  geom_boxplot(alpha = 0.75, width = 0.58, position = position_dodge(0.68), outlier.size = 1.5) +
+  scale_fill_manual(values = c("Hembra" = "#E59866", "Macho" = "#2E86C1"), name = NULL) +
+  labs(title = "Masa corporal de pingüinos por especie y sexo",
+       subtitle = "Gramos · Archipiélago Palmer (Antártida)", x = NULL, y = "Masa corporal (g)") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "top", panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Palmer Station Antarctica LTER / Gorman et al. (paquete `palmerpenguins` en R).
+
+## Nota metodológica
+
+Distribución del peso corporal en gramos por especie y sexo en el archipiélago Palmer.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5, dpi = 150, bg = "white")
+```

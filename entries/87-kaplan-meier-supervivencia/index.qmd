@@ -1,0 +1,46 @@
+---
+title: "Curva de supervivencia de Kaplan-Meier por sexo (Escalonado clínico)"
+image: miniatura.png
+date: 2026-09-23
+categories: ["Salud", "Escalonado"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5
+
+library(survival); library(dplyr); library(ggplot2); library(scales)
+fit <- survfit(Surv(time, status == 2) ~ sex, data = lung)
+km <- tibble(time = fit$time, surv = fit$surv, lower = fit$lower, upper = fit$upper,
+             sexo = rep(c("Hombres", "Mujeres"), fit$strata))
+p <- ggplot(km, aes(time, surv, color = sexo, fill = sexo)) +
+  geom_ribbon(aes(ymin = lower, ymax = upper), alpha = 0.16, color = NA) +
+  geom_step(linewidth = 1) +
+  scale_y_continuous(labels = percent, limits = c(0, 1)) +
+  scale_color_manual(values = c("Hombres" = "#1F618D", "Mujeres" = "#C0392B"), name = NULL) +
+  scale_fill_manual(values = c("Hombres" = "#1F618D", "Mujeres" = "#C0392B"), name = NULL) +
+  labs(title = "Curvas de supervivencia de Kaplan-Meier por sexo",
+       subtitle = "Estudio clínico NCCTG (bandas de confianza al 95 %)",
+       x = "Tiempo de seguimiento (días)", y = "Probabilidad de supervivencia") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "top", panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+North Central Cancer Treatment Group (paquete `survival::lung` en R).
+
+## Nota metodológica
+
+Estimador de Kaplan-Meier de probabilidad de supervivencia a lo largo del tiempo en días (n = 228 pacientes con cáncer de pulmón avanzado).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5, dpi = 150, bg = "white")
+```

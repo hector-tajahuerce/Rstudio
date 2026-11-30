@@ -1,0 +1,43 @@
+---
+title: "Tasa de ahorro personal y duración del desempleo en EE. UU. (Facetas)"
+image: miniatura.png
+date: 2026-08-17
+categories: ["Economía", "Series temporales", "Pequeños múltiplos"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5.2
+
+library(ggplot2); library(dplyr); library(tidyr)
+df <- economics %>% select(date, `Tasa de ahorro personal (%)` = psavert, `Duración mediana del desempleo (semanas)` = uempmed) %>%
+  pivot_longer(-date, names_to = "ind", values_to = "val")
+p <- ggplot(df, aes(date, val, fill = ind)) +
+  geom_area(alpha = 0.3, color = "#1F4E79", linewidth = 0.7) +
+  facet_wrap(~ind, ncol = 1, scales = "free_y") +
+  scale_fill_manual(values = c("#2E86C1", "#C0392B")) +
+  labs(title = "Ahorro de los hogares y duración del desempleo (1967–2015)",
+       subtitle = "Series mensuales de Estados Unidos", x = NULL, y = NULL) +
+  theme_minimal(base_size = 10.5) +
+  theme(legend.position = "none", strip.text = element_text(face = "bold"),
+        panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete `ggplot2` de R.
+
+## Nota metodológica
+
+Dos indicadores macroeconómicos mensuales de `ggplot2::economics` presentados en paneles alineados temporalmente.
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5.2, dpi = 150, bg = "white")
+```

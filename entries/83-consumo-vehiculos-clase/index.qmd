@@ -1,0 +1,41 @@
+---
+title: "Eficiencia de combustible por clase de vehículo (Boxplot ordenado)"
+image: miniatura.png
+date: 2026-09-19
+categories: ["Transporte", "Distribución", "Boxplot"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 4.8
+
+library(ggplot2); library(dplyr); library(forcats)
+df <- mpg %>% mutate(class = fct_reorder(class, hwy, .fun = median))
+p <- ggplot(df, aes(class, hwy, fill = class)) +
+  geom_boxplot(alpha = 0.72, width = 0.6, outlier.alpha = 0.5) +
+  coord_flip() +
+  scale_fill_brewer(palette = "Set3") +
+  labs(title = "Consumo en autopista según tipo de vehículo",
+       subtitle = "Millas por galón (mayor valor = menor consumo)", x = NULL, y = "Millas por galón (autopista)") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "none", panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete `ggplot2` de R.
+
+## Nota metodológica
+
+Consumo en autopista (millas por galón) en 234 modelos de automóviles agrupados por segmento (`ggplot2::mpg`).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 4.8, dpi = 150, bg = "white")
+```

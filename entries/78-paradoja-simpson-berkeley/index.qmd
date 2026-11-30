@@ -1,0 +1,44 @@
+---
+title: "Paradoja de Simpson en admisiones de UC Berkeley 1973 (Barras agrupadas)"
+image: miniatura.png
+date: 2026-09-14
+categories: ["Sociedad", "Barras"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.5
+#| fig-height: 5
+
+library(dplyr); library(ggplot2)
+df <- as.data.frame(UCBAdmissions) %>%
+  group_by(Dept, Gender) %>%
+  summarise(tasa = 100 * sum(Freq[Admit == "Admitted"]) / sum(Freq), .groups = "drop") %>%
+  mutate(Gender = recode(as.character(Gender), "Male" = "Hombres", "Female" = "Mujeres"))
+p <- ggplot(df, aes(Dept, tasa, fill = Gender)) +
+  geom_col(position = "dodge", width = 0.68) +
+  scale_fill_manual(values = c("Hombres" = "#2B5C8F", "Mujeres" = "#D97B29"), name = NULL) +
+  labs(title = "Tasa de admisión en UC Berkeley por departamento (1973)",
+       subtitle = "Aunque la tasa global favorece a hombres, por departamento no existe sesgo sistemático",
+       x = "Departamento", y = "Tasa de admisión (%)") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "top", panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete base `datasets` de R.
+
+## Nota metodológica
+
+Tasa de admisión por sexo en los seis mayores departamentos de posgrado de UC Berkeley (`UCBAdmissions`, Bickel et al. 1975).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.5, height = 5, dpi = 150, bg = "white")
+```

@@ -1,0 +1,42 @@
+---
+title: "Anomalías de temperatura anual en New Haven 1912–1971 (Barras divergentes)"
+image: miniatura.png
+date: 2026-08-28
+categories: ["Clima y ciencia", "Barras divergentes"]
+---
+
+## Gráfico
+
+```{r}
+#| warning: false
+#| message: false
+#| fig-width: 7.8
+#| fig-height: 4.6
+
+library(ggplot2); library(dplyr)
+df <- tibble(year = as.numeric(time(nhtemp)), c = (as.numeric(nhtemp) - 32) * 5 / 9) %>%
+  mutate(anom = c - mean(c))
+p <- ggplot(df, aes(year, anom, fill = anom > 0)) +
+  geom_hline(yintercept = 0, color = "grey30") +
+  geom_col(width = 0.8) +
+  scale_fill_manual(values = c("FALSE" = "#2E86C1", "TRUE" = "#C0392B"), labels = c("Más frío", "Más cálido"), name = NULL) +
+  labs(title = "Anomalías térmicas anuales en New Haven (1912–1971)",
+       subtitle = "Desviación en °C respecto a la media histórica del periodo", x = NULL, y = "Anomalía (°C)") +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "top", panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+p
+```
+
+## Fuente
+
+Conjunto de datos público integrado en el paquete base `datasets` de R.
+
+## Nota metodológica
+
+Desviación de la temperatura media anual respecto al promedio histórico del periodo 1912–1971 (convertida a °C desde `nhtemp`).
+
+```{r}
+#| include: false
+
+ggsave("miniatura.png", plot = p, width = 7.8, height = 4.6, dpi = 150, bg = "white")
+```
