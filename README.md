@@ -1,4 +1,4 @@
-# Defense & Policy Data Visualization Suite (`pruebaRstudio`)
+# Rstudio · Defense & Policy Data Visualization Suite
 
 Reproducible Quarto and R data visualization gallery (**`88` distinct visualizations**) covering international military expenditure, bilateral arms transfers, electoral disproportionality, macroeconomics, global development, climate trends, and statistical methods.
 
