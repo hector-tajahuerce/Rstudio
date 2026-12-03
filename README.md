@@ -2,7 +2,7 @@
 
 Reproducible Quarto and R data visualization gallery (**`88` distinct visualizations**) covering international military expenditure, bilateral arms transfers, electoral disproportionality, macroeconomics, global development, climate trends, and statistical methods.
 
-- **Live Gallery:** [hector-tajahuerce.github.io/pruebaRstudio](https://hector-tajahuerce.github.io/pruebaRstudio/)
+- **Live Gallery:** [hector-tajahuerce.github.io/Rstudio](https://hector-tajahuerce.github.io/Rstudio/)
 
 ---
 
